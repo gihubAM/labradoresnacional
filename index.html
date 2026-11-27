@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scouting Labradores 26/27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: informe de scouting para el cuerpo técnico, denso y ordenado
+   IDEA el dossier del scout de la federación: hoja de equipo, actas y fichas de jugador
+   PICTURE margen por jornada en la portada; comparativas espejo por partido; curva de rendimiento por jugador
+   COLOUR blanco dominante, azul marino #0f1f45 para tinta y marcas propias, rojo vivo #e1061b para lo que importa; escudo del club en la cabecera
+   TYPE Outfit 600 para titulares y cifras + Inter para texto
+   LAYOUT banda con hallazgo y cifras, pestañas; dos columnas a 720px+, una en móvil */
+:root{color-scheme:only light;--bg:#ffffff;--ink:#0f1f45;--mute:#4d5b78;--line:#e2e7f0;--soft:#f3f5fa;--band:#ffffff;--bandink:#0f1f45;--lab:#14306e;--riv:#b4bccb;--or:#e1061b;--orink:#c4041a;--navy:#0f1f45}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:only light;background:#ffffff}
+html,body{background:#ffffff!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:700;text-wrap:balance;max-width:22ch}
+h2{font-size:26px;font-weight:600;margin-bottom:6px;text-wrap:balance}
+h3{font-size:18px;font-weight:600;margin-bottom:10px}
+p{margin:0 0 10px;max-width:70ch}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink);padding-bottom:28px;border-top:6px solid var(--or)}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}
+.brand img{width:170px;height:auto;display:block}
+.brand span{font-weight:600;font-size:14.5px;color:var(--mute);border-left:2px solid var(--or);padding-left:14px}
+.club{font-weight:600;font-size:15px;margin-bottom:14px;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:22px}
+.kpi{container-type:inline-size;overflow:hidden;background:var(--soft);border-radius:10px;padding:12px 14px;border-bottom:3px solid var(--lab)}
+.kpi b{display:block;font:700 clamp(20px,20cqi,32px)/1.1 Outfit,sans-serif;white-space:nowrap;margin:2px 0}
+.kpi span{font-size:13.5px;display:block;overflow-wrap:anywhere}
+.kpi.hot{border-color:var(--or)}.kpi.hot b{color:var(--orink)}
+.kpi span{color:var(--mute)}.kpi b{color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;display:block;padding:14px 16px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:48px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--or)}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.view[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.sec{margin-top:40px}
+.lead{color:var(--mute);font-size:15px}
+.panel{background:var(--soft);border-radius:12px;padding:18px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* margen */
+.mrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mrow:last-child{border-bottom:0}
+.mtrack{position:relative;height:24px}
+.mtrack::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--mute)}
+.mbar{position:absolute;top:3px;height:18px;border-radius:3px}
+.mval{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res{display:inline-block;width:1.6em;text-align:center;font-weight:700;border-radius:4px;font-size:12.5px;margin-right:6px}
+.res.W{background:var(--lab);color:var(--bg)}.res.L{background:var(--or);color:#fff}
+/* dumbbell */
+.db{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13.5px;height:26px}
+.dtrack{position:relative;height:100%}
+.dtrack::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line)}
+.dseg{position:absolute;top:50%;height:3px;margin-top:-1.5px;background:var(--line)}
+.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%}
+.dot.l{background:var(--lab)}.dot.r{background:var(--riv)}
+.db .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.db .v.bad{color:var(--orink);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin:4px 3.6em 0 2.2em;padding:0 0 0 8px}
+/* listas veredicto */
+ul.vl{margin:0;padding:0;list-style:none}
+ul.vl li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid var(--line)}
+ul.vl li:last-child{border-bottom:0}
+ul.vl li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:10px;border-radius:2px;background:var(--lab)}
+ul.vl.neg li::before{background:var(--or)}
+ul.vl.plan li::before{background:var(--ink);border-radius:50%}
+/* tablas */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--mute);font-size:13px}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+td.st::after{content:" ★";color:var(--or);font-size:11px}
+/* selector */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.chips button{font:600 14.5px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--lab)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button small{font-weight:500;opacity:.75;margin-left:4px}
+/* marcador */
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;padding:20px;border-radius:12px;background:var(--soft)}
+.board .tm{font:600 18px/1.2 Outfit,sans-serif}
+.board .tm:last-child{text-align:right}
+.board .sc{font:700 clamp(30px,5vw,52px)/1 Outfit,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.board .sc em{font-style:normal;color:var(--mute);padding:0 6px}
+.lab-n{color:var(--lab)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:12px;background:var(--soft);margin:10px 8px 0 0}
+/* espejo */
+.mir{display:grid;grid-template-columns:3.4em minmax(0,1fr) 7.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px;padding:5px 0}
+.mir .bl,.mir .br{height:16px;position:relative}
+.mir .bl i{position:absolute;right:0;top:0;bottom:0;background:var(--lab);border-radius:3px 0 0 3px}
+.mir .br i{position:absolute;left:0;top:0;bottom:0;background:var(--riv);border-radius:0 3px 3px 0}
+.mir .k{text-align:center;color:var(--mute);font-size:13px}
+.mir .a{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mir .b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mir.win .a{color:var(--lab)}
+/* barras jugador */
+.hb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.hb .t{height:18px;background:var(--soft);border-radius:3px;position:relative;overflow:hidden}
+.hb .t i{position:absolute;left:0;top:0;bottom:0;background:var(--lab)}
+.hb .t i.neg{background:var(--or)}
+.hb .t s{position:absolute;top:-2px;bottom:-2px;border-left:2px solid var(--ink)}
+.hb .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--soft);stroke-width:4px}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:10px}
+.num{font:700 64px/1 Outfit,sans-serif;color:var(--lab)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px;margin-top:16px}
+.mini div{container-type:inline-size;overflow:hidden;background:var(--soft);border-radius:8px;padding:10px 12px}
+.mini b{display:block;font:700 clamp(17px,22cqi,24px)/1.15 Outfit,sans-serif;white-space:nowrap}
+.mini span{font-size:13px;color:var(--mute)}
+.rol{font-size:17px;border-left:4px solid var(--or);padding:6px 0 6px 14px;margin:14px 0 0;max-width:70ch}
+.note{font-size:13.5px;color:var(--mute);margin-top:10px}
+.split{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 40px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.fxl{display:grid;gap:6px}
+.fxl button{display:grid;grid-template-columns:2.8em minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;font:15px/1.3 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:56px;cursor:pointer}
+.fxl button:hover{border-color:var(--lab)}
+.fxl button[aria-pressed=true]{border:2px solid var(--lab);background:var(--soft)}
+.fxl .jn{font:700 15px Outfit,sans-serif;color:var(--mute)}
+.fxl .rv{font-weight:600}
+.fxl .dt{grid-column:2;font-size:13px;color:var(--mute)}
+.fxl .ps{grid-row:1/3;grid-column:3;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.fxl .ps b{display:block;font:700 18px Outfit,sans-serif;color:var(--ink)}
+.fxl .sep{font-size:13px;color:var(--mute);margin:10px 0 2px;font-weight:600}
+.mh{border-top:4px solid var(--lab);padding-top:16px}
+.mh .vs{font:700 clamp(24px,3.4vw,36px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;margin:4px 0 8px}
+.mh .vs i{font-style:normal;color:var(--or)}
+.fm{display:inline-flex;gap:3px;vertical-align:middle}
+.fm b{display:inline-block;width:20px;height:20px;border-radius:4px;font:700 11.5px/20px Inter,sans-serif;text-align:center}
+.fm b.W{background:var(--lab);color:var(--bg)}.fm b.L{background:var(--or);color:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;padding:3px;margin:0 0 10px}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--mute);padding:8px 14px;border-radius:18px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lab);color:var(--bg)}
+#std tbody tr{cursor:pointer}
+#std tbody tr:hover td{background:var(--soft)}
+#std tr.sel td{background:var(--soft)}
+#std tr.me td{font-weight:700}
+#std tr.me td:first-child{box-shadow:inset 4px 0 0 var(--or)}
+#std td.tn{text-align:left}
+#std td.tn button{font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;min-height:32px}
+.pos{font:700 15px Outfit,sans-serif}
+.zone{font-size:13px;color:var(--mute);margin-top:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;align-items:start}
+.pair .hb{min-height:38px;padding:3px 0;border-bottom:1px solid var(--line);line-height:1.2}
+.slot.on button[data-slot]{border-color:var(--or);box-shadow:0 0 0 3px rgba(225,6,27,.25)}
+.slot button.x{position:absolute;top:-12px;right:-12px;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff;background:var(--or);color:#fff;font:700 17px/1 Inter,sans-serif;box-shadow:none}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.a1{order:1}.a2{order:2}.a3{order:3;margin-bottom:28px}.b1{order:4}.b2{order:5}.b3{order:6}}
+.cmp td.best{color:var(--orink);font-weight:700}
+.cmp td.dnp{color:var(--mute);text-align:left}
+textarea{width:100%;min-height:150px;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+textarea:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.obs{border-left:4px solid var(--lab)}
+.chips button.has::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or);margin-left:6px;vertical-align:2px}
+.court{position:relative;aspect-ratio:15/12;width:100%;max-width:560px;margin:0 auto}
+.court svg{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;transform:translate(-50%,-50%);width:clamp(84px,22%,128px);text-align:center;font-size:13px;line-height:1.2}
+.slot button{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--lab);background:#fff;color:var(--ink);font:600 13.5px/1.2 Inter,sans-serif;padding:6px;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.slot button.empty{border-style:dashed;color:var(--mute);font-weight:500}
+.slot button b{display:block;font:700 17px Outfit,sans-serif;color:var(--or)}
+.slot small{display:block;color:var(--mute);margin-top:3px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.btn{font:600 14.5px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--lab);background:#fff;color:var(--lab);cursor:pointer}
+.btn.pri{background:var(--lab);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.score div{background:var(--soft);border-radius:12px;padding:14px 16px;container-type:inline-size;overflow:hidden}
+.score b{display:block;font:700 clamp(30px,26cqi,52px)/1 Outfit,sans-serif;color:var(--lab);white-space:nowrap}
+.score b.red{color:var(--orink)}
+.score span{font-size:13.5px;color:var(--mute)}
+.chips button .rl{display:block;font-weight:500;font-size:12px;opacity:.8}
+.saved{display:grid;gap:6px;margin-top:8px}
+.saved div{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;font-size:14.5px}
+.saved div span{flex:1}
+.saved button{font:600 13px Inter,sans-serif;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+input[type=text]{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff;flex:1;min-width:10em}
+footer{border-top:1px solid var(--line);margin-top:48px;color:var(--mute);font-size:13.5px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.mrow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:13.5px}.mir{grid-template-columns:2.8em minmax(0,1fr) 5.6em minmax(0,1fr) 2.8em;font-size:13px}.hb{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}.board{grid-template-columns:minmax(0,1fr);text-align:center}.board .tm:last-child{text-align:center}.num{font-size:48px}}
+@media(prefers-reduced-motion:no-preference){.mbar,.hb .t i,.mir i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="brand"><img src="data:image/png;base64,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" alt="Real Círculo de Labradores"><span>1ª Nacional masculina · Grupo A · Temporada 2026/27 · Tras la jornada 7</span></div>
+  <h1 id="h1">3-0 de arranque, 0-4 después: el rebote os sostiene y el tiro os frena</h1>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+<nav aria-label="Secciones"><div class="wrap">
+  <a href="#resumen" id="n-resumen">Resumen del equipo</a>
+  <a href="#proximos" id="n-proximos">Próximos partidos</a>
+  <a href="#clasificacion" id="n-clasificacion">Clasificación</a>
+  <a href="#partidos" id="n-partidos">Partidos jugados</a>
+  <a href="#jugadores" id="n-jugadores">Jugadores</a>
+  <a href="#quintetos" id="n-quintetos">Quintetos</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+<section class="view" id="v-resumen">
+  <div class="grid2">
+    <div>
+      <h2>Margen por jornada</h2>
+      <p class="lead">Diferencia final de cada partido. (C) en casa, (F) fuera.</p>
+      <div id="margin"></div>
+    </div>
+    <div>
+      <h2>Victorias contra derrotas</h2>
+      <p class="lead">Medias por partido del equipo en cada grupo de resultados.</p>
+      <div class="scroll"><table id="wl"></table></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>Jornada a jornada contra el rival</h2>
+    <div class="legend"><span><i style="background:var(--lab)"></i>Labradores</span><span><i style="background:var(--riv)"></i>Rival</span><span>El valor de la derecha es el vuestro; en naranja cuando el rival os supera.</span></div>
+    <div class="grid3" id="dbs"></div>
+  </div>
+  <div class="sec grid2">
+    <div class="panel"><h3>Lo que funciona</h3><ul class="vl" id="tpos"></ul></div>
+    <div class="panel"><h3>Lo que hay que trabajar</h3><ul class="vl neg" id="tneg"></ul></div>
+  </div>
+  <div class="sec pair">
+    <h2 class="a1">Quién anota</h2>
+    <h2 class="b1">Quién pierde balones</h2>
+    <p class="lead a2">Puntos totales de la temporada y su peso en el total del equipo.</p>
+    <p class="lead b2">Pérdidas totales y por partido. El equipo promedia <b id="tovavg"></b>.</p>
+    <div id="share" class="a3"></div>
+    <div id="tovs" class="b3"></div>
+  </div>
+</section>
+
+<section class="view" id="v-proximos" hidden>
+  <div class="split">
+    <div><h2>Calendario restante</h2><p class="lead">Pulsa un partido para ver el informe del rival.</p><div class="fxl" id="fxl"></div></div>
+    <div id="fxd"></div>
+  </div>
+</section>
+
+<section class="view" id="v-clasificacion" hidden>
+  <div class="grid2">
+    <div><h2>Clasificación del Grupo A</h2><p class="lead">Pulsa un equipo para ver sus datos y sus cinco jugadores clave.</p><div class="scroll"><table id="std"></table></div><p class="zone">Victoria = 2 puntos, derrota = 1. Clasificación oficial de la FAB a 27/11/2026.</p></div>
+    <div class="panel"><h3>Ataque y defensa de la liga</h3><p class="lead">Puntos anotados (horizontal) y encajados (vertical) por partido. Arriba a la derecha: anotan mucho y encajan poco. Las líneas marcan la media del grupo.</p><div class="fig"><svg id="sc" role="img" aria-label="Ataque y defensa por equipo"></svg></div></div>
+  </div>
+  <div class="sec" id="tpanel"></div>
+</section>
+
+<section class="view" id="v-partidos" hidden>
+  <h2>Elige el partido</h2>
+  <div class="chips" id="gchips"></div>
+  <div id="game"></div>
+</section>
+
+<section class="view" id="v-quintetos" hidden>
+  <div class="grid2">
+    <div>
+      <h2>Monta tu quinteto</h2>
+      <p class="lead">Pulsa una posición de la pista y después el jugador que quieres en ella. La × quita al jugador.</p>
+      <div class="court" id="court"></div>
+      <div class="btns"><button type="button" class="btn" id="q-clear">Vaciar</button><button type="button" class="btn" id="q-best">Mejor quinteto del modelo</button><button type="button" class="btn" id="q-j7">Titulares de la última jornada</button></div>
+      <div class="chips" id="qchips"></div>
+    </div>
+    <div id="qres"></div>
+  </div>
+  <div class="sec grid2">
+    <div><h3>Quintetos guardados</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="q-name" placeholder="Nombre del quinteto" maxlength="40"><button type="button" class="btn pri" id="q-save">Guardar</button></div><div class="saved" id="q-saved"></div><p class="note" id="q-store"></p></div>
+    <div><h3>Cómo se calcula</h3><p class="note">Cada jugador aporta sus números de la temporada por 40 minutos (los que tienen pocos minutos se acercan a la media del equipo para no exagerar una muestra pequeña). Se suman los cinco y cada apartado se compara con todos los quintetos posibles de la plantilla: el porcentaje dice cuántos quedan por debajo. La sinergia mira si el quinteto tiene los roles que necesita (generador, tiro exterior, rebote, defensa) y penaliza riesgos de pérdidas, faltas o pista cerrada. Valoración final = 65% rendimiento + 35% sinergia. Es una estimación a partir de las actas: no hay datos de quintetos reales en pista.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-jugadores" hidden>
+  <h2>Elige el jugador</h2>
+  <p class="lead">Ordenados por dorsal. El punto rojo indica que ya tiene observaciones tuyas. Los jugadores con muy pocos minutos tienen un veredicto provisional.</p>
+  <div class="chips" id="pchips"></div>
+  <div id="player"></div>
+</section>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  Fuente: actas estadísticas de la Federación Andaluza de Baloncesto (7 partidos), clasificación, calendario y estadísticas de jugadores de la FAB a 27/11/2026. El +/- de la jornada 2 ante Gibraleón no se registró en el acta y se excluye de los cálculos de +/-. La jornada 6 en Aljaraque tuvo prórroga. Valoración = VAL del acta.
+</div></footer>
+
+<script>
+{
+const D=[{"j":1,"rv":"Huelva La Luz","rvFull":"CD BALONCESTO HUELVA LA LUZ","h":0,"ot":0,"L":{"pts":82,"t2m":21,"t2a":45,"t3m":6,"t3a":33,"ftm":22,"fta":35,"dr":32,"or":16,"tr":48,"ast":10,"stl":13,"tov":20,"blk":1,"blka":3,"pf":27,"fd":26,"val":66,"pm":0},"O":{"pts":79,"t2m":17,"t2a":39,"t3m":10,"t3a":25,"ftm":15,"fta":33,"dr":32,"or":11,"tr":43,"ast":14,"stl":10,"tov":25,"blk":3,"blka":1,"pf":27,"fd":25,"val":66,"pm":0},"P":[{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":0,"pm":0,"n":"SALVIA DIAZ, FABIO","d":"2","s":0,"m":0.0},{"pts":1,"t2m":0,"t2a":1,"t3m":0,"t3a":3,"ftm":1,"fta":2,"dr":2,"or":0,"tr":2,"ast":1,"stl":4,"tov":0,"blk":0,"blka":0,"pf":5,"fd":1,"val":-1,"pm":11,"n":"BARRENO MERINO, LUIS","d":"3","s":0,"m":14.05},{"pts":0,"t2m":0,"t2a":2,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":1,"or":1,"tr":2,"ast":0,"stl":0,"tov":2,"blk":0,"blka":0,"pf":2,"fd":0,"val":-4,"pm":-1,"n":"FERNANDEZ GARCIA, IGNACIO","d":"5","s":0,"m":7.53},{"pts":11,"t2m":3,"t2a":4,"t3m":1,"t3a":8,"ftm":2,"fta":5,"dr":1,"or":0,"tr":1,"ast":1,"stl":1,"tov":1,"blk":0,"blka":0,"pf":1,"fd":2,"val":3,"pm":8,"n":"LUCERO BARBEITO, TOMAS JOSE","d":"7","s":0,"m":19.45},{"pts":21,"t2m":4,"t2a":10,"t3m":2,"t3a":8,"ftm":7,"fta":11,"dr":6,"or":3,"tr":9,"ast":4,"stl":4,"tov":7,"blk":0,"blka":2,"pf":5,"fd":9,"val":17,"pm":1,"n":"FLORENTINO MONTERO, RANDY JHONSSON","d":"12","s":1,"m":31.35},{"pts":0,"t2m":0,"t2a":1,"t3m":0,"t3a":1,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":1,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":-1,"pm":-10,"n":"JUVIÑA FERNANDEZ, ALBERTO","d":"14","s":0,"m":4.8},{"pts":5,"t2m":1,"t2a":1,"t3m":1,"t3a":2,"ftm":0,"fta":0,"dr":6,"or":1,"tr":7,"ast":0,"stl":1,"tov":1,"blk":0,"blka":0,"pf":1,"fd":0,"val":10,"pm":-1,"n":"RUIZ ARENAS, CARLOS","d":"16","s":1,"m":24.57},{"pts":14,"t2m":3,"t2a":7,"t3m":0,"t3a":2,"ftm":8,"fta":13,"dr":8,"or":4,"tr":12,"ast":0,"stl":0,"tov":4,"blk":1,"blka":0,"pf":4,"fd":9,"val":17,"pm":3,"n":"RUEDA MURIEL, MIGUEL ANGEL","d":"17","s":1,"m":30.3},{"pts":2,"t2m":1,"t2a":1,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":2,"or":0,"tr":2,"ast":0,"stl":1,"tov":2,"blk":0,"blka":0,"pf":2,"fd":0,"val":1,"pm":2,"n":"VERGARA EGEA, SERGIO","d":"19","s":0,"m":14.9},{"pts":6,"t2m":3,"t2a":4,"t3m":0,"t3a":4,"ftm":0,"fta":0,"dr":2,"or":1,"tr":3,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":1,"fd":0,"val":3,"pm":0,"n":"BALLESTA GARRIDO, EMILIO","d":"21","s":1,"m":13.6},{"pts":10,"t2m":2,"t2a":5,"t3m":2,"t3a":2,"ftm":0,"fta":0,"dr":0,"or":1,"tr":1,"ast":2,"stl":1,"tov":2,"blk":0,"blka":0,"pf":4,"fd":1,"val":6,"pm":1,"n":"HERNANDEZ MARIN, MIGUEL","d":"32","s":0,"m":18.6},{"pts":12,"t2m":4,"t2a":9,"t3m":0,"t3a":3,"ftm":4,"fta":4,"dr":4,"or":5,"tr":9,"ast":1,"stl":1,"tov":1,"blk":0,"blka":1,"pf":2,"fd":4,"val":15,"pm":1,"n":"LOPEZ CUBEROS, PABLO","d":"91","s":1,"m":20.73}],"top":[{"n":"GIL SANTOS, ALEJANDRO","pts":18,"tr":6,"ast":1,"val":23},{"n":"GONZALEZ GOMEZ, ADAN","pts":18,"tr":3,"ast":4,"val":18},{"n":"MOREIRA DE LAS HERAS, DAVID","pts":7,"tr":10,"ast":2,"val":14}],"OP":[{"pts":12,"t2m":2,"t2a":5,"t3m":2,"t3a":6,"ftm":2,"fta":5,"tr":5,"or":0,"ast":0,"stl":0,"tov":3,"blk":0,"pf":4,"val":5,"n":"TAYLLEFERT BARROSO, FRANCISCO DE ASÍS","m":28.3,"s":0},{"pts":2,"t2m":0,"t2a":1,"t3m":0,"t3a":1,"ftm":2,"fta":8,"tr":3,"or":2,"ast":1,"stl":1,"tov":2,"blk":0,"pf":1,"val":0,"n":"PAVON CRUZ, DAVID","m":7.6,"s":0},{"pts":3,"t2m":0,"t2a":0,"t3m":1,"t3a":1,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":0,"tov":0,"blk":0,"pf":2,"val":1,"n":"TAPIA ACEITUNO, ISMAEL","m":6.18,"s":0},{"pts":7,"t2m":2,"t2a":4,"t3m":0,"t3a":1,"ftm":3,"fta":6,"tr":10,"or":3,"ast":2,"stl":2,"tov":4,"blk":1,"pf":3,"val":14,"n":"MOREIRA DE LAS HERAS, DAVID","m":19.58,"s":1},{"pts":6,"t2m":3,"t2a":3,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":4,"or":1,"ast":0,"stl":0,"tov":2,"blk":2,"pf":4,"val":6,"n":"VÁZQUEZ GARCÍA, IGNACIO","m":12.18,"s":0},{"pts":3,"t2m":1,"t2a":6,"t3m":0,"t3a":1,"ftm":1,"fta":2,"tr":4,"or":1,"ast":4,"stl":2,"tov":2,"blk":0,"pf":4,"val":2,"n":"ORTA LÓPEZ , ÁLVARO","m":22.13,"s":1},{"pts":2,"t2m":1,"t2a":1,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":3,"or":1,"ast":0,"stl":1,"tov":2,"blk":0,"pf":4,"val":-1,"n":"SANTOS IZQUIERDO, JORGE","m":7.25,"s":0},{"pts":18,"t2m":5,"t2a":6,"t3m":2,"t3a":5,"ftm":2,"fta":4,"tr":3,"or":1,"ast":4,"stl":0,"tov":3,"blk":0,"pf":1,"val":18,"n":"GONZALEZ GOMEZ, ADAN","m":31.92,"s":1},{"pts":0,"t2m":0,"t2a":3,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":4,"or":1,"ast":1,"stl":2,"tov":1,"blk":0,"pf":3,"val":0,"n":"MONTIEL DOMÍNGUEZ, ANTONIO","m":13.57,"s":0},{"pts":0,"t2m":0,"t2a":1,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":0,"tov":1,"blk":0,"pf":0,"val":-2,"n":"CONTRERAS OJEDA, RAFAEL","m":4.47,"s":0},{"pts":8,"t2m":2,"t2a":6,"t3m":1,"t3a":4,"ftm":1,"fta":2,"tr":1,"or":0,"ast":1,"stl":1,"tov":3,"blk":0,"pf":0,"val":1,"n":"POLO GÓMEZ, FRANCISCO","m":22.12,"s":1},{"pts":18,"t2m":1,"t2a":3,"t3m":4,"t3a":5,"ftm":4,"fta":6,"tr":6,"or":1,"ast":1,"stl":1,"tov":2,"blk":0,"pf":0,"val":23,"n":"GIL SANTOS, ALEJANDRO","m":24.58,"s":1}]},{"j":2,"rv":"Gibraleón","rvFull":"OBERTUM CB GIBRALEÓN","h":1,"ot":0,"L":{"pts":66,"t2m":22,"t2a":53,"t3m":4,"t3a":30,"ftm":10,"fta":18,"dr":32,"or":17,"tr":49,"ast":13,"stl":16,"tov":23,"blk":4,"blka":1,"pf":23,"fd":18,"val":54,"pm":0},"O":{"pts":57,"t2m":17,"t2a":37,"t3m":4,"t3a":18,"ftm":11,"fta":24,"dr":33,"or":4,"tr":37,"ast":11,"stl":11,"tov":26,"blk":1,"blka":4,"pf":19,"fd":23,"val":44,"pm":0},"P":[{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":4,"ftm":0,"fta":0,"dr":0,"or":1,"tr":1,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":-3,"pm":0,"n":"ABAD MORUNO, ANDRES","d":"0","s":0,"m":2.33},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":4,"ftm":0,"fta":0,"dr":2,"or":1,"tr":3,"ast":0,"stl":0,"tov":1,"blk":0,"blka":0,"pf":3,"fd":1,"val":-4,"pm":0,"n":"BARRENO MERINO, LUIS","d":"3","s":0,"m":15.52},{"pts":1,"t2m":0,"t2a":2,"t3m":0,"t3a":2,"ftm":1,"fta":2,"dr":2,"or":2,"tr":4,"ast":2,"stl":1,"tov":3,"blk":0,"blka":0,"pf":2,"fd":1,"val":-1,"pm":0,"n":"FERNANDEZ GARCIA, IGNACIO","d":"5","s":0,"m":13.53},{"pts":1,"t2m":0,"t2a":0,"t3m":0,"t3a":4,"ftm":1,"fta":2,"dr":3,"or":0,"tr":3,"ast":2,"stl":0,"tov":0,"blk":0,"blka":0,"pf":1,"fd":1,"val":1,"pm":0,"n":"LUCERO BARBEITO, TOMAS JOSE","d":"7","s":0,"m":13.08},{"pts":2,"t2m":1,"t2a":2,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":2,"blk":0,"blka":0,"pf":0,"fd":0,"val":-1,"pm":0,"n":"JUVIÑA FERNANDEZ, ALBERTO","d":"14","s":0,"m":4.85},{"pts":26,"t2m":9,"t2a":16,"t3m":1,"t3a":4,"ftm":5,"fta":8,"dr":4,"or":4,"tr":8,"ast":2,"stl":7,"tov":6,"blk":2,"blka":0,"pf":3,"fd":4,"val":27,"pm":0,"n":"FLORENTINO MONTERO, RANDY JHONSSON","d":"12","s":1,"m":32.28},{"pts":3,"t2m":0,"t2a":0,"t3m":1,"t3a":4,"ftm":0,"fta":0,"dr":2,"or":0,"tr":2,"ast":1,"stl":0,"tov":4,"blk":0,"blka":0,"pf":1,"fd":0,"val":-2,"pm":0,"n":"RUIZ ARENAS, CARLOS","d":"16","s":1,"m":18.82},{"pts":5,"t2m":2,"t2a":10,"t3m":0,"t3a":0,"ftm":1,"fta":2,"dr":4,"or":1,"tr":5,"ast":3,"stl":0,"tov":3,"blk":0,"blka":0,"pf":3,"fd":3,"val":1,"pm":0,"n":"RUEDA MURIEL, MIGUEL ANGEL","d":"17","s":1,"m":22.92},{"pts":7,"t2m":3,"t2a":5,"t3m":0,"t3a":0,"ftm":1,"fta":2,"dr":1,"or":4,"tr":5,"ast":0,"stl":1,"tov":0,"blk":1,"blka":1,"pf":2,"fd":1,"val":9,"pm":0,"n":"VERGARA EGEA, SERGIO","d":"19","s":0,"m":17.07},{"pts":3,"t2m":0,"t2a":0,"t3m":1,"t3a":2,"ftm":0,"fta":0,"dr":2,"or":0,"tr":2,"ast":0,"stl":0,"tov":1,"blk":0,"blka":0,"pf":0,"fd":0,"val":3,"pm":0,"n":"BALLESTA GARRIDO, EMILIO","d":"21","s":1,"m":8.3},{"pts":9,"t2m":3,"t2a":6,"t3m":1,"t3a":3,"ftm":0,"fta":0,"dr":4,"or":1,"tr":5,"ast":2,"stl":2,"tov":2,"blk":0,"blka":0,"pf":3,"fd":3,"val":11,"pm":0,"n":"HERNANDEZ MARIN, MIGUEL","d":"32","s":0,"m":22.68},{"pts":9,"t2m":4,"t2a":12,"t3m":0,"t3a":3,"ftm":1,"fta":2,"dr":8,"or":3,"tr":11,"ast":1,"stl":5,"tov":1,"blk":1,"blka":0,"pf":5,"fd":4,"val":13,"pm":0,"n":"LOPEZ CUBEROS, PABLO","d":"91","s":1,"m":28.5}],"top":[{"n":"GONZALEZ GARRIDO, JAIME","pts":17,"tr":7,"ast":4,"val":27},{"n":"FRANCO GARCIA , VICTOR MANUEL","pts":7,"tr":7,"ast":1,"val":14},{"n":"RAMOS RODRIGUEZ , JOSE CARLOS","pts":5,"tr":4,"ast":0,"val":6}],"OP":[{"pts":0,"t2m":0,"t2a":1,"t3m":0,"t3a":0,"ftm":0,"fta":2,"tr":1,"or":1,"ast":0,"stl":0,"tov":0,"blk":0,"pf":0,"val":-1,"n":"VERA MEZA, GABRIEL ALEJANDRO","m":0.97,"s":0},{"pts":5,"t2m":1,"t2a":2,"t3m":0,"t3a":0,"ftm":3,"fta":8,"tr":4,"or":0,"ast":0,"stl":0,"tov":0,"blk":0,"pf":3,"val":6,"n":"RAMOS RODRIGUEZ , JOSE CARLOS","m":8.72,"s":0},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":0,"tov":0,"blk":0,"pf":1,"val":-1,"n":"LOPEZ BURRERO, DAVID","m":4.1,"s":0},{"pts":6,"t2m":2,"t2a":3,"t3m":0,"t3a":0,"ftm":2,"fta":2,"tr":3,"or":1,"ast":2,"stl":1,"tov":3,"blk":0,"pf":5,"val":1,"n":"DOMÍNGUEZ RASCO, ANDRES","m":18.23,"s":1},{"pts":7,"t2m":3,"t2a":5,"t3m":0,"t3a":3,"ftm":1,"fta":2,"tr":7,"or":0,"ast":1,"stl":2,"tov":0,"blk":1,"pf":2,"val":14,"n":"FRANCO GARCIA , VICTOR MANUEL","m":20.0,"s":1},{"pts":0,"t2m":0,"t2a":2,"t3m":0,"t3a":2,"ftm":0,"fta":0,"tr":3,"or":0,"ast":2,"stl":0,"tov":4,"blk":0,"pf":2,"val":-5,"n":"CACERES BLANCO , JOSE MANUEL","m":25.77,"s":0},{"pts":4,"t2m":2,"t2a":6,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":3,"or":1,"ast":0,"stl":0,"tov":4,"blk":0,"pf":0,"val":-2,"n":"MARTIN FERNANDEZ, JOSE MARIA","m":17.63,"s":0},{"pts":5,"t2m":1,"t2a":3,"t3m":1,"t3a":6,"ftm":0,"fta":0,"tr":4,"or":0,"ast":1,"stl":1,"tov":4,"blk":0,"pf":1,"val":3,"n":"CORDERO TOSCANO , JAVIER","m":24.68,"s":1},{"pts":17,"t2m":5,"t2a":5,"t3m":1,"t3a":2,"ftm":4,"fta":8,"tr":7,"or":0,"ast":4,"stl":4,"tov":4,"blk":0,"pf":1,"val":27,"n":"GONZALEZ GARRIDO, JAIME","m":24.48,"s":0},{"pts":6,"t2m":1,"t2a":5,"t3m":1,"t3a":3,"ftm":1,"fta":2,"tr":2,"or":0,"ast":1,"stl":2,"tov":5,"blk":0,"pf":1,"val":0,"n":"VIZCAÍNO DOMÍNGUEZ , DAVID","m":27.55,"s":1},{"pts":3,"t2m":0,"t2a":0,"t3m":1,"t3a":2,"ftm":0,"fta":0,"tr":2,"or":0,"ast":0,"stl":1,"tov":1,"blk":0,"pf":1,"val":3,"n":"REVUELTA ACEVEDO , FRANCISCO JAVIER","m":14.23,"s":1},{"pts":4,"t2m":2,"t2a":5,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":1,"or":1,"ast":0,"stl":0,"tov":1,"blk":0,"pf":2,"val":-1,"n":"ARAGON DE LA CORTE , LUIS","m":13.53,"s":0}]},{"j":3,"rv":"Ciudad de Palos","rvFull":"CB CIUDAD DE PALOS","h":1,"ot":0,"L":{"pts":77,"t2m":19,"t2a":42,"t3m":8,"t3a":30,"ftm":15,"fta":28,"dr":32,"or":21,"tr":53,"ast":16,"stl":11,"tov":22,"blk":0,"blka":2,"pf":24,"fd":22,"val":73,"pm":0},"O":{"pts":61,"t2m":21,"t2a":36,"t3m":3,"t3a":28,"ftm":10,"fta":25,"dr":22,"or":11,"tr":33,"ast":12,"stl":13,"tov":17,"blk":2,"blka":0,"pf":23,"fd":24,"val":50,"pm":0},"P":[{"pts":6,"t2m":0,"t2a":0,"t3m":2,"t3a":3,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":5,"pm":0,"n":"ABAD MORUNO, ANDRES","d":"0","s":0,"m":3.25},{"pts":2,"t2m":1,"t2a":1,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":1,"or":0,"tr":1,"ast":0,"stl":0,"tov":1,"blk":0,"blka":0,"pf":1,"fd":0,"val":1,"pm":-6,"n":"SALVIA DIAZ, FABIO","d":"2","s":0,"m":5.23},{"pts":1,"t2m":0,"t2a":1,"t3m":0,"t3a":2,"ftm":1,"fta":2,"dr":4,"or":0,"tr":4,"ast":2,"stl":0,"tov":2,"blk":0,"blka":0,"pf":4,"fd":2,"val":-1,"pm":-8,"n":"BARRENO MERINO, LUIS","d":"3","s":0,"m":19.97},{"pts":15,"t2m":3,"t2a":8,"t3m":2,"t3a":3,"ftm":3,"fta":4,"dr":3,"or":3,"tr":6,"ast":1,"stl":1,"tov":5,"blk":0,"blka":0,"pf":1,"fd":3,"val":13,"pm":3,"n":"FERNANDEZ GARCIA, IGNACIO","d":"5","s":0,"m":18.67},{"pts":6,"t2m":0,"t2a":0,"t3m":2,"t3a":8,"ftm":0,"fta":0,"dr":1,"or":0,"tr":1,"ast":3,"stl":1,"tov":2,"blk":0,"blka":0,"pf":1,"fd":0,"val":2,"pm":23,"n":"LUCERO BARBEITO, TOMAS JOSE","d":"7","s":1,"m":18.32},{"pts":16,"t2m":5,"t2a":8,"t3m":1,"t3a":4,"ftm":3,"fta":6,"dr":7,"or":8,"tr":15,"ast":0,"stl":4,"tov":4,"blk":0,"blka":1,"pf":2,"fd":4,"val":23,"pm":24,"n":"FLORENTINO MONTERO, RANDY JHONSSON","d":"12","s":1,"m":32.5},{"pts":3,"t2m":1,"t2a":1,"t3m":0,"t3a":0,"ftm":1,"fta":2,"dr":1,"or":1,"tr":2,"ast":0,"stl":1,"tov":0,"blk":0,"blka":0,"pf":2,"fd":1,"val":4,"pm":-5,"n":"JUVIÑA FERNANDEZ, ALBERTO","d":"14","s":0,"m":7.55},{"pts":4,"t2m":0,"t2a":0,"t3m":0,"t3a":3,"ftm":4,"fta":6,"dr":2,"or":3,"tr":5,"ast":1,"stl":0,"tov":1,"blk":0,"blka":0,"pf":0,"fd":2,"val":6,"pm":11,"n":"RUIZ ARENAS, CARLOS","d":"16","s":1,"m":23.88},{"pts":12,"t2m":5,"t2a":13,"t3m":0,"t3a":2,"ftm":2,"fta":6,"dr":5,"or":2,"tr":7,"ast":3,"stl":0,"tov":3,"blk":0,"blka":0,"pf":5,"fd":6,"val":6,"pm":18,"n":"RUEDA MURIEL, MIGUEL ANGEL","d":"17","s":1,"m":20.03},{"pts":1,"t2m":0,"t2a":1,"t3m":0,"t3a":0,"ftm":1,"fta":2,"dr":0,"or":1,"tr":1,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":3,"fd":1,"val":-2,"pm":-1,"n":"BALLESTA GARRIDO, EMILIO","d":"21","s":0,"m":8.02},{"pts":0,"t2m":0,"t2a":2,"t3m":0,"t3a":3,"ftm":0,"fta":0,"dr":4,"or":2,"tr":6,"ast":4,"stl":2,"tov":3,"blk":0,"blka":0,"pf":3,"fd":3,"val":4,"pm":5,"n":"HERNANDEZ MARIN, MIGUEL","d":"32","s":0,"m":17.1},{"pts":11,"t2m":4,"t2a":7,"t3m":1,"t3a":2,"ftm":0,"fta":0,"dr":4,"or":1,"tr":5,"ast":2,"stl":2,"tov":1,"blk":0,"blka":1,"pf":2,"fd":0,"val":12,"pm":16,"n":"LOPEZ CUBEROS, PABLO","d":"91","s":1,"m":25.4}],"top":[{"n":"BORRALLO DÍAZ, SERGIO","pts":16,"tr":7,"ast":0,"val":15},{"n":"MILLÁN CONEJERO, MIGUEL","pts":9,"tr":5,"ast":1,"val":10},{"n":"HERNÁNDEZ MÁRQUEZ, ALEJANDRO","pts":4,"tr":8,"ast":5,"val":8}],"OP":[{"pts":10,"t2m":2,"t2a":5,"t3m":1,"t3a":5,"ftm":3,"fta":6,"tr":1,"or":1,"ast":2,"stl":1,"tov":3,"blk":0,"pf":0,"val":7,"n":"ROMERO GARCIA, JESUS","m":25.2,"s":1},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":0,"tov":1,"blk":0,"pf":0,"val":-2,"n":"MINCHON GONZALEZ, JUAN BAUTISTA","m":2.45,"s":0},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":0,"tov":0,"blk":0,"pf":1,"val":-1,"n":"BARROSO MURILLO, ALEJANDRO","m":4.3,"s":0},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":2,"or":0,"ast":0,"stl":1,"tov":2,"blk":0,"pf":1,"val":-1,"n":"SILVEIRA DOMINGUEZ, MAURO ALESANDRO","m":10.1,"s":0},{"pts":12,"t2m":3,"t2a":4,"t3m":1,"t3a":6,"ftm":3,"fta":6,"tr":2,"or":1,"ast":3,"stl":1,"tov":1,"blk":0,"pf":4,"val":7,"n":"FERNANDEZ CANO, ADRIAN","m":27.58,"s":1},{"pts":9,"t2m":4,"t2a":5,"t3m":0,"t3a":2,"ftm":1,"fta":6,"tr":5,"or":2,"ast":1,"stl":1,"tov":2,"blk":1,"pf":2,"val":10,"n":"MILLÁN CONEJERO, MIGUEL","m":21.98,"s":1},{"pts":2,"t2m":1,"t2a":2,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":1,"or":0,"ast":0,"stl":0,"tov":1,"blk":0,"pf":2,"val":-1,"n":"SALVATELLA NIETO, MANUEL","m":16.83,"s":0},{"pts":3,"t2m":1,"t2a":2,"t3m":0,"t3a":0,"ftm":1,"fta":1,"tr":3,"or":1,"ast":0,"stl":1,"tov":0,"blk":0,"pf":3,"val":4,"n":"OLIVA DOMINGUEZ, MANUEL JESUS","m":10.72,"s":1},{"pts":16,"t2m":6,"t2a":7,"t3m":1,"t3a":3,"ftm":1,"fta":2,"tr":7,"or":3,"ast":0,"stl":0,"tov":3,"blk":0,"pf":5,"val":15,"n":"BORRALLO DÍAZ, SERGIO","m":27.13,"s":1},{"pts":5,"t2m":2,"t2a":3,"t3m":0,"t3a":1,"ftm":1,"fta":2,"tr":2,"or":1,"ast":0,"stl":1,"tov":1,"blk":1,"pf":0,"val":7,"n":"GONZALEZ BUENO, CARLOS","m":6.4,"s":0},{"pts":0,"t2m":0,"t2a":1,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":2,"or":0,"ast":1,"stl":2,"tov":2,"blk":0,"pf":3,"val":-2,"n":"MARTIN JIMENEZ, ALVARO","m":16.98,"s":0},{"pts":4,"t2m":2,"t2a":7,"t3m":0,"t3a":8,"ftm":0,"fta":2,"tr":8,"or":2,"ast":5,"stl":5,"tov":1,"blk":0,"pf":1,"val":8,"n":"HERNÁNDEZ MÁRQUEZ, ALEJANDRO","m":30.2,"s":0}]},{"j":4,"rv":"Bonares","rvFull":"AYUNTAMIENTO DE BONARES","h":0,"ot":0,"L":{"pts":78,"t2m":23,"t2a":42,"t3m":6,"t3a":34,"ftm":14,"fta":27,"dr":40,"or":18,"tr":58,"ast":14,"stl":10,"tov":17,"blk":1,"blka":7,"pf":23,"fd":25,"val":79,"pm":0},"O":{"pts":79,"t2m":22,"t2a":48,"t3m":6,"t3a":28,"ftm":17,"fta":23,"dr":35,"or":8,"tr":43,"ast":15,"stl":9,"tov":14,"blk":7,"blka":1,"pf":26,"fd":18,"val":76,"pm":0},"P":[{"pts":11,"t2m":1,"t2a":1,"t3m":3,"t3a":7,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":2,"stl":0,"tov":0,"blk":0,"blka":1,"pf":0,"fd":0,"val":8,"pm":5,"n":"ABAD MORUNO, ANDRES","d":"0","s":0,"m":8.0},{"pts":4,"t2m":2,"t2a":7,"t3m":0,"t3a":2,"ftm":0,"fta":0,"dr":5,"or":2,"tr":7,"ast":0,"stl":0,"tov":0,"blk":0,"blka":1,"pf":2,"fd":1,"val":2,"pm":5,"n":"GONZALEZ RODRIGUEZ, MARIO","d":"00","s":0,"m":13.97},{"pts":2,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":2,"fta":2,"dr":0,"or":1,"tr":1,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":1,"fd":1,"val":3,"pm":-3,"n":"SALVIA DIAZ, FABIO","d":"2","s":0,"m":2.77},{"pts":5,"t2m":2,"t2a":2,"t3m":0,"t3a":2,"ftm":1,"fta":2,"dr":2,"or":1,"tr":3,"ast":1,"stl":0,"tov":0,"blk":0,"blka":2,"pf":3,"fd":1,"val":2,"pm":3,"n":"BARRENO MERINO, LUIS","d":"3","s":0,"m":11.58},{"pts":7,"t2m":2,"t2a":6,"t3m":0,"t3a":5,"ftm":3,"fta":4,"dr":8,"or":2,"tr":10,"ast":1,"stl":2,"tov":5,"blk":0,"blka":1,"pf":4,"fd":7,"val":7,"pm":-11,"n":"FERNANDEZ GARCIA, IGNACIO","d":"5","s":1,"m":32.57},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":1,"or":0,"tr":1,"ast":1,"stl":0,"tov":2,"blk":0,"blka":0,"pf":0,"fd":1,"val":1,"pm":-1,"n":"LUCERO BARBEITO, TOMAS JOSE","d":"7","s":0,"m":8.02},{"pts":17,"t2m":5,"t2a":9,"t3m":1,"t3a":6,"ftm":4,"fta":10,"dr":10,"or":1,"tr":11,"ast":2,"stl":6,"tov":6,"blk":0,"blka":0,"pf":6,"fd":6,"val":15,"pm":-3,"n":"FLORENTINO MONTERO, RANDY JHONSSON","d":"12","s":1,"m":28.85},{"pts":2,"t2m":1,"t2a":1,"t3m":0,"t3a":0,"ftm":0,"fta":1,"dr":0,"or":0,"tr":0,"ast":2,"stl":1,"tov":1,"blk":0,"blka":0,"pf":2,"fd":0,"val":1,"pm":4,"n":"JUVIÑA FERNANDEZ, ALBERTO","d":"14","s":0,"m":13.08},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":2,"ftm":0,"fta":0,"dr":3,"or":1,"tr":4,"ast":1,"stl":0,"tov":0,"blk":0,"blka":0,"pf":1,"fd":1,"val":3,"pm":-10,"n":"RUIZ ARENAS, CARLOS","d":"16","s":1,"m":21.05},{"pts":9,"t2m":3,"t2a":5,"t3m":1,"t3a":3,"ftm":0,"fta":0,"dr":5,"or":2,"tr":7,"ast":0,"stl":0,"tov":1,"blk":0,"blka":1,"pf":1,"fd":0,"val":9,"pm":3,"n":"BALLESTA GARRIDO, EMILIO","d":"21","s":1,"m":14.97},{"pts":10,"t2m":2,"t2a":4,"t3m":1,"t3a":4,"ftm":3,"fta":7,"dr":3,"or":2,"tr":5,"ast":2,"stl":1,"tov":0,"blk":0,"blka":1,"pf":1,"fd":6,"val":13,"pm":9,"n":"HERNANDEZ MARIN, MIGUEL","d":"32","s":0,"m":23.05},{"pts":11,"t2m":5,"t2a":7,"t3m":0,"t3a":3,"ftm":1,"fta":1,"dr":3,"or":6,"tr":9,"ast":2,"stl":0,"tov":2,"blk":1,"blka":0,"pf":1,"fd":1,"val":16,"pm":-6,"n":"LOPEZ CUBEROS, PABLO","d":"91","s":1,"m":21.98}],"top":[{"n":"TERRERO OVALLES, ESMERLIN","pts":25,"tr":9,"ast":0,"val":25},{"n":"CHAPARRO MARTIN, SANTIAGO","pts":13,"tr":8,"ast":4,"val":20},{"n":"AVILES CARRASCO, MARCOS","pts":14,"tr":5,"ast":0,"val":16}],"OP":[{"pts":7,"t2m":3,"t2a":7,"t3m":0,"t3a":1,"ftm":1,"fta":2,"tr":2,"or":0,"ast":4,"stl":0,"tov":4,"blk":0,"pf":2,"val":2,"n":"ORTEGA ESPINAR, ALEJANDRO","m":28.15,"s":1},{"pts":13,"t2m":3,"t2a":7,"t3m":1,"t3a":5,"ftm":4,"fta":4,"tr":8,"or":0,"ast":4,"stl":1,"tov":1,"blk":0,"pf":0,"val":20,"n":"CHAPARRO MARTIN, SANTIAGO","m":31.28,"s":1},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":1,"or":0,"ast":0,"stl":0,"tov":1,"blk":0,"pf":1,"val":-2,"n":"AVILES CARRASCO, PABLO","m":4.62,"s":0},{"pts":14,"t2m":3,"t2a":7,"t3m":2,"t3a":5,"ftm":2,"fta":4,"tr":5,"or":2,"ast":0,"stl":4,"tov":1,"blk":2,"pf":4,"val":16,"n":"AVILES CARRASCO, MARCOS","m":26.68,"s":1},{"pts":3,"t2m":1,"t2a":1,"t3m":0,"t3a":2,"ftm":1,"fta":2,"tr":7,"or":3,"ast":3,"stl":0,"tov":1,"blk":2,"pf":4,"val":8,"n":"RODRIGUEZ RAMOS, JUAN JOSE","m":17.93,"s":1},{"pts":5,"t2m":2,"t2a":4,"t3m":0,"t3a":5,"ftm":1,"fta":1,"tr":2,"or":1,"ast":0,"stl":0,"tov":1,"blk":0,"pf":2,"val":-2,"n":"LAHLIL EL MAOUAKI, ABDELKADER","m":19.22,"s":1},{"pts":4,"t2m":0,"t2a":1,"t3m":1,"t3a":2,"ftm":1,"fta":2,"tr":1,"or":0,"ast":4,"stl":0,"tov":2,"blk":0,"pf":5,"val":-1,"n":"YÁÑEZ GARCIA, JESUS","m":18.13,"s":0},{"pts":25,"t2m":6,"t2a":16,"t3m":2,"t3a":7,"ftm":7,"fta":8,"tr":9,"or":1,"ast":0,"stl":4,"tov":3,"blk":2,"pf":2,"val":25,"n":"TERRERO OVALLES, ESMERLIN","m":25.55,"s":0},{"pts":2,"t2m":1,"t2a":1,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":3,"or":0,"ast":0,"stl":0,"tov":0,"blk":0,"pf":3,"val":1,"n":"GONZALEZ MONTES, MARIO","m":11.83,"s":0},{"pts":4,"t2m":2,"t2a":3,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":3,"or":1,"ast":0,"stl":0,"tov":0,"blk":0,"pf":1,"val":5,"n":"VELO CARRASCO, MANUEL JESUS","m":5.63,"s":0},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":0,"tov":0,"blk":0,"pf":0,"val":0,"n":"VÁZQUEZ CONEJO, BENJAMIN","m":4.77,"s":0},{"pts":2,"t2m":1,"t2a":1,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":2,"or":0,"ast":0,"stl":0,"tov":0,"blk":1,"pf":2,"val":4,"n":"DE ALARCON REGUERO, JESUS","m":6.08,"s":0}]},{"j":5,"rv":"Mercantil","rvFull":"CIRCULO MERCANTIL E INDUSTRIAL","h":1,"ot":0,"L":{"pts":52,"t2m":9,"t2a":33,"t3m":8,"t3a":22,"ftm":10,"fta":19,"dr":23,"or":10,"tr":33,"ast":9,"stl":9,"tov":20,"blk":2,"blka":3,"pf":18,"fd":16,"val":33,"pm":0},"O":{"pts":69,"t2m":21,"t2a":40,"t3m":6,"t3a":26,"ftm":9,"fta":18,"dr":29,"or":13,"tr":42,"ast":12,"stl":13,"tov":15,"blk":3,"blka":2,"pf":16,"fd":16,"val":74,"pm":0},"P":[{"pts":8,"t2m":1,"t2a":3,"t3m":2,"t3a":3,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":1,"blk":0,"blka":0,"pf":3,"fd":0,"val":1,"pm":-13,"n":"ABAD MORUNO, ANDRES","d":"0","s":1,"m":8.3},{"pts":10,"t2m":2,"t2a":5,"t3m":1,"t3a":1,"ftm":3,"fta":3,"dr":2,"or":4,"tr":6,"ast":1,"stl":3,"tov":3,"blk":0,"blka":0,"pf":4,"fd":4,"val":14,"pm":6,"n":"GONZALEZ RODRIGUEZ, MARIO","d":"00","s":0,"m":23.22},{"pts":0,"t2m":0,"t2a":1,"t3m":0,"t3a":2,"ftm":0,"fta":0,"dr":1,"or":0,"tr":1,"ast":0,"stl":1,"tov":1,"blk":0,"blka":0,"pf":1,"fd":1,"val":-2,"pm":-10,"n":"BARRENO MERINO, LUIS","d":"3","s":0,"m":15.25},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":2,"ftm":0,"fta":0,"dr":2,"or":0,"tr":2,"ast":1,"stl":0,"tov":2,"blk":0,"blka":0,"pf":0,"fd":0,"val":-1,"pm":-8,"n":"LUCERO BARBEITO, TOMAS JOSE","d":"7","s":0,"m":15.18},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":0,"pm":0,"n":"GUTIERREZ ATOÑANZAS, JAVIER","d":"9","s":0,"m":0.0},{"pts":12,"t2m":1,"t2a":6,"t3m":2,"t3a":8,"ftm":4,"fta":4,"dr":4,"or":3,"tr":7,"ast":2,"stl":1,"tov":3,"blk":0,"blka":0,"pf":0,"fd":3,"val":11,"pm":-8,"n":"FLORENTINO MONTERO, RANDY JHONSSON","d":"12","s":1,"m":32.55},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":1,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":-1,"pm":0,"n":"JUVIÑA FERNANDEZ, ALBERTO","d":"14","s":0,"m":4.55},{"pts":3,"t2m":0,"t2a":0,"t3m":1,"t3a":2,"ftm":0,"fta":2,"dr":2,"or":1,"tr":3,"ast":2,"stl":0,"tov":2,"blk":0,"blka":0,"pf":3,"fd":1,"val":1,"pm":-7,"n":"RUIZ ARENAS, CARLOS","d":"16","s":1,"m":24.73},{"pts":7,"t2m":2,"t2a":13,"t3m":0,"t3a":1,"ftm":3,"fta":6,"dr":5,"or":0,"tr":5,"ast":3,"stl":2,"tov":4,"blk":1,"blka":2,"pf":2,"fd":3,"val":-2,"pm":-16,"n":"RUEDA MURIEL, MIGUEL ANGEL","d":"17","s":1,"m":34.43},{"pts":3,"t2m":0,"t2a":0,"t3m":1,"t3a":1,"ftm":0,"fta":0,"dr":3,"or":1,"tr":4,"ast":0,"stl":1,"tov":2,"blk":0,"blka":0,"pf":2,"fd":0,"val":4,"pm":-13,"n":"VERGARA EGEA, SERGIO","d":"19","s":1,"m":16.18},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":0,"or":1,"tr":1,"ast":0,"stl":0,"tov":1,"blk":0,"blka":0,"pf":0,"fd":1,"val":1,"pm":-8,"n":"BALLESTA GARRIDO, EMILIO","d":"21","s":0,"m":3.02},{"pts":9,"t2m":3,"t2a":5,"t3m":1,"t3a":1,"ftm":0,"fta":4,"dr":4,"or":0,"tr":4,"ast":0,"stl":1,"tov":1,"blk":1,"blka":1,"pf":3,"fd":3,"val":7,"pm":-8,"n":"LOPEZ CUBEROS, PABLO","d":"91","s":0,"m":22.5}],"top":[{"n":"WATSON COMELLAS, MIGUEL JAMES","pts":9,"tr":6,"ast":1,"val":16},{"n":"ROPERO BENITEZ, JOSE","pts":10,"tr":5,"ast":1,"val":15},{"n":"CANDILEJO EGEA, JAVIER","pts":19,"tr":9,"ast":0,"val":14}],"OP":[{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":0,"tov":0,"blk":0,"pf":0,"val":-1,"n":"CUTIÑO VERGARA, JOSÉ ÁNGEL","m":7.35,"s":1},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":1,"tov":0,"blk":0,"pf":0,"val":2,"n":"MARÍN VILLAVERDE, ALBERTO","m":8.02,"s":0},{"pts":1,"t2m":0,"t2a":3,"t3m":0,"t3a":2,"ftm":1,"fta":2,"tr":2,"or":0,"ast":1,"stl":1,"tov":2,"blk":0,"pf":3,"val":-5,"n":"MORENO NIETO, RAMON","m":19.25,"s":1},{"pts":5,"t2m":1,"t2a":3,"t3m":1,"t3a":3,"ftm":0,"fta":0,"tr":4,"or":1,"ast":2,"stl":2,"tov":1,"blk":0,"pf":0,"val":11,"n":"CAMPOS PACHECO, MANUEL","m":19.95,"s":0},{"pts":14,"t2m":4,"t2a":5,"t3m":2,"t3a":5,"ftm":0,"fta":0,"tr":3,"or":0,"ast":2,"stl":2,"tov":3,"blk":0,"pf":4,"val":10,"n":"MARTÍNEZ BERNAL, ALFONSO","m":24.25,"s":1},{"pts":6,"t2m":3,"t2a":5,"t3m":0,"t3a":1,"ftm":0,"fta":1,"tr":8,"or":4,"ast":2,"stl":0,"tov":1,"blk":0,"pf":2,"val":9,"n":"PÉREZ PASCUAL, ÁLVARO","m":21.3,"s":0},{"pts":2,"t2m":1,"t2a":1,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":2,"or":1,"ast":2,"stl":1,"tov":1,"blk":0,"pf":2,"val":3,"n":"SÁNCHEZ DE MOVELLÁN RUIZ, RICARDO","m":18.03,"s":0},{"pts":3,"t2m":1,"t2a":3,"t3m":0,"t3a":2,"ftm":1,"fta":2,"tr":3,"or":0,"ast":1,"stl":0,"tov":3,"blk":0,"pf":0,"val":0,"n":"BARCELÓ JIMENEZ, PABLO","m":9.32,"s":0},{"pts":10,"t2m":2,"t2a":5,"t3m":2,"t3a":5,"ftm":0,"fta":0,"tr":5,"or":1,"ast":1,"stl":3,"tov":0,"blk":1,"pf":0,"val":15,"n":"ROPERO BENITEZ, JOSE","m":24.3,"s":0},{"pts":19,"t2m":5,"t2a":10,"t3m":1,"t3a":5,"ftm":6,"fta":11,"tr":9,"or":2,"ast":0,"stl":1,"tov":3,"blk":1,"pf":4,"val":14,"n":"CANDILEJO EGEA, JAVIER","m":23.6,"s":1},{"pts":9,"t2m":4,"t2a":5,"t3m":0,"t3a":0,"ftm":1,"fta":2,"tr":6,"or":4,"ast":1,"stl":2,"tov":1,"blk":1,"pf":1,"val":16,"n":"WATSON COMELLAS, MIGUEL JAMES","m":24.55,"s":1}]},{"j":6,"rv":"Aljaraque","rvFull":"SECCIÓN DEPORTIVA ALJARAQUE","h":0,"ot":1,"L":{"pts":75,"t2m":17,"t2a":45,"t3m":8,"t3a":38,"ftm":17,"fta":32,"dr":32,"or":23,"tr":55,"ast":11,"stl":6,"tov":20,"blk":2,"blka":2,"pf":31,"fd":25,"val":48,"pm":0},"O":{"pts":93,"t2m":22,"t2a":39,"t3m":10,"t3a":38,"ftm":19,"fta":35,"dr":37,"or":14,"tr":51,"ast":10,"stl":11,"tov":18,"blk":2,"blka":2,"pf":29,"fd":28,"val":85,"pm":0},"P":[{"pts":9,"t2m":1,"t2a":4,"t3m":2,"t3a":13,"ftm":1,"fta":1,"dr":0,"or":1,"tr":1,"ast":1,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":-3,"pm":-24,"n":"ABAD MORUNO, ANDRES","d":"0","s":1,"m":22.0},{"pts":12,"t2m":5,"t2a":7,"t3m":0,"t3a":2,"ftm":2,"fta":7,"dr":6,"or":4,"tr":10,"ast":0,"stl":0,"tov":1,"blk":0,"blka":1,"pf":5,"fd":6,"val":12,"pm":-11,"n":"GONZALEZ RODRIGUEZ, MARIO","d":"00","s":0,"m":23.7},{"pts":17,"t2m":2,"t2a":3,"t3m":3,"t3a":8,"ftm":4,"fta":4,"dr":3,"or":0,"tr":3,"ast":2,"stl":1,"tov":2,"blk":0,"blka":0,"pf":5,"fd":3,"val":13,"pm":2,"n":"BARRENO MERINO, LUIS","d":"3","s":0,"m":22.32},{"pts":3,"t2m":0,"t2a":0,"t3m":1,"t3a":5,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":1,"blk":0,"blka":0,"pf":1,"fd":0,"val":-3,"pm":-4,"n":"LUCERO BARBEITO, TOMAS JOSE","d":"7","s":0,"m":9.97},{"pts":6,"t2m":2,"t2a":6,"t3m":0,"t3a":3,"ftm":2,"fta":4,"dr":4,"or":1,"tr":5,"ast":2,"stl":1,"tov":4,"blk":1,"blka":0,"pf":5,"fd":3,"val":0,"pm":-3,"n":"FLORENTINO MONTERO, RANDY JHONSSON","d":"12","s":1,"m":21.4},{"pts":6,"t2m":3,"t2a":3,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":2,"or":0,"tr":2,"ast":3,"stl":2,"tov":4,"blk":0,"blka":0,"pf":2,"fd":0,"val":7,"pm":-11,"n":"JUVIÑA FERNANDEZ, ALBERTO","d":"14","s":0,"m":21.92},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":1,"ftm":0,"fta":0,"dr":4,"or":0,"tr":4,"ast":1,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":1,"val":5,"pm":-20,"n":"RUIZ ARENAS, CARLOS","d":"16","s":1,"m":31.6},{"pts":14,"t2m":3,"t2a":12,"t3m":2,"t3a":4,"ftm":2,"fta":2,"dr":9,"or":4,"tr":13,"ast":1,"stl":1,"tov":6,"blk":0,"blka":0,"pf":5,"fd":5,"val":12,"pm":0,"n":"RUEDA MURIEL, MIGUEL ANGEL","d":"17","s":1,"m":33.85},{"pts":0,"t2m":0,"t2a":2,"t3m":0,"t3a":0,"ftm":0,"fta":2,"dr":1,"or":3,"tr":4,"ast":0,"stl":0,"tov":2,"blk":1,"blka":0,"pf":2,"fd":1,"val":-2,"pm":-17,"n":"VERGARA EGEA, SERGIO","d":"19","s":0,"m":11.08},{"pts":8,"t2m":1,"t2a":8,"t3m":0,"t3a":2,"ftm":6,"fta":12,"dr":3,"or":10,"tr":13,"ast":1,"stl":1,"tov":0,"blk":0,"blka":1,"pf":5,"fd":6,"val":8,"pm":-2,"n":"LOPEZ CUBEROS, PABLO","d":"91","s":1,"m":27.08}],"top":[{"n":"VAZQUEZ SUAREZ, JAVIER","pts":24,"tr":13,"ast":0,"val":28},{"n":"VEGUILLA SANCHEZ, ALEJANDRO","pts":20,"tr":7,"ast":0,"val":25},{"n":"LLAMAS JIMENEZ, ÁLVARO","pts":15,"tr":6,"ast":7,"val":17}],"OP":[{"pts":2,"t2m":1,"t2a":2,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":0,"tov":0,"blk":1,"pf":5,"val":-3,"n":"PARDIÑAS CASTRO, DARÍO","m":8.98,"s":0},{"pts":15,"t2m":3,"t2a":9,"t3m":1,"t3a":5,"ftm":6,"fta":7,"tr":6,"or":2,"ast":7,"stl":4,"tov":5,"blk":0,"pf":4,"val":17,"n":"LLAMAS JIMENEZ, ÁLVARO","m":30.9,"s":0},{"pts":24,"t2m":7,"t2a":12,"t3m":2,"t3a":3,"ftm":4,"fta":6,"tr":13,"or":5,"ast":0,"stl":0,"tov":1,"blk":1,"pf":4,"val":28,"n":"VAZQUEZ SUAREZ, JAVIER","m":30.97,"s":1},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"tr":0,"or":0,"ast":0,"stl":0,"tov":0,"blk":0,"pf":0,"val":0,"n":"MARTINEZ OLMEDO, EDUARDO","m":2.22,"s":0},{"pts":20,"t2m":3,"t2a":3,"t3m":3,"t3a":6,"ftm":5,"fta":8,"tr":7,"or":0,"ast":0,"stl":1,"tov":2,"blk":0,"pf":1,"val":25,"n":"VEGUILLA SANCHEZ, ALEJANDRO","m":31.28,"s":1},{"pts":1,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":1,"fta":2,"tr":1,"or":1,"ast":0,"stl":0,"tov":0,"blk":0,"pf":1,"val":1,"n":"GOMEZ GONZALEZ, MANUEL","m":3.95,"s":0},{"pts":7,"t2m":2,"t2a":2,"t3m":1,"t3a":7,"ftm":0,"fta":2,"tr":2,"or":1,"ast":0,"stl":1,"tov":2,"blk":0,"pf":0,"val":3,"n":"PEREZ SAENZ, ISIDORO","m":16.82,"s":0},{"pts":13,"t2m":2,"t2a":2,"t3m":3,"t3a":7,"ftm":0,"fta":2,"tr":4,"or":1,"ast":0,"stl":1,"tov":1,"blk":0,"pf":3,"val":10,"n":"MORILLO LEON, DANIEL","m":29.42,"s":1},{"pts":4,"t2m":2,"t2a":5,"t3m":0,"t3a":2,"ftm":0,"fta":3,"tr":6,"or":1,"ast":2,"stl":3,"tov":2,"blk":0,"pf":3,"val":4,"n":"SALGUERO CARRERO, PABLO","m":27.82,"s":1},{"pts":0,"t2m":0,"t2a":1,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":3,"or":1,"ast":1,"stl":0,"tov":0,"blk":0,"pf":4,"val":-2,"n":"VAQUERO HERNÁNDEZ, YAGO","m":8.58,"s":1},{"pts":7,"t2m":2,"t2a":3,"t3m":0,"t3a":3,"ftm":3,"fta":4,"tr":6,"or":1,"ast":0,"stl":0,"tov":4,"blk":0,"pf":2,"val":4,"n":"BENÍTEZ SIERRA, FRANCISCO","m":18.92,"s":0},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":3,"ftm":0,"fta":1,"tr":3,"or":1,"ast":0,"stl":1,"tov":1,"blk":0,"pf":1,"val":-1,"n":"CORRALES GARCÍA, CARLOS","m":15.07,"s":0}]},{"j":7,"rv":"Coria","rvFull":"CB CORIA","h":1,"ot":0,"L":{"pts":64,"t2m":11,"t2a":37,"t3m":8,"t3a":25,"ftm":18,"fta":33,"dr":32,"or":15,"tr":47,"ast":13,"stl":4,"tov":18,"blk":1,"blka":2,"pf":22,"fd":26,"val":55,"pm":0},"O":{"pts":68,"t2m":14,"t2a":38,"t3m":9,"t3a":27,"ftm":13,"fta":28,"dr":28,"or":10,"tr":38,"ast":10,"stl":12,"tov":15,"blk":2,"blka":1,"pf":26,"fd":20,"val":51,"pm":0},"P":[{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":0,"pm":-2,"n":"ABAD MORUNO, ANDRES","d":"0","s":0,"m":3.55},{"pts":11,"t2m":1,"t2a":3,"t3m":2,"t3a":3,"ftm":3,"fta":4,"dr":4,"or":5,"tr":9,"ast":1,"stl":0,"tov":2,"blk":1,"blka":0,"pf":2,"fd":2,"val":16,"pm":5,"n":"GONZALEZ RODRIGUEZ, MARIO","d":"00","s":1,"m":18.75},{"pts":3,"t2m":0,"t2a":1,"t3m":0,"t3a":1,"ftm":3,"fta":4,"dr":3,"or":0,"tr":3,"ast":1,"stl":0,"tov":0,"blk":0,"blka":0,"pf":4,"fd":2,"val":2,"pm":-7,"n":"BARRENO MERINO, LUIS","d":"3","s":0,"m":12.07},{"pts":4,"t2m":1,"t2a":7,"t3m":0,"t3a":2,"ftm":2,"fta":4,"dr":2,"or":1,"tr":3,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":2,"fd":2,"val":-3,"pm":-10,"n":"LUCERO BARBEITO, TOMAS JOSE","d":"7","s":0,"m":16.53},{"pts":7,"t2m":1,"t2a":3,"t3m":1,"t3a":3,"ftm":2,"fta":4,"dr":5,"or":3,"tr":8,"ast":0,"stl":0,"tov":5,"blk":0,"blka":0,"pf":3,"fd":3,"val":4,"pm":1,"n":"FERNANDEZ DE CORDOVA MONTILLA, JOSE MARÍA","d":"9","s":0,"m":18.72},{"pts":13,"t2m":2,"t2a":7,"t3m":2,"t3a":8,"ftm":3,"fta":6,"dr":2,"or":2,"tr":4,"ast":1,"stl":1,"tov":3,"blk":0,"blka":1,"pf":2,"fd":4,"val":3,"pm":0,"n":"FLORENTINO MONTERO, RANDY JHONSSON","d":"12","s":1,"m":38.77},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":1,"or":0,"tr":1,"ast":2,"stl":0,"tov":1,"blk":0,"blka":0,"pf":1,"fd":0,"val":1,"pm":-1,"n":"JUVIÑA FERNANDEZ, ALBERTO","d":"14","s":0,"m":7.98},{"pts":4,"t2m":0,"t2a":1,"t3m":1,"t3a":1,"ftm":1,"fta":2,"dr":7,"or":3,"tr":10,"ast":5,"stl":3,"tov":2,"blk":0,"blka":0,"pf":4,"fd":1,"val":15,"pm":3,"n":"RUIZ ARENAS, CARLOS","d":"16","s":1,"m":22.75},{"pts":13,"t2m":2,"t2a":8,"t3m":2,"t3a":7,"ftm":3,"fta":7,"dr":6,"or":1,"tr":7,"ast":0,"stl":0,"tov":4,"blk":0,"blka":1,"pf":1,"fd":8,"val":7,"pm":-4,"n":"RUEDA MURIEL, MIGUEL ANGEL","d":"17","s":1,"m":33.07},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":0,"pm":-3,"n":"VERGARA EGEA, SERGIO","d":"19","s":0,"m":2.2},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":0,"ftm":0,"fta":0,"dr":0,"or":0,"tr":0,"ast":0,"stl":0,"tov":0,"blk":0,"blka":0,"pf":0,"fd":0,"val":0,"pm":0,"n":"GONZALEZ GONZALEZ, FRANCISCO JAVIER","d":"33","s":0,"m":0.0},{"pts":9,"t2m":4,"t2a":7,"t3m":0,"t3a":0,"ftm":1,"fta":2,"dr":2,"or":0,"tr":2,"ast":3,"stl":0,"tov":1,"blk":0,"blka":0,"pf":3,"fd":4,"val":10,"pm":-2,"n":"LOPEZ CUBEROS, PABLO","d":"91","s":1,"m":25.53}],"top":[{"n":"QUIROS RUIZ, MANUEL","pts":13,"tr":2,"ast":3,"val":15},{"n":"DOMINGUEZ JIMENEZ, FRANCISCO","pts":15,"tr":3,"ast":0,"val":10},{"n":"GONZALEZ MAYO, CARLOS","pts":8,"tr":1,"ast":0,"val":10}],"OP":[{"pts":3,"t2m":1,"t2a":2,"t3m":0,"t3a":2,"ftm":1,"fta":5,"tr":3,"or":1,"ast":0,"stl":0,"tov":0,"blk":0,"pf":1,"val":1,"n":"BARROSO DOMINGUEZ, DIEGO","m":14.9,"s":0},{"pts":7,"t2m":0,"t2a":2,"t3m":1,"t3a":2,"ftm":4,"fta":7,"tr":5,"or":0,"ast":0,"stl":1,"tov":1,"blk":1,"pf":4,"val":7,"n":"DE LOS SANTOS GONZALEZ, JOSE MANUEL","m":15.82,"s":1},{"pts":15,"t2m":3,"t2a":5,"t3m":2,"t3a":6,"ftm":3,"fta":6,"tr":3,"or":0,"ast":0,"stl":2,"tov":4,"blk":0,"pf":0,"val":10,"n":"DOMINGUEZ JIMENEZ, FRANCISCO","m":25.2,"s":0},{"pts":8,"t2m":1,"t2a":1,"t3m":2,"t3a":4,"ftm":0,"fta":0,"tr":1,"or":0,"ast":0,"stl":1,"tov":1,"blk":1,"pf":0,"val":10,"n":"GONZALEZ MAYO, CARLOS","m":17.15,"s":0},{"pts":5,"t2m":2,"t2a":2,"t3m":0,"t3a":0,"ftm":1,"fta":1,"tr":4,"or":2,"ast":1,"stl":0,"tov":2,"blk":0,"pf":2,"val":6,"n":"LLANO CASTELLO, MANUEL","m":15.47,"s":0},{"pts":0,"t2m":0,"t2a":2,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":3,"or":2,"ast":1,"stl":0,"tov":1,"blk":0,"pf":1,"val":-1,"n":"SANCHEZ SOLA, PABLO","m":8.07,"s":1},{"pts":10,"t2m":4,"t2a":12,"t3m":0,"t3a":1,"ftm":2,"fta":6,"tr":12,"or":5,"ast":3,"stl":1,"tov":2,"blk":0,"pf":5,"val":9,"n":"PALACIOS RUIZ, ALVARO","m":29.93,"s":1},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":0,"or":0,"ast":1,"stl":0,"tov":0,"blk":0,"pf":3,"val":-3,"n":"RODRIGUEZ LOPEZ, JUAN","m":10.02,"s":1},{"pts":13,"t2m":2,"t2a":5,"t3m":3,"t3a":6,"ftm":0,"fta":1,"tr":2,"or":0,"ast":3,"stl":5,"tov":1,"blk":0,"pf":1,"val":15,"n":"QUIROS RUIZ, MANUEL","m":28.13,"s":0},{"pts":7,"t2m":1,"t2a":5,"t3m":1,"t3a":2,"ftm":2,"fta":2,"tr":2,"or":0,"ast":1,"stl":1,"tov":2,"blk":0,"pf":2,"val":3,"n":"JIMENEZ JURADO, GUILLERMO","m":13.45,"s":1},{"pts":0,"t2m":0,"t2a":0,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":2,"or":0,"ast":0,"stl":1,"tov":0,"blk":0,"pf":3,"val":1,"n":"OSUNA RODRIGUEZ, RICARDO","m":10.73,"s":0},{"pts":0,"t2m":0,"t2a":2,"t3m":0,"t3a":1,"ftm":0,"fta":0,"tr":1,"or":0,"ast":0,"stl":0,"tov":1,"blk":0,"pf":4,"val":-7,"n":"ALONSO LORENZO, CARLOS","m":11.03,"s":0}]}];
+const NM={"FLORENTINO MONTERO, RANDY JHONSSON":"Randy Florentino","RUEDA MURIEL, MIGUEL ANGEL":"Miguel Ángel Rueda","LOPEZ CUBEROS, PABLO":"Pablo López Cuberos","RUIZ ARENAS, CARLOS":"Carlos Ruiz (C)","BARRENO MERINO, LUIS":"Luis Barreno","LUCERO BARBEITO, TOMAS JOSE":"Tomás Lucero","HERNANDEZ MARIN, MIGUEL":"Miguel Hernández","GONZALEZ RODRIGUEZ, MARIO":"Mario González","FERNANDEZ GARCIA, IGNACIO":"Ignacio Fernández","JUVIÑA FERNANDEZ, ALBERTO":"Alberto Juviña","VERGARA EGEA, SERGIO":"Sergio Vergara","BALLESTA GARRIDO, EMILIO":"Emilio Ballesta","ABAD MORUNO, ANDRES":"Andrés Abad","FERNANDEZ DE CORDOVA MONTILLA, JOSE MARÍA":"José María Fdez. de Córdova","SALVIA DIAZ, FABIO":"Fabio Salvia","GUTIERREZ ATOÑANZAS, JAVIER":"Javier Gutiérrez","GONZALEZ GONZALEZ, FRANCISCO JAVIER":"Francisco Javier González"};
+const GN={
+1:['Victoria de carácter fuera de casa (79-82). La clave estuvo en la línea: 22/35 en tiros libres contra 15/33 del rival, y 16 rebotes ofensivos que dieron segundas opciones.',
+   'Randy (21 pts, 9 reb, 4 rob) y Rueda (14 pts, 12 reb) cargaron el partido, aunque Randy dejó 7 pérdidas. Huelva castigó desde fuera (10/25 en triples) y el equipo solo metió 6 de 33.'],
+2:['Ganado desde la defensa y el rebote, no desde el ataque: 4/30 en triples (13%) y aun así +9. 17 rebotes ofensivos contra 4 y 16 robos.',
+   'El mejor partido individual de la temporada: Randy con 26 puntos, 7 robos y 27 de valoración. 23 pérdidas propias, demasiadas para un partido controlado. El acta no recoge el +/-.'],
+3:['El partido más completo (+16). Paliza en el rebote (53-33, 21 ofensivos) y Palos solo metió 3 de 28 triples: la defensa del perímetro funcionó.',
+   'Randy firmó un 16+15 con 8 rebotes ofensivos e Ignacio Fernández aportó 15 puntos desde el banquillo. El quinteto con Lucero, Randy, Rueda y López Cuberos dominó en pista (entre +16 y +24).'],
+4:['Derrota por un punto (79-78) con 58 rebotes contra 43. Se perdió en la línea: Bonares metió 17 de 23 tiros libres (74%) y vosotros 14 de 27 (52%).',
+   'Sin Rueda en el acta, Randy sostuvo (17 pts, 11 reb, 6 rob) pero con 6 pérdidas. Terrero hizo 25 puntos y Bonares puso 7 tapones. Andrés Abad dio un chispazo: 11 pts en 8 minutos.'],
+5:['El peor partido de la temporada: 52 puntos y 33 de valoración contra 74. El ataque interior se apagó por completo (9/33 en tiros de 2, 27%).',
+   'Mercantil ganó también el rebote (42-33), la única vez en el año. Rueda se fue a 2/13 de 2. Lo poco positivo: Mario González, +6 en un partido perdido de 17, con 10 pts y 3 robos.'],
+6:['Partido roto en defensa: 93 puntos encajados con prórroga y solo 10 jugadores en acta. Aljaraque metió 19 tiros libres y tuvo a Vázquez (24+13) y Veguilla (20) muy cómodos.',
+   'Los 23 rebotes ofensivos no se convirtieron: 17/45 de 2 y 8/38 de 3. Luis Barreno salió del banquillo con 17 puntos. Abad lanzó 13 triples y metió 2: hubo tiros sin plan.'],
+7:['Derrota corta (64-68) en casa. 11/37 en tiros de 2 (30%) y solo 4 robos frente a 12 del rival: Coria cuidó el balón y os quitó la transición.',
+   'Carlos Ruiz hizo su mejor partido (10 reb, 5 ast, 3 rob, 15 de valoración) y Mario González fue titular con 11 pts y 9 reb. Randy jugó 38 minutos pero con 2/7 de 2 y 2/8 de 3. 15 tiros libres fallados.']};
+const V={
+"FLORENTINO MONTERO, RANDY JHONSSON":{rol:'Referencia del equipo en los dos lados de la pista. El plan pasa por que siga siendo el líder, pero con menos balón en situaciones de pérdida y mejor selección de tiro.',
+ pos:['Máximo anotador (15,9 pts) y líder en valoración, titular en los 7 partidos con 31 minutos de media.','24 robos (3,4 por partido): el mejor defensor de líneas de pase del equipo; 7 ante Gibraleón y 6 en Bonares.','Juega a través del contacto: 33 faltas recibidas y 49 tiros libres lanzados.','Rebotea como un interior siendo exterior: 8,4 rebotes, con un 16+15 ante Palos.'],
+ neg:['33 pérdidas (4,7 por partido), la cuarta parte de las del equipo. Siete en Huelva y seis en Gibraleón y Bonares.','9/41 en triples (22%) con casi 6 intentos por partido: es el tiro que más le baja la eficiencia.','28/49 en tiros libres (57%): con el volumen de faltas que recibe, es una fuga clara de puntos.','Bajón en la racha negativa: 17, 27 y 23 de valoración en las victorias; 15, 11, 0 y 3 en las derrotas.'],
+ plan:['Lectura tras ventaja: cuando ataca la ayuda, pase a la esquina o al dunker en vez de forzar.','Rutina fija de tiro libre y series de 50 al final de cada sesión.','Limitar el triple a pies preparados tras pase; fuera los triples tras bote con defensor encima.','Gestionar minutos: 38 ante Coria es demasiado para mantener su nivel defensivo.']},
+"RUEDA MURIEL, MIGUEL ANGEL":{rol:'Interior titular de mucho trabajo y presencia física. Rebotea y provoca faltas, pero hoy es el ataque menos eficiente del equipo con su volumen de tiros.',
+ pos:['8,2 rebotes en 29 minutos; 12 en Huelva y 13 en Aljaraque.','34 faltas recibidas, el que más del equipo: los rivales no le pueden frenar sin falta.','Constancia en minutos: titular en sus 6 partidos y por encima de 30 en cuatro de ellos.'],
+ neg:['17/63 en tiros de 2 (27%): 2/10 ante Gibraleón, 5/13 ante Palos, 2/13 ante Mercantil, 3/12 en Aljaraque.','% de tiro real del 34%, el más bajo entre los que más tiran.','4 pérdidas por partido y 19/36 en tiros libres (53%).','20 faltas personales en 6 partidos; cinco en Palos y en Aljaraque.'],
+ plan:['Trabajo de finalización: pie de pivote, uso del tablero, ganchos con las dos manos.','Si no tiene ventaja clara, sacar el balón: buscar al tirador o al cortador tras atraer la ayuda.','Tiros libres después del cansancio (tras ejercicios de intensidad) para simular el partido.','Revisar en vídeo sus tiros forzados: menos tiros de 2 contestados, más tras rebote ofensivo.']},
+"LOPEZ CUBEROS, PABLO":{rol:'El interior más fiable de la plantilla. Produce mucho con poco balón y casi no pierde: merece más protagonismo en ataque.',
+ pos:['9,9 puntos y 7,6 rebotes en 24,5 minutos, segundo en valoración (11,6).','25 rebotes ofensivos, el mejor del equipo; 10 ofensivos en Aljaraque.','1 pérdida por partido con 9 tiros de campo: decisiones limpias.','25/55 de 2 (45%), el mejor porcentaje interior con volumen.'],
+ neg:['13/25 en tiros libres (52%); 0/4 ante Mercantil y 6/12 en Aljaraque.','2/14 en triples: no es su tiro, conviene que no lo busque.','21 faltas en 7 partidos; cinco en Gibraleón y Aljaraque.'],
+ plan:['Más balón en el poste bajo y en el pick and roll como finalizador.','Mecánica de tiro libre: es el punto que más rápido le subiría la producción.','Defensa vertical sin bajar los brazos para reducir faltas.']},
+"RUIZ ARENAS, CARLOS":{rol:'Capitán y jugador de equipo: defensa, rebote y cuidado del balón. El reto es que su ataque obligue al rival a defenderle.',
+ pos:['Titular en los 7 partidos con casi 24 minutos; aporta orden y liderazgo.','5 rebotes por partido y 1,4 pérdidas: no regala balones.','Partido completo ante Coria: 10 rebotes, 5 asistencias, 3 robos y 15 de valoración.'],
+ neg:['2,7 puntos y solo 17 tiros de campo en 7 partidos: el rival puede dejarle solo para ayudar en la pintura.','4/15 en triples (27%) y 5/10 en tiros libres.','+/- de −24 (sin contar la jornada 2), con −20 en Aljaraque y −10 en Bonares.'],
+ plan:['Triples desde la esquina tras pase, pies preparados, 200 al día.','Atacar los closeouts con un bote para pasar o tirar desde media distancia.','Mantener su rol defensivo: emparejarle con el exterior rival más peligroso.']},
+"BARRENO MERINO, LUIS":{rol:'Exterior de rotación con buen tiro libre, pero el problema de faltas le impide sostener minutos.',
+ pos:['10/14 en tiros libres (71%), el mejor de los habituales.','17 puntos en Aljaraque (3/8 en triples, 4/4 libres) cuando el partido se rompió.','6 robos, cuatro de ellos en Huelva.'],
+ neg:['25 faltas personales en 111 minutos: más de 8 por cada 36 minutos.','3/22 en triples (14%); fuera del partido de Aljaraque, 0 de 14.','1,3 de valoración media y −9 de +/-.'],
+ plan:['Defensa con los pies: posición, distancia y contestar con la mano alta sin contacto.','Triple con pies preparados; fuera los triples con defensor encima.','Darle un rol claro: defensor de rotación de 10-12 minutos con la regla de no hacer faltas en el perímetro.']},
+"LUCERO BARBEITO, TOMAS JOSE":{rol:'Exterior de rotación que hoy depende demasiado del triple. Tiene buenos minutos en pista (+23 ante Palos) pero muy poca producción.',
+ pos:['+23 como titular ante Palos y +8 en Huelva: el equipo funcionó con él en pista en las victorias.','11 puntos en Huelva con 3/4 de 2: cuando ataca el aro, convierte.','Cuida el balón: 1,1 pérdidas por partido.'],
+ neg:['4/29 en triples (14%): es el tercero que más triples tira y el que peor los mete.','% de tiro real del 28% y valoración media de 0.','1,6 rebotes y 1,1 asistencias: poca aportación cuando no anota.'],
+ plan:['Revisión de mecánica de tiro y trabajo de equilibrio.','Mientras tanto, regla de juego: atacar el closeout y penetrar antes que tirar de 3.','Más trabajo en el rebote defensivo de exterior.']},
+"HERNANDEZ MARIN, MIGUEL":{rol:'Pieza de equilibrio: el equipo ganó 3 de los 4 partidos que jugó y no ha vuelto a aparecer en acta desde la jornada 5. Si está disponible, debe volver a la rotación.',
+ pos:['+15 en sus cuatro partidos y 8,5 de valoración en 20 minutos.','2,5 asistencias por partido, el mejor pasador del equipo.','4/12 en triples (33%), de lo mejor del equipo con volumen.','10 puntos en Huelva y en Bonares; 13 de valoración en Bonares.'],
+ neg:['0 puntos ante Palos (0/5 en tiros).','3/7 en tiros libres.','Sin minutos desde la jornada 5 (el equipo ha perdido esos tres partidos).'],
+ plan:['Conocer el motivo de su ausencia y planificar su vuelta.','Usarle como segundo generador para quitar balón y pérdidas a Randy.']},
+"GONZALEZ RODRIGUEZ, MARIO":{rol:'La mejor noticia de la racha negativa. Desde que entró en la rotación produce como un titular: debería consolidarse en el quinteto.',
+ pos:['9,2 puntos y 8 rebotes en 20 minutos; 16,7 puntos por cada 36 minutos.','15 rebotes ofensivos en 4 partidos (3,8 por partido).','11 de valoración media y +/- positivo en tres de sus cuatro partidos (+6 ante Mercantil en una derrota de 17).','Titular ante Coria con 11 pts, 9 reb y 16 de valoración.'],
+ neg:['8/14 en tiros libres; 2/7 en Aljaraque.','13 faltas en 80 minutos; cinco en Aljaraque.','10/22 de 2: puede mejorar la finalización tras rebote ofensivo.'],
+ plan:['Aumentar sus minutos a 25-28 y darle continuidad como titular.','Finalización tras rebote ofensivo sin bajar el balón.','Control de faltas en defensa del poste.']},
+"FERNANDEZ GARCIA, IGNACIO":{rol:'Jugador con capacidad para anotar en rachas, pero las pérdidas le cuestan minutos. No aparece en acta desde la jornada 5.',
+ pos:['15 puntos ante Palos con 2/3 en triples.','10 rebotes como titular en Bonares.','7/10 en tiros libres.'],
+ neg:['15 pérdidas en 72 minutos: 7,5 por cada 36, la peor tasa del equipo. Cinco en Palos y cinco en Bonares.','5/18 en tiros de 2 (28%).','−11 en su único partido como titular.'],
+ plan:['Manejo bajo presión y protección del balón en los cambios de dirección.','Simplificar: dos botes máximo y pase.','Volver a la rotación en un rol de anotador de banquillo.']},
+"JUVIÑA FERNANDEZ, ALBERTO":{rol:'Jugador de rotación corta que elige bien sus tiros pero aún amenaza poco. Tuvo su oportunidad en Aljaraque con buenas sensaciones.',
+ pos:['6/8 en tiros de 2: solo tira cuando tiene ventaja.','En Aljaraque, 22 minutos con 6 pts, 3 ast, 2 rob y 7 de valoración.','Ha jugado los 7 partidos: disponible siempre.'],
+ neg:['8 pérdidas y 8 asistencias: tantas pérdidas como pases de canasta; 4 en Aljaraque.','1,9 puntos por partido: el rival puede ignorarle.','+/- de −23 (−10 en Huelva, −11 en Aljaraque).'],
+ plan:['Tiro exterior para castigar las ayudas.','Más agresividad buscando el aro en transición.','Toma de decisiones en el bloqueo directo.']},
+"VERGARA EGEA, SERGIO":{rol:'Interior de energía en minutos cortos. Rebote ofensivo y físico, pero el equipo sufre con él en pista.',
+ pos:['8 rebotes ofensivos en 62 minutos, 2 tapones.','4/8 de 2 y 1/1 en triples: eficiente cuando tira.','Buen partido ante Gibraleón: 7 pts, 5 reb (4 ofensivos), valoración 9.'],
+ neg:['+/- de −31, con −13 ante Mercantil y −17 en Aljaraque.','Ninguna asistencia en 5 partidos.','1/4 en tiros libres.'],
+ plan:['Lectura defensiva: rotaciones y comunicación en las ayudas.','Pase de salida tras rebote ofensivo cuando no puede finalizar.','Minutos de energía muy concretos (5-8) con un objetivo claro.']},
+"BALLESTA GARRIDO, EMILIO":{rol:'Jugador eficiente en pocos minutos que ha perdido sitio en la rotación desde la jornada 5.',
+ pos:['6/10 en tiros de 2 (60%).','En Bonares, como titular: 9 pts, 7 reb y 9 de valoración.','0,6 pérdidas por partido.'],
+ neg:['2/9 en triples.','Ninguna asistencia en 5 partidos.','Sin minutos desde la jornada 5.'],
+ plan:['Mantener la eficiencia cerca del aro y ganarse minutos en entrenamiento.','Trabajo de tiro desde la esquina para ampliar su juego.']},
+"ABAD MORUNO, ANDRES":{rol:'Anotador puro de impacto inmediato. Útil como revulsivo en minutos cortos, todavía no para sostener partidos largos.',
+ pos:['9/30 en triples (30%), el mejor porcentaje del equipo con más de 15 intentos.','25,8 puntos por cada 36 minutos, la tasa anotadora más alta de la plantilla.','11 puntos en 8 minutos en Bonares (3/7 en triples).'],
+ neg:['+/- de −34 en sus partidos: el equipo encaja mucho con él en pista.','En Aljaraque, 22 minutos con 2/13 en triples y −24.','0,3 rebotes y 0,5 asistencias por partido.'],
+ plan:['Rol de especialista: 8-12 minutos para abrir defensas zonales o romper rachas.','Defensa individual y rebote de exterior para merecer más minutos.','Selección: si falla los dos primeros, buscar el pase extra.']},
+"FERNANDEZ DE CORDOVA MONTILLA, JOSE MARÍA":{rol:'Un solo partido (Coria): muestra insuficiente para un veredicto firme.',
+ pos:['8 rebotes en 19 minutos de debut, 3 de ellos ofensivos.','7 puntos con tiros de 2, 3 y libres.'],
+ neg:['5 pérdidas en ese partido.'],
+ plan:['Darle más minutos para evaluar; trabajar la protección del balón.']},
+"SALVIA DIAZ, FABIO":{rol:'8 minutos en dos partidos: muestra insuficiente para un veredicto firme.',
+ pos:['4 puntos en 8 minutos con 1/1 de 2 y 2/2 en tiros libres.'],
+ neg:['−9 de +/- en sus dos apariciones cortas.'],
+ plan:['Minutos en partidos resueltos y evaluación en entrenamiento.']}
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=n=>esc(NM[n]||n);
+const f1=x=>(Math.round(x*10)/10).toFixed(1).replace('.',',');
+const pc=(m,a)=>a?100*m/a:0;
+const pcs=(m,a)=>a?Math.round(100*m/a)+'%':'—';
+const mmss=m=>{const t=Math.round(m*60);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const sgn=x=>(x>0?'+':'')+x;
+const K=['pts','t2m','t2a','t3m','t3a','ftm','fta','dr','or','tr','ast','stl','tov','blk','pf','fd','val','pm'];
+const sum=(arr,f)=>arr.reduce((a,x)=>a+f(x),0);
+const win=g=>g.L.pts>g.O.pts;
+const W=D.filter(win),Lo=D.filter(g=>!win(g));
+const tot=(gs,side)=>{const o={};K.forEach(k=>o[k]=sum(gs,g=>g[side][k]));return o};
+const TL=tot(D,'L'),TO=tot(D,'O'),n=D.length;
+// jugadores
+const PL={};
+D.forEach(g=>g.P.forEach(p=>{const e=PL[p.n]||(PL[p.n]={n:p.n,d:p.d,lines:[]});e.lines.push(Object.assign({j:g.j},p))}));
+Object.values(PL).forEach(e=>{e.gp=e.lines.filter(l=>l.m>0);e.min=sum(e.gp,l=>l.m);e.S={};K.forEach(k=>e.S[k]=sum(e.gp,l=>l[k]));e.S.pm=sum(e.gp.filter(l=>l.j!==2),l=>l.pm);e.st=sum(e.gp,l=>l.s)});
+const PS=Object.values(PL).filter(e=>e.min>0).sort((a,b)=>b.min-a.min);
+const fga=s=>s.t2a+s.t3a;
+const ts=s=>(fga(s)+s.fta)?100*s.pts/(2*(fga(s)+.44*s.fta)):0;
+
+// KPIs
+const kp=[
+ ['Balance',W.length+'-'+Lo.length,'victorias-derrotas'],
+ ['Puntos a favor',f1(TL.pts/n),'por partido ('+TL.pts+' en total)'],
+ ['Puntos en contra',f1(TO.pts/n),'por partido ('+TO.pts+' en total)'],
+ ['Triples',pcs(TL.t3m,TL.t3a),f1(TL.t3a/n)+' intentos por partido',1],
+ ['Tiros libres',pcs(TL.ftm,TL.fta),TL.ftm+' de '+TL.fta+' en la temporada',1],
+ ['Rebotes',sgn(Math.round((TL.tr-TO.tr)/n*10)/10).replace('.',','),'diferencia por partido ('+f1(TL.tr/n)+' propios)'],
+ ['Pérdidas',f1(TL.tov/n),'por partido ('+f1(TO.tov/n)+' del rival)',1]];
+document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi${k[3]?' hot':''}"><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+
+// Resumen: margen
+const mx=Math.max(...D.map(g=>Math.abs(g.L.pts-g.O.pts)));
+document.getElementById('margin').innerHTML=D.map(g=>{const m=g.L.pts-g.O.pts,w=Math.abs(m)/mx*48;
+ return `<div class="mrow"><div><span class="res ${m>0?'W':'L'}">${m>0?'V':'D'}</span>J${g.j} · ${esc(g.rv)} ${g.h?'(C)':'(F)'}${g.ot?' · prór.':''}</div>
+ <div class="mtrack"><div class="mbar" style="${m>0?'left:50%':'right:50%'};width:${w}%;background:${m>0?'var(--lab)':'var(--or)'}"></div></div>
+ <div class="mval">${g.L.pts}-${g.O.pts}</div></div>`}).join('');
+
+// victorias vs derrotas
+const avg=(gs,f)=>sum(gs,f)/gs.length;
+const wlRows=[['Puntos a favor',g=>g.L.pts,1],['Puntos en contra',g=>g.O.pts,1],['% tiros de 2',null,0,'t2m','t2a'],['% triples',null,0,'t3m','t3a'],['% tiros libres',null,0,'ftm','fta'],['Rebotes',g=>g.L.tr,1],['Rebotes ofensivos',g=>g.L.or,1],['Asistencias',g=>g.L.ast,1],['Robos',g=>g.L.stl,1],['Pérdidas',g=>g.L.tov,1],['Valoración',g=>g.L.val,1]];
+document.getElementById('wl').innerHTML='<thead><tr><th>Media</th><th>Victorias ('+W.length+')</th><th>Derrotas ('+Lo.length+')</th></tr></thead><tbody>'+wlRows.map(r=>{
+ const a=r[1]?f1(avg(W,r[1])):pcs(sum(W,g=>g.L[r[3]]),sum(W,g=>g.L[r[4]]));
+ const b=r[1]?f1(avg(Lo,r[1])):pcs(sum(Lo,g=>g.L[r[3]]),sum(Lo,g=>g.L[r[4]]));
+ return `<tr><td>${r[0]}</td><td>${a}</td><td>${b}</td></tr>`}).join('')+'</tbody>';
+
+// dumbbells
+const MET=[['% tiros de 2',t=>pc(t.t2m,t.t2a),70,'%',1],['% triples',t=>pc(t.t3m,t.t3a),50,'%',1],['% tiros libres',t=>pc(t.ftm,t.fta),100,'%',1],['Rebotes totales',t=>t.tr,60,'',1],['Rebotes ofensivos',t=>t.or,25,'',1],['Pérdidas',t=>t.tov,30,'',0]];
+document.getElementById('dbs').innerHTML=MET.map(m=>`<div class="panel"><h3>${m[0]}</h3>${D.map(g=>{const a=m[1](g.L),b=m[1](g.O),pa=Math.min(a/m[2],1)*100,pb=Math.min(b/m[2],1)*100;const bad=m[4]?a<b:a>b;
+ return `<div class="db" title="J${g.j} ${esc(g.rv)}: ${Math.round(a)}${m[3]} vs ${Math.round(b)}${m[3]}"><span>J${g.j}</span><div class="dtrack"><div class="dseg" style="left:${Math.min(pa,pb)}%;width:${Math.abs(pa-pb)}%"></div><div class="dot r" style="left:${pb}%"></div><div class="dot l" style="left:${pa}%"></div></div><span class="v${bad?' bad':''}">${Math.round(a)}${m[3]}</span></div>`}).join('')}<div class="axis"><span>0</span><span>${m[2]}${m[3]}</span></div></div>`).join('');
+
+// diagnóstico equipo
+const ft70=D.filter(g=>!win(g)).map(g=>({g,extra:g.L.fta*.7-g.L.ftm,m:g.O.pts-g.L.pts})).filter(x=>x.extra>x.m);
+const randyTov=PL["FLORENTINO MONTERO, RANDY JHONSSON"].S.tov,ruedaTov=PL["RUEDA MURIEL, MIGUEL ANGEL"].S.tov;
+const t2w=pcs(sum(W,g=>g.L.t2m),sum(W,g=>g.L.t2a)),t2l=pcs(sum(Lo,g=>g.L.t2m),sum(Lo,g=>g.L.t2a));
+const TPOS=[
+ `<b>Dominio del rebote.</b> ${f1(TL.tr/n)} rebotes por partido contra ${f1(TO.tr/n)} del rival, y ${f1(TL.or/n)} ofensivos (el rival coge ${f1(TO.or/n)}). Habéis ganado el rebote en ${D.filter(g=>g.L.tr>g.O.tr).length} de 7 partidos.`,
+ `<b>Defensa del perímetro.</b> Los rivales tiran ${pcs(TO.t3m,TO.t3a)} en triples. Aljaraque (10/38) y Huelva (10/25) son los únicos que pasaron de 9 triples.`,
+ `<b>Llegáis a la línea.</b> ${f1(TL.fta/n)} tiros libres intentados por partido, más que el rival (${f1(TO.fta/n)}). Randy y Rueda reciben ${PL["FLORENTINO MONTERO, RANDY JHONSSON"].S.fd+PL["RUEDA MURIEL, MIGUEL ANGEL"].S.fd} faltas entre los dos.`,
+ `<b>Manos en defensa.</b> ${f1(TL.stl/n)} robos por partido; en las victorias fueron ${f1(avg(W,g=>g.L.stl))}.`];
+const TNEG=[
+ `<b>Volumen de triple sin acierto.</b> ${TL.t3m}/${TL.t3a} (${pcs(TL.t3m,TL.t3a)}) con ${f1(TL.t3a/n)} intentos por partido: cada triple os da ${(3*TL.t3m/TL.t3a).toFixed(2).replace('.',',')} puntos, contra ${(2*TL.t2m/TL.t2a).toFixed(2).replace('.',',')} de cada tiro de 2. Bajar a unos 20 triples y atacar más la pintura.`,
+ `<b>Tiros libres.</b> ${pcs(TL.ftm,TL.fta)}. Con un 70% habríais sumado unos ${f1((TL.fta*.7-TL.ftm)/n)} puntos más por partido. ${ft70.length?'Las derrotas ante '+ft70.map(x=>esc(x.g.rv)+' (−'+x.m+')').join(' y ')+' se perdieron por menos de esa diferencia.':''}`,
+ `<b>Pérdidas.</b> ${f1(TL.tov/n)} por partido, por encima del rival en ${D.filter(g=>g.L.tov>g.O.tov).length} de 7. Randy (${randyTov}) y Rueda (${ruedaTov}) suman el ${pcs(randyTov+ruedaTov,TL.tov)} de todas.`,
+ `<b>Finalización cerca del aro.</b> En las victorias metíais el ${t2w} de 2; en las derrotas el ${t2l}. Ante Mercantil (9/33) y Coria (11/37) el ataque se secó dentro.`,
+ `<b>Dependencia de Randy.</b> Su valoración media fue ${f1(avg(W,g=>(g.P.find(p=>p.n.startsWith('FLORENTINO'))||{val:0}).val))} en las victorias y ${f1(avg(Lo,g=>(g.P.find(p=>p.n.startsWith('FLORENTINO'))||{val:0}).val))} en las derrotas. Cuando él baja, nadie toma el relevo de forma estable.`,
+ `<b>Pocas asistencias.</b> ${f1(TL.ast/n)} por partido y ningún jugador pasa de 2,5. Hace falta más circulación para generar tiros abiertos, no forzados.`];
+document.getElementById('tpos').innerHTML=TPOS.map(t=>`<li>${t}</li>`).join('');
+document.getElementById('tneg').innerHTML=TNEG.map(t=>`<li>${t}</li>`).join('');
+const hbars=(rows,max,cls)=>rows.map(r=>`<div class="hb"><span>${r[0]}</span><div class="t"><i class="${cls||''}" style="width:${Math.max(r[1]/max*100,0)}%"></i>${r[3]!=null?`<s style="left:${r[3]/max*100}%"></s>`:''}</div><span class="n">${r[2]}</span></div>`).join('');
+const byPts=[...PS].sort((a,b)=>b.S.pts-a.S.pts).filter(e=>e.S.pts>0);
+document.getElementById('share').innerHTML=hbars(byPts.map(e=>[nm(e.n),e.S.pts,e.S.pts+' · '+pcs(e.S.pts,TL.pts)]),byPts[0].S.pts);
+const byTov=[...PS].sort((a,b)=>b.S.tov-a.S.tov).filter(e=>e.S.tov>0);
+document.getElementById('tovs').innerHTML=hbars(byTov.map(e=>[nm(e.n),e.S.tov,e.S.tov+' · '+f1(e.S.tov/e.gp.length)]),byTov[0].S.tov,'neg');
+document.getElementById('tovavg').textContent=f1(TL.tov/n);
+
+// Partidos
+let gSel=D.length;
+const gch=document.getElementById('gchips');
+const drawG=()=>{
+ gch.innerHTML=D.map(g=>`<button type="button" data-j="${g.j}" aria-pressed="${g.j===gSel}">J${g.j} ${esc(g.rv)}<small>${g.L.pts}-${g.O.pts}</small></button>`).join('');
+ const g=D.find(x=>x.j===gSel),w=win(g);
+ const lab='Real Círculo de Labradores',hs=g.h?g.L.pts:g.O.pts,as=g.h?g.O.pts:g.L.pts;
+ const rows=[['Puntos',t=>t.pts],['% de 2',t=>pc(t.t2m,t.t2a),'%',t=>t.t2m+'/'+t.t2a],['% de 3',t=>pc(t.t3m,t.t3a),'%',t=>t.t3m+'/'+t.t3a],['% TL',t=>pc(t.ftm,t.fta),'%',t=>t.ftm+'/'+t.fta],['Rebotes',t=>t.tr],['Reb. ofensivos',t=>t.or],['Asistencias',t=>t.ast],['Robos',t=>t.stl],['Pérdidas',t=>t.tov,'',null,1],['Tapones',t=>t.blk],['Valoración',t=>t.val]];
+ const mir=rows.map(r=>{const a=r[1](g.L),b=r[1](g.O),m=Math.max(a,b,1),better=r[4]?a<b:a>b;
+  return `<div class="mir${better?' win':''}"><span class="a">${Math.round(a)}${r[2]||''}</span><div class="bl"><i style="width:${Math.max(a,0)/m*100}%"></i></div><span class="k">${r[0]}${r[3]?'<br>'+r[3](g.L)+' · '+r[3](g.O):''}</span><div class="br"><i style="width:${Math.max(b,0)/m*100}%"></i></div><span class="b">${Math.round(b)}${r[2]||''}</span></div>`}).join('');
+ const ps=g.P.filter(p=>p.m>0).sort((a,b)=>b.pts-a.pts||b.val-a.val);
+ const mxp=Math.max(...ps.map(p=>Math.max(p.pts,p.val,1)));
+ const box=`<table><thead><tr><th class="l">Jugador</th><th>Min</th><th>Pts</th><th>2P</th><th>3P</th><th>TL</th><th>Reb (O)</th><th>Ast</th><th>Rob</th><th>Pér</th><th>Fal</th><th>Val</th><th>+/-</th></tr></thead><tbody>${g.P.filter(p=>p.m>0).map(p=>`<tr><td class="l${p.s?' st':''}">${esc(p.d)} ${nm(p.n)}</td><td>${mmss(p.m)}</td><td><b>${p.pts}</b></td><td>${p.t2m}/${p.t2a}</td><td>${p.t3m}/${p.t3a}</td><td>${p.ftm}/${p.fta}</td><td>${p.tr} (${p.or})</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.tov}</td><td>${p.pf}</td><td>${p.val}</td><td>${g.j===2?'—':sgn(p.pm)}</td></tr>`).join('')}<tr class="tot"><td class="l">Totales</td><td></td><td>${g.L.pts}</td><td>${g.L.t2m}/${g.L.t2a}</td><td>${g.L.t3m}/${g.L.t3a}</td><td>${g.L.ftm}/${g.L.fta}</td><td>${g.L.tr} (${g.L.or})</td><td>${g.L.ast}</td><td>${g.L.stl}</td><td>${g.L.tov}</td><td>${g.L.pf}</td><td>${g.L.val}</td><td></td></tr></tbody></table>`;
+ const tc=t=>esc(t.n.split(',').reverse().join(' ').trim().toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()));
+ document.getElementById('game').innerHTML=`
+ <div class="board"><div class="tm ${g.h?'lab-n':''}">${esc(g.h?lab:g.rvFull)}</div><div class="sc">${hs}<em>–</em>${as}</div><div class="tm ${g.h?'':'lab-n'}">${esc(g.h?g.rvFull:lab)}</div></div>
+ <span class="tag">${w?'Victoria':'Derrota'} por ${Math.abs(g.L.pts-g.O.pts)}</span><span class="tag">${g.h?'En casa':'Fuera'}</span>${g.ot?'<span class="tag">Con prórroga</span>':''}${g.j===2?'<span class="tag">Sin +/- en el acta</span>':''}
+ <div class="grid2 sec" style="margin-top:24px">
+  <div><h2>La lectura del scout</h2>${GN[g.j].map(t=>`<p>${t}</p>`).join('')}
+   <h3 style="margin-top:18px">Mejores del rival</h3><ul class="vl neg">${g.top.map(t=>`<li>${tc(t)}: ${t.pts} pts, ${t.tr} reb, ${t.ast} ast · val ${t.val}</li>`).join('')}</ul></div>
+  <div><h2>Comparativa</h2><div class="legend"><span><i style="background:var(--lab)"></i>Labradores</span><span><i style="background:var(--riv)"></i>${esc(g.rv)}</span></div>${mir}</div>
+ </div>
+ <div class="sec"><h2>Aportación individual</h2><div class="legend"><span><i style="background:var(--lab)"></i>Puntos</span><span><i style="background:var(--ink);border-radius:0;width:3px"></i>Valoración</span></div>
+ ${ps.map(p=>`<div class="hb"><span>${nm(p.n)}</span><div class="t"><i style="width:${p.pts/mxp*100}%"></i>${p.val>0?`<s style="left:${Math.min(p.val/mxp*100,99)}%"></s>`:''}</div><span class="n">${p.pts} · ${p.val}</span></div>`).join('')}
+ <p class="note">Número de la derecha: puntos · valoración. Valoraciones negativas sin marca.</p></div>
+ <div class="sec"><h2>Estadística completa</h2><div class="scroll">${box}</div><p class="note">★ titular.</p></div>`;
+};
+gch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gSel=+b.dataset.j;drawG()});
+
+// Jugadores
+const dk=e=>parseInt(e.d,10)*10+e.d.length;
+const PSD=[...PS].sort((a,b)=>dk(a)-dk(b));
+let pSel=PSD[0].n;
+const pch=document.getElementById('pchips');
+let ro=null;
+const chart=(e,s)=>{const Wd=s.clientWidth,H=s.clientHeight,mL=34,mR=W2(Wd),mT=16,mB=34;function W2(w){return w<520?18:70}
+ const pts=D.map(g=>{const l=e.lines.find(x=>x.j===g.j&&x.m>0);return l?{j:g.j,p:l.pts,v:l.val}:{j:g.j}});
+ const ymax=Math.max(10,Math.ceil(Math.max(...pts.filter(p=>p.p!=null).map(p=>Math.max(p.p,p.v)))/5)*5),ymin=Math.min(0,Math.floor(Math.min(...pts.filter(p=>p.v!=null).map(p=>p.v))/5)*5);
+ const x=j=>mL+(j-1)*(Wd-mL-mR)/6,y=v=>mT+(ymax-v)*(H-mT-mB)/(ymax-ymin);
+ let o='';for(let t=ymin;t<=ymax;t+=5){if(Wd<520&&t%10)continue;o+=`<line x1="${mL}" x2="${Wd-mR}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${t===0?'stroke-width="2"':''}/><text x="${mL-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`}
+ pts.forEach(p=>{o+=`<text x="${x(p.j)}" y="${H-10}" text-anchor="middle">J${p.j}</text>`;if(p.p==null)o+=`<text x="${x(p.j)}" y="${y((ymax+ymin)/2)}" text-anchor="middle" font-size="12">no jugó</text>`});
+ const line=(k,c)=>{let seg=[],d='';pts.forEach(p=>{if(p[k]!=null)seg.push(`${x(p.j)},${y(p[k])}`);else{if(seg.length>1)d+=`<polyline points="${seg.join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;seg=[]}});if(seg.length>1)d+=`<polyline points="${seg.join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;
+  pts.forEach(p=>{if(p[k]!=null)d+=`<circle cx="${x(p.j)}" cy="${y(p[k])}" r="5" fill="${c}" stroke="var(--soft)" stroke-width="2"><title>J${p.j}: ${p[k]}</title></circle>`});return d};
+ o+=line('v','var(--or)')+line('p','var(--lab)');
+ const last=[...pts].reverse().find(p=>p.p!=null);
+ if(last&&Wd>=520){let yp=y(last.p),yv=y(last.v);if(Math.abs(yp-yv)<16){if(yp<yv){yp-=8;yv+=8}else{yp+=8;yv-=8}}o+=`<text x="${x(last.j)+10}" y="${yp+4}" style="fill:var(--lab)">Puntos</text><text x="${x(last.j)+10}" y="${yv+4}" style="fill:var(--orink)">Valoración</text>`}
+ s.innerHTML=o};
+const drawP=()=>{
+ pch.innerHTML=PSD.map(e=>`<button type="button" class="${(ST.notes[e.n]||'').trim()?'has':''}" data-n="${esc(e.n)}" aria-pressed="${e.n===pSel}">#${esc(e.d)} ${nm(e.n)}</button>`).join('');
+ const e=PL[pSel],S=e.S,g=e.gp.length,v=V[pSel]||{rol:'Muestra insuficiente para un veredicto.',pos:[],neg:[],plan:[]};
+ const pm=e.gp.filter(l=>l.j!==2).length;
+ const mini=[['Minutos',f1(e.min/g)],['Puntos',f1(S.pts/g)],['Rebotes',f1(S.tr/g)],['Asistencias',f1(S.ast/g)],['Robos',f1(S.stl/g)],['Pérdidas',f1(S.tov/g)],['Valoración',f1(S.val/g)],['% tiro real',Math.round(ts(S))+'%'],['+/- total',pm?sgn(S.pm):'—']];
+ const p36=k=>S[k]*36/e.min;
+ const sh=[['Tiros de 2',S.t2m,S.t2a,pc(TL.t2m,TL.t2a)],['Triples',S.t3m,S.t3a,pc(TL.t3m,TL.t3a)],['Tiros libres',S.ftm,S.fta,pc(TL.ftm,TL.fta)]];
+ const teamMin=sum(PS,x=>x.min);
+ const t36=k=>sum(PS,x=>x.S[k])*36/teamMin;
+ const pr=[['Puntos','pts'],['Rebotes','tr'],['Reb. ofensivos','or'],['Asistencias','ast'],['Robos','stl'],['Pérdidas','tov'],['Faltas cometidas','pf'],['Faltas recibidas','fd']];
+ const mx36=Math.max(...pr.map(r=>Math.max(p36(r[1]),t36(r[1]))));
+ document.getElementById('player').innerHTML=`
+ <div class="ph"><div class="num">#${esc(e.d)}</div><div><h2 style="font-size:clamp(26px,3.6vw,40px);margin:0">${nm(e.n)}</h2><div class="lead">${g} partido${g>1?'s':''} jugado${g>1?'s':''} de 7 · ${e.st} como titular · ${Math.round(e.min)} minutos en total</div></div></div>
+ <p class="rol">${v.rol}</p>
+ <div class="mini">${mini.map(m=>`<div><span>${m[0]}</span><b>${m[1]}</b></div>`).join('')}</div>
+ <div class="grid2 sec">
+  <div class="panel"><h3>Puntos y valoración por jornada</h3><div class="fig"><svg id="pc" role="img" aria-label="Puntos y valoración por jornada"></svg></div></div>
+  <div><h3>Tiro</h3><div class="legend"><span><i style="background:var(--lab);border-radius:2px"></i>Acierto del jugador</span><span><i style="background:var(--ink);border-radius:0;width:3px"></i>Media del equipo</span></div>
+   ${sh.map(r=>`<div class="hb"><span>${r[0]}<br><small class="lead">${r[1]}/${r[2]}</small></span><div class="t"><i class="${r[2]&&pc(r[1],r[2])<r[3]-5?'neg':''}" style="width:${pc(r[1],r[2])}%"></i><s style="left:${r[3]}%"></s></div><span class="n">${pcs(r[1],r[2])}</span></div>`).join('')}
+   <h3 style="margin-top:22px">Por 36 minutos</h3><div class="legend"><span>Barra: jugador · Marca: media de la plantilla</span></div>
+   ${pr.map(r=>`<div class="hb"><span>${r[0]}</span><div class="t"><i class="${(r[1]==='tov'||r[1]==='pf')&&p36(r[1])>t36(r[1])*1.2?'neg':''}" style="width:${p36(r[1])/mx36*100}%"></i><s style="left:${t36(r[1])/mx36*100}%"></s></div><span class="n">${f1(p36(r[1]))}</span></div>`).join('')}
+  </div>
+ </div>
+ <div class="sec"><h2>Veredicto del scout</h2>
+  <div class="grid3" style="margin-top:14px">
+   <div class="panel"><h3>Aspectos positivos</h3><ul class="vl">${v.pos.map(t=>`<li>${t}</li>`).join('')||'<li>Sin minutos suficientes para valorar.</li>'}</ul></div>
+   <div class="panel"><h3>A mejorar</h3><ul class="vl neg">${v.neg.map(t=>`<li>${t}</li>`).join('')||'<li>Sin minutos suficientes para valorar.</li>'}</ul></div>
+   <div class="panel"><h3>Plan de trabajo</h3><ul class="vl plan">${v.plan.map(t=>`<li>${t}</li>`).join('')||'<li>Darle minutos en entrenamiento y partidos resueltos.</li>'}</ul></div>
+  </div></div>
+ <div class="sec panel obs"><h3>Observaciones del entrenador</h3><label class="lead" for="obs">Tus notas y decisiones sobre ${nm(e.n)}.</label><textarea id="obs" data-n="${esc(e.n)}" placeholder="Ej.: trabajar tiro libre, más minutos de 4, probar en el quinteto inicial…">${esc(ST.notes[e.n]||'')}</textarea><p class="note" id="obs-st">${STORE.label()}</p></div>
+ <div class="sec"><h2>Partido a partido</h2><div class="scroll"><table><thead><tr><th class="l">Jornada</th><th>Min</th><th>Pts</th><th>2P</th><th>3P</th><th>TL</th><th>Reb (O)</th><th>Ast</th><th>Rob</th><th>Pér</th><th>Fal</th><th>Val</th><th>+/-</th></tr></thead><tbody>
+ ${D.map(gg=>{const l=e.lines.find(x=>x.j===gg.j);if(!l||!l.m)return `<tr><td class="l">J${gg.j} ${esc(gg.rv)}</td><td colspan="12" style="text-align:left;color:var(--mute)">${l?'Convocado, sin minutos':'No convocado'}</td></tr>`;
+  return `<tr><td class="l${l.s?' st':''}">J${gg.j} ${esc(gg.rv)}</td><td>${mmss(l.m)}</td><td><b>${l.pts}</b></td><td>${l.t2m}/${l.t2a}</td><td>${l.t3m}/${l.t3a}</td><td>${l.ftm}/${l.fta}</td><td>${l.tr} (${l.or})</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.tov}</td><td>${l.pf}</td><td>${l.val}</td><td>${gg.j===2?'—':sgn(l.pm)}</td></tr>`}).join('')}
+ </tbody></table></div><p class="note">★ titular. % tiro real = puntos / (2 × (tiros de campo + 0,44 × tiros libres)).</p></div>`;
+ const s=document.getElementById('pc');if(ro)ro.disconnect();ro=new ResizeObserver(()=>chart(e,s));ro.observe(s);
+ const ta=document.getElementById('obs');ta.addEventListener('input',()=>{ST.notes[ta.dataset.n]=ta.value;document.getElementById('obs-st').textContent='Guardando…';STORE.save(()=>{const st=document.getElementById('obs-st');if(st)st.textContent=STORE.label();const b=pch.querySelector(`button[data-n="${CSS.escape(ta.dataset.n)}"]`);if(b)b.classList.toggle('has',!!ta.value.trim())})});
+};
+pch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;pSel=b.dataset.n;drawP();document.getElementById('player').scrollIntoView({block:'start',behavior:'smooth'})});
+
+// Liga
+const LG={"teams":[{"s":"Labradores","full":"REAL CIRCULO DE LABRADORES","city":"Sevilla","day":"D","time":"12:30","c1":"Azul","c2":"Blanco","venue":"CD Mar de Plata"},{"s":"Ciudad de Palos","full":"CB CIUDAD DE PALOS","city":"Palos de la Frontera","day":"S","time":"19:00","c1":"Morado","c2":"Amarillo","venue":"Pabellón Nuevo Frontón de Palos"},{"s":"Bonares","full":"AYUNTAMIENTO DE BONARES","city":"Bonares","day":"S","time":"18:30","c1":"Verde","c2":"Blanco","venue":"Nuevo Pabellón Municipal de Bonares"},{"s":"Mercantil","full":"CIRCULO MERCANTIL E INDUSTRIAL","city":"Sevilla","day":"S","time":"19:30","c1":"Amarillo","c2":"Blanco","venue":"CD Mar de Plata"},{"s":"Aljaraque","full":"SECCIÓN DEPORTIVA ALJARAQUE","city":"Aljaraque","day":"S","time":"19:30","c1":"Amarillo","c2":"Azul","venue":"Pabellón Alcalde JM Orta Prieto"},{"s":"Coria","full":"CB CORIA","city":"Coria del Río","day":"D","time":"12:30","c1":"Azul","c2":"Blanco","venue":"Pab. Municipal Coria del Río"},{"s":"Náutico Sevilla","full":"CLUB NAUTICO SEVILLA","city":"Sevilla","day":"S","time":"18:30","c1":"Verde","c2":"Blanco","venue":"Club Náutico Sevilla"},{"s":"La Palma 95","full":"BARNETO MODAS LA PALMA 95","city":"La Palma del Condado","day":"S","time":"19:30","c1":"Naranja","c2":"Azul","venue":"Pab. Mun. La Palma del Condado"},{"s":"Lepe","full":"CB LEPE ALIUS EL JAMÓN","city":"Lepe","day":"S","time":"19:00","c1":"Blanco","c2":"Azul","venue":"Pab. JM Cortés Medina"},{"s":"Fresas SAFA Reyes","full":"CB FRESAS - SAFA REYES SEVILLA","city":"Sevilla","day":"S","time":"19:30","c1":"Verde","c2":"Gris","venue":"Pabellón Mendigorría"},{"s":"Huelva La Luz","full":"CD BALONCESTO HUELVA LA LUZ","city":"Huelva","day":"S","time":"17:30","c1":"Azul","c2":"Blanco","venue":"Polidep. Andrés Estrada"},{"s":"Gibraleón","full":"OBERTUM CB GIBRALEÓN","city":"Gibraleón","day":"S","time":"18:00","c1":"Morado","c2":"Blanco","venue":"Pab. Mun. Gibraleón"}],"res":[{"j":1,"d":"04/10/2026","h":"Gibraleón","hp":62,"a":"Coria","ap":80},{"j":1,"d":"04/10/2026","h":"Náutico Sevilla","hp":74,"a":"Aljaraque","ap":82},{"j":1,"d":"04/10/2026","h":"La Palma 95","hp":51,"a":"Mercantil","ap":62},{"j":1,"d":"04/10/2026","h":"Lepe","hp":103,"a":"Bonares","ap":40},{"j":1,"d":"04/10/2026","h":"Fresas SAFA Reyes","hp":75,"a":"Ciudad de Palos","ap":72},{"j":1,"d":"04/10/2026","h":"Huelva La Luz","hp":79,"a":"Labradores","ap":82},{"j":2,"d":"11/10/2026","h":"Labradores","hp":66,"a":"Gibraleón","ap":57},{"j":2,"d":"11/10/2026","h":"Ciudad de Palos","hp":67,"a":"Huelva La Luz","ap":80},{"j":2,"d":"11/10/2026","h":"Bonares","hp":58,"a":"Fresas SAFA Reyes","ap":70},{"j":2,"d":"11/10/2026","h":"Mercantil","hp":79,"a":"Lepe","ap":73},{"j":2,"d":"11/10/2026","h":"Aljaraque","hp":72,"a":"La Palma 95","ap":69},{"j":2,"d":"11/10/2026","h":"Coria","hp":77,"a":"Náutico Sevilla","ap":71},{"j":3,"d":"18/10/2026","h":"Gibraleón","hp":78,"a":"Náutico Sevilla","ap":58},{"j":3,"d":"18/10/2026","h":"La Palma 95","hp":77,"a":"Coria","ap":55},{"j":3,"d":"18/10/2026","h":"Lepe","hp":98,"a":"Aljaraque","ap":71},{"j":3,"d":"18/10/2026","h":"Fresas SAFA Reyes","hp":59,"a":"Mercantil","ap":79},{"j":3,"d":"18/10/2026","h":"Huelva La Luz","hp":61,"a":"Bonares","ap":64},{"j":3,"d":"18/10/2026","h":"Labradores","hp":77,"a":"Ciudad de Palos","ap":61},{"j":4,"d":"25/10/2026","h":"Ciudad de Palos","hp":73,"a":"Gibraleón","ap":80},{"j":4,"d":"25/10/2026","h":"Bonares","hp":79,"a":"Labradores","ap":78},{"j":4,"d":"25/10/2026","h":"Mercantil","hp":65,"a":"Huelva La Luz","ap":50},{"j":4,"d":"25/10/2026","h":"Aljaraque","hp":71,"a":"Fresas SAFA Reyes","ap":70},{"j":4,"d":"25/10/2026","h":"Coria","hp":94,"a":"Lepe","ap":85},{"j":4,"d":"25/10/2026","h":"Náutico Sevilla","hp":52,"a":"La Palma 95","ap":79},{"j":5,"d":"08/11/2026","h":"Gibraleón","hp":75,"a":"La Palma 95","ap":74},{"j":5,"d":"08/11/2026","h":"Lepe","hp":79,"a":"Náutico Sevilla","ap":53},{"j":5,"d":"08/11/2026","h":"Fresas SAFA Reyes","hp":67,"a":"Coria","ap":69},{"j":5,"d":"08/11/2026","h":"Huelva La Luz","hp":56,"a":"Aljaraque","ap":109},{"j":5,"d":"08/11/2026","h":"Labradores","hp":52,"a":"Mercantil","ap":69},{"j":5,"d":"08/11/2026","h":"Ciudad de Palos","hp":83,"a":"Bonares","ap":54},{"j":6,"d":"15/11/2026","h":"Bonares","hp":72,"a":"Gibraleón","ap":99},{"j":6,"d":"15/11/2026","h":"Mercantil","hp":80,"a":"Ciudad de Palos","ap":40},{"j":6,"d":"15/11/2026","h":"Aljaraque","hp":93,"a":"Labradores","ap":75},{"j":6,"d":"15/11/2026","h":"Coria","hp":91,"a":"Huelva La Luz","ap":45},{"j":6,"d":"15/11/2026","h":"Náutico Sevilla","hp":66,"a":"Fresas SAFA Reyes","ap":72},{"j":6,"d":"15/11/2026","h":"La Palma 95","hp":55,"a":"Lepe","ap":52},{"j":7,"d":"22/11/2026","h":"Gibraleón","hp":73,"a":"Lepe","ap":65},{"j":7,"d":"22/11/2026","h":"Fresas SAFA Reyes","hp":59,"a":"La Palma 95","ap":77},{"j":7,"d":"22/11/2026","h":"Huelva La Luz","hp":82,"a":"Náutico Sevilla","ap":90},{"j":7,"d":"22/11/2026","h":"Labradores","hp":64,"a":"Coria","ap":68},{"j":7,"d":"22/11/2026","h":"Ciudad de Palos","hp":70,"a":"Aljaraque","ap":88},{"j":7,"d":"22/11/2026","h":"Bonares","hp":48,"a":"Mercantil","ap":74}],"fx":[{"j":8,"d":"29/11/2026","h":"Náutico Sevilla","a":"Labradores"},{"j":9,"d":"13/12/2026","h":"Labradores","a":"La Palma 95"},{"j":10,"d":"20/12/2026","h":"Lepe","a":"Labradores"},{"j":11,"d":"10/01/2027","h":"Labradores","a":"Fresas SAFA Reyes"},{"j":12,"d":"17/01/2027","h":"Labradores","a":"Huelva La Luz"},{"j":13,"d":"24/01/2027","h":"Gibraleón","a":"Labradores"},{"j":14,"d":"31/01/2027","h":"Ciudad de Palos","a":"Labradores"},{"j":15,"d":"07/02/2027","h":"Labradores","a":"Bonares"},{"j":16,"d":"14/02/2027","h":"Mercantil","a":"Labradores"},{"j":17,"d":"21/02/2027","h":"Labradores","a":"Aljaraque"},{"j":18,"d":"07/03/2027","h":"Coria","a":"Labradores"},{"j":19,"d":"14/03/2027","h":"Labradores","a":"Náutico Sevilla"},{"j":20,"d":"21/03/2027","h":"La Palma 95","a":"Labradores"},{"j":21,"d":"04/04/2027","h":"Labradores","a":"Lepe"},{"j":22,"d":"11/04/2027","h":"Fresas SAFA Reyes","a":"Labradores"}],"j8":[{"h":"Mercantil","a":"Gibraleón"},{"h":"Aljaraque","a":"Bonares"},{"h":"Ciudad de Palos","a":"Coria"},{"h":"Náutico Sevilla","a":"Labradores"},{"h":"La Palma 95","a":"Huelva La Luz"},{"h":"Lepe","a":"Fresas SAFA Reyes"}],"pl":{"Mercantil":[{"n":"MARTÍNEZ BERNAL, ALFONSO","g":7,"m":23.6,"p":10.9},{"n":"BARCELÓ JIMENEZ, PABLO","g":7,"m":12.1,"p":3.6},{"n":"CAMINO BLANCO, ADRIÁN","g":4,"m":19.8,"p":9.5},{"n":"PACHECO CASTILLO, MARIO","g":5,"m":16.5,"p":9.0},{"n":"CAMPOS PACHECO, MANUEL","g":7,"m":24.3,"p":7.7},{"n":"SÁNCHEZ DE MOVELLÁN RUIZ, RICARDO","g":6,"m":12.1,"p":1.5},{"n":"WATSON COMELLAS, MIGUEL JAMES","g":7,"m":22.2,"p":7.6},{"n":"PÉREZ PASCUAL, ÁLVARO","g":6,"m":16.6,"p":6.0},{"n":"CANDILEJO EGEA, JAVIER","g":7,"m":23.5,"p":15.6},{"n":"ROPERO BENITEZ, JOSE","g":6,"m":21.6,"p":6.2},{"n":"CUTIÑO VERGARA, JOSÉ ÁNGEL","g":6,"m":12.1,"p":0.8},{"n":"MORENO NIETO, RAMON","g":7,"m":15.0,"p":2.4},{"n":"RODRÍGUEZ MADRID, VALENTÍN","g":0,"m":0.0,"p":0.0}],"Aljaraque":[{"n":"VAQUERO HERNÁNDEZ, YAGO","g":7,"m":14.4,"p":4.1},{"n":"CORRALES GARCÍA, CARLOS","g":6,"m":11.1,"p":3.3},{"n":"SALGUERO CARRERO, PABLO","g":7,"m":21.2,"p":6.0},{"n":"VAZQUEZ SUAREZ, JAVIER","g":7,"m":25.8,"p":15.1},{"n":"LLAMAS JIMENEZ, ÁLVARO","g":7,"m":26.0,"p":15.4},{"n":"VEGUILLA SANCHEZ, ALEJANDRO","g":7,"m":21.4,"p":9.7},{"n":"LIMÓN GARCÍA, MIGUEL","g":6,"m":7.4,"p":2.5},{"n":"BENÍTEZ SIERRA, FRANCISCO","g":7,"m":22.8,"p":8.1},{"n":"PARDIÑAS CASTRO, DARÍO","g":6,"m":13.9,"p":5.7}],"Coria":[{"n":"SANCHEZ SOLA, PABLO","g":7,"m":15.0,"p":2.7},{"n":"OSUNA RODRIGUEZ, RICARDO","g":7,"m":16.0,"p":4.4},{"n":"PALACIOS RUIZ, ALVARO","g":5,"m":25.6,"p":11.4},{"n":"DOMINGUEZ JIMENEZ, FRANCISCO","g":6,"m":18.2,"p":8.8},{"n":"DE LOS SANTOS GONZALEZ, JOSE MANUEL","g":7,"m":19.5,"p":7.3},{"n":"RODRIGUEZ LOPEZ, JUAN","g":7,"m":15.9,"p":2.9},{"n":"GONZALEZ MAYO, CARLOS","g":6,"m":19.6,"p":8.5},{"n":"DE NAVAS BATALLA, MIGUEL ANGEL","g":0,"m":0.0,"p":0.0},{"n":"JIMENEZ JURADO, GUILLERMO","g":6,"m":15.9,"p":7.7}],"Gibraleón":[{"n":"DOMÍNGUEZ RASCO, ANDRES","g":7,"m":26.4,"p":7.9},{"n":"VIZCAÍNO DOMÍNGUEZ , DAVID","g":7,"m":23.6,"p":5.9},{"n":"LOPEZ BURRERO, DAVID","g":5,"m":6.8,"p":1.8},{"n":"CORDERO TOSCANO , JAVIER","g":7,"m":20.9,"p":5.0},{"n":"ARAGON DE LA CORTE , LUIS","g":6,"m":17.4,"p":7.3},{"n":"MARTIN FERNANDEZ, JOSE MARIA","g":7,"m":15.1,"p":6.7},{"n":"RAMOS RODRIGUEZ , JOSE CARLOS","g":7,"m":30.8,"p":23.0},{"n":"REVUELTA ACEVEDO , FRANCISCO JAVIER","g":5,"m":12.4,"p":2.2},{"n":"CACERES BLANCO , JOSE MANUEL","g":6,"m":17.7,"p":3.7},{"n":"FRANCO GARCIA , VICTOR MANUEL","g":5,"m":17.8,"p":6.2},{"n":"VERA MEZA, GABRIEL ALEJANDRO","g":2,"m":2.6,"p":0.0}],"La Palma 95":[{"n":"ALCON ORTIZ, ANTONIO JOSÉ","g":7,"m":23.8,"p":10.3},{"n":"DÍAZ LEPE, JUAN CARLOS","g":4,"m":6.4,"p":0.5},{"n":"HUELVA PAVÓN, EZEQUIEL","g":0,"m":0.0,"p":0.0},{"n":"PADILLA PÉREZ, MARTÍN","g":7,"m":25.0,"p":6.3},{"n":"RECIO GONZÁLEZ, DIEGO","g":5,"m":24.8,"p":8.6},{"n":"RECIO GONZÁLEZ, PABLO","g":7,"m":27.4,"p":7.4},{"n":"GONZÁLEZ MONTERO, ANTONIO JESÚS","g":7,"m":21.2,"p":6.9},{"n":"GOMEZ MACÍAS, MIGUEL","g":7,"m":22.1,"p":8.9}],"Lepe":[{"n":"ALGARRA ABREU, IVAN","g":7,"m":28.3,"p":14.9},{"n":"CARRASCO ROSADO, DAVID","g":5,"m":24.0,"p":10.8},{"n":"PRIETO MORALES, JUAN MANUEL","g":7,"m":22.7,"p":9.6},{"n":"ROMERO GRACIA, JOSE ANTONIO","g":6,"m":20.1,"p":8.0},{"n":"TOSCANO SERRANO, JUAN MARIO","g":6,"m":11.4,"p":4.2},{"n":"VILLEGAS JIMENEZ, JUAN JOSE","g":6,"m":16.0,"p":7.8},{"n":"RAFAEL CUENCA, ALBERTO","g":6,"m":20.7,"p":7.8},{"n":"CARRILLO JOAQUIN, DANIEL","g":7,"m":18.8,"p":9.1},{"n":"RIVERA MUÑOZ, ANGEL","g":5,"m":14.5,"p":1.8},{"n":"MARQUEZ ALONSO, CAYETANO","g":6,"m":14.3,"p":3.8},{"n":"ROMERO CALAÑAS, CARLOS","g":3,"m":7.9,"p":0.7},{"n":"PEREZ BAENA, AITOR","g":5,"m":9.4,"p":1.6},{"n":"MARQUEZ MARQUEZ, JUAN MANUEL","g":7,"m":15.7,"p":6.4},{"n":"ABREU MENDOZA, JOSE MANUEL","g":5,"m":8.2,"p":2.4},{"n":"LOPEZ MUÑOZ, ANTONIO","g":0,"m":0.0,"p":0.0}],"Fresas SAFA Reyes":[{"n":"VERGÉS RIUTORD, PEP","g":3,"m":10.6,"p":2.0},{"n":"GÓMEZ ROMERO, ALEJANDRO","g":3,"m":2.8,"p":0.7},{"n":"ÁLVEZ PARDO, FRANCISCO JAVIER","g":5,"m":7.9,"p":0.4},{"n":"DÍAZ MACIAS, JULIO","g":5,"m":23.6,"p":6.2},{"n":"MACUA MONCLOVA, PABLO","g":7,"m":19.7,"p":9.9},{"n":"MARTÍN ARGÜELLES, YEICO","g":7,"m":21.5,"p":8.6},{"n":"NIEVES CUBERO, NICOLÁS","g":7,"m":14.9,"p":3.0},{"n":"PÉREZ CASTRO, ÁNGEL","g":1,"m":25.2,"p":13.0},{"n":"REMESAL BLANCO, PEDRO","g":7,"m":25.2,"p":7.0},{"n":"ROCA PORTILLO, EDUARDO MANUEL","g":7,"m":26.0,"p":11.9},{"n":"RODRÍGUEZ FERNÁNDEZ, JAVIER","g":6,"m":14.6,"p":4.3},{"n":"VICENTE SOLTERO, JUAN","g":3,"m":14.9,"p":7.0},{"n":"DÍAZ MACIAS, PABLO","g":3,"m":16.5,"p":2.7},{"n":"MÁRQUEZ CABELLO, GONZALO JESÚS","g":6,"m":15.4,"p":5.0},{"n":"SENRA GONZÁLEZ, ESTEBAN","g":5,"m":4.8,"p":1.6},{"n":"MONCLOVA CUESTA, DANIEL","g":7,"m":18.4,"p":6.1}],"Bonares":[{"n":"MILLAN SOSA, FRANCISCO JESUS","g":5,"m":12.6,"p":2.4},{"n":"TERRERO OVALLES, ESMERLIN","g":5,"m":25.8,"p":20.6},{"n":"DE ALARCON REGUERO, JESUS","g":4,"m":8.3,"p":1.8},{"n":"MOLINA MILANS, JUAN PASTOR","g":1,"m":20.0,"p":0.0},{"n":"ORTEGA ESPINAR, ALEJANDRO","g":7,"m":23.0,"p":6.0},{"n":"RODRIGUEZ RAMOS, JUAN JOSE","g":7,"m":20.5,"p":5.4},{"n":"YÁÑEZ GARCIA, JESUS","g":5,"m":16.6,"p":4.0},{"n":"VÁZQUEZ CONEJO, BENJAMIN","g":6,"m":8.5,"p":0.3},{"n":"AVILES CARRASCO, PABLO","g":7,"m":12.5,"p":2.9},{"n":"AVILES CARRASCO, MARCOS","g":7,"m":25.9,"p":6.4},{"n":"LAHLIL EL MAOUAKI, ABDELKADER","g":7,"m":19.1,"p":6.9},{"n":"CHAPARRO MARTIN, SANTIAGO","g":7,"m":27.2,"p":8.7},{"n":"GONZALEZ MONTES, MARIO","g":6,"m":10.9,"p":1.7},{"n":"SINGH KAUR, JASDEEP","g":2,"m":3.4,"p":0.0},{"n":"VELO CARRASCO, MANUEL JESUS","g":6,"m":8.5,"p":1.2}],"Ciudad de Palos":[{"n":"BORRALLO DÍAZ, SERGIO","g":7,"m":26.4,"p":9.3},{"n":"FERNANDEZ CANO, ADRIAN","g":7,"m":26.6,"p":8.9},{"n":"HERNÁNDEZ MÁRQUEZ, ALEJANDRO","g":7,"m":26.7,"p":12.7},{"n":"MILLÁN CONEJERO, MIGUEL","g":7,"m":24.4,"p":7.9},{"n":"ROMERO GARCIA, JESUS","g":7,"m":23.4,"p":10.9},{"n":"SALVATELLA NIETO, MANUEL","g":3,"m":16.4,"p":2.3},{"n":"MILLÁN CONEJERO, JAIME","g":2,"m":5.8,"p":0.0},{"n":"OLIVA DOMINGUEZ, MANUEL JESUS","g":6,"m":13.7,"p":1.3},{"n":"BARROSO MURILLO, ALEJANDRO","g":7,"m":9.3,"p":0.4},{"n":"BRAVO ORTEGA, MANUEL","g":1,"m":28.0,"p":24.0},{"n":"GONZALEZ BUENO, CARLOS","g":7,"m":10.3,"p":4.1}],"Náutico Sevilla":[{"n":"VALERA VILCHES, DIEGO","g":5,"m":5.6,"p":1.2},{"n":"RAMÍREZ LEIVA, FRANCISCO JAVIER","g":5,"m":6.4,"p":0.8},{"n":"PALACIOS CALATAYUD, JESÚS","g":2,"m":31.5,"p":8.5},{"n":"DE ANDRÉS SANTANA, NICOLÁS","g":2,"m":18.2,"p":9.5},{"n":"SÁNCHEZ SÁNCHEZ, FRANCISCO JAVIER","g":4,"m":10.5,"p":6.5},{"n":"ROMERO BLANCO, ALEJANDRO","g":6,"m":21.1,"p":5.2},{"n":"LACORZANA GERVASINI, PABLO","g":4,"m":17.7,"p":3.2},{"n":"CAMPOY GARCÍA-TREVIJANO, GUILLERMO","g":6,"m":18.0,"p":9.2},{"n":"LOBATO MACHO, EUGENIO","g":2,"m":8.0,"p":2.5},{"n":"DUQUE GUTIÉRREZ, RAFAEL","g":6,"m":33.8,"p":14.0},{"n":"DÍAZ SEBASTIÁN, JAVIER","g":7,"m":15.9,"p":0.9},{"n":"RODRÍGUEZ RUEDA, PABLO","g":4,"m":8.5,"p":4.0},{"n":"ORTA VICTORIA, DIEGO","g":5,"m":23.8,"p":5.8},{"n":"MULA PÉREZ-LEIVA, ESTEBAN","g":5,"m":25.7,"p":11.8},{"n":"RODRÍGUEZ LARA, MARCO","g":7,"m":25.4,"p":9.3},{"n":"JIMÉNEZ GALÁN, SERGIO","g":6,"m":9.2,"p":2.5},{"n":"NARANJO RIGO, ALFONSO","g":2,"m":18.7,"p":7.0}],"Huelva La Luz":[{"n":"CANEDA SALVADO, JAIME","g":6,"m":15.4,"p":3.3},{"n":"GIL SANTOS, ALEJANDRO","g":7,"m":21.6,"p":7.1},{"n":"ORTA LÓPEZ , ÁLVARO","g":5,"m":23.7,"p":7.0},{"n":"MONTIEL DOMÍNGUEZ, ANTONIO","g":6,"m":15.3,"p":3.7},{"n":"POLO GÓMEZ, FRANCISCO","g":3,"m":23.2,"p":5.3},{"n":"MOREIRA DE LAS HERAS, DAVID","g":6,"m":17.8,"p":8.5},{"n":"TAYLLEFERT BARROSO, FRANCISCO DE ASÍS","g":7,"m":23.9,"p":12.0},{"n":"GONZALEZ GOMEZ, ADAN","g":4,"m":26.0,"p":11.5},{"n":"POVEA INFANTE, JAVIER","g":2,"m":28.6,"p":2.0},{"n":"VÁZQUEZ GARCÍA, IGNACIO","g":5,"m":10.9,"p":4.4},{"n":"CONTRERAS OJEDA, RAFAEL","g":2,"m":4.9,"p":0.0},{"n":"TAPIA ACEITUNO, ISMAEL","g":5,"m":13.0,"p":2.2},{"n":"SANTOS IZQUIERDO, JORGE","g":7,"m":8.2,"p":1.9},{"n":"RODRIGUEZ ANDRADA, ALEJANDRO","g":1,"m":4.1,"p":0.0}]}};
+const ORD=["Mercantil","Aljaraque","Coria","Gibraleón","La Palma 95","Lepe","Labradores","Fresas SAFA Reyes","Bonares","Ciudad de Palos","Náutico Sevilla","Huelva La Luz"];
+const AB={"Mercantil":"MER","Aljaraque":"ALJ","Coria":"COR","Gibraleón":"GIB","La Palma 95":"LPA","Lepe":"LEP","Labradores":"LAB","Fresas SAFA Reyes":"FRE","Bonares":"BON","Ciudad de Palos":"PAL","Náutico Sevilla":"NAU","Huelva La Luz":"HUE"};
+const INCOMPLETE={"Aljaraque":"El listado de jugadores de la FAB que he recibido no incluye a todos: falta, por ejemplo, Daniel Morillo (13 pts ante vosotros).","Coria":"El listado de jugadores de la FAB que he recibido no incluye a todos: falta, por ejemplo, Manuel Quirós (13 pts y 15 de valoración ante vosotros)."};
+const FULLN={"Labradores": "Real Círculo de Labradores", "Ciudad de Palos": "CB Ciudad de Palos", "Bonares": "Ayuntamiento de Bonares", "Mercantil": "Círculo Mercantil e Industrial", "Aljaraque": "Sección Deportiva Aljaraque", "Coria": "CB Coria", "Náutico Sevilla": "Club Náutico Sevilla", "La Palma 95": "Barneto Modas La Palma 95", "Lepe": "CB Lepe Alius El Jamón", "Fresas SAFA Reyes": "CB Fresas - SAFA Reyes Sevilla", "Huelva La Luz": "CD Baloncesto Huelva La Luz", "Gibraleón": "Obertum CB Gibraleón"};
+const TM={};
+LG.teams.forEach(t=>TM[t.s]=Object.assign({g:[]},t));
+LG.res.forEach(r=>{TM[r.h].g.push({j:r.j,d:r.d,o:r.a,home:1,pf:r.hp,pc:r.ap});TM[r.a].g.push({j:r.j,d:r.d,o:r.h,home:0,pf:r.ap,pc:r.hp})});
+const TS=Object.values(TM);
+TS.forEach(t=>{t.g.sort((a,b)=>a.j-b.j);t.J=t.g.length;t.G=t.g.filter(x=>x.pf>x.pc).length;t.P=t.J-t.G;t.PF=sum(t.g,x=>x.pf);t.PC=sum(t.g,x=>x.pc);t.pts=2*t.G+t.P;t.pos=ORD.indexOf(t.s)+1;
+ const h=t.g.filter(x=>x.home),a=t.g.filter(x=>!x.home);t.hrec=h.filter(x=>x.pf>x.pc).length+'-'+h.filter(x=>x.pf<x.pc).length;t.arec=a.filter(x=>x.pf>x.pc).length+'-'+a.filter(x=>x.pf<x.pc).length;
+ let k=0;const lw=t.g[t.g.length-1].pf>t.g[t.g.length-1].pc;for(let i=t.g.length-1;i>=0&&(t.g[i].pf>t.g[i].pc)===lw;i--)k++;t.streak=(lw?'ganó ':'perdió ')+(k===1?'el último':'los últimos '+k)});
+[...TS].sort((a,b)=>b.PF-a.PF).forEach((t,i)=>t.atk=i+1);
+[...TS].sort((a,b)=>a.PC-b.PC).forEach((t,i)=>t.def=i+1);
+const LAB=TM['Labradores'];
+const ord=n=>n+'.º';
+const WD=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const pdate=d=>{const[a,b,c]=d.split('/').map(Number);return new Date(c,b-1,a)};
+const dshort=d=>{const x=pdate(d);return x.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][x.getMonth()]};
+const matchDay=(d,host)=>{const x=pdate(d);if(TM[host].day==='S')x.setDate(x.getDate()-1);const w=WD[x.getDay()];return w[0].toUpperCase()+w.slice(1)+' '+String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear()+' · '+TM[host].time};
+const tcn=s=>esc(String(s).split(',').reverse().join(' ').trim().toLowerCase().replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase()));
+const form=t=>`<span class="fm">${t.g.slice(-5).map(x=>`<b class="${x.pf>x.pc?'W':'L'}" title="J${x.j} ${esc(x.o)} ${x.pf}-${x.pc}">${x.pf>x.pc?'V':'D'}</b>`).join('')}</span>`;
+const roster=s=>s==='Labradores'?PS.map(e=>({raw:e.n,nm:nm(e.n),g:e.gp.length,m:e.min/e.gp.length,p:e.S.pts/e.gp.length})):(LG.pl[s]||[]).filter(x=>x.g>0).map(x=>({raw:x.n,nm:tcn(x.n),g:x.g,m:x.m,p:x.p}));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+const idaTable=(s,r)=>{const g=D.find(x=>x.rv===s);if(!g)return '';
+ const rows=r.map(x=>({x,l:g.OP.find(p=>norm(p.n)===norm(x.raw))}));
+ const cols=[['Min',l=>l.m,v=>mmss(v),1],['Pts',l=>l.pts,v=>v,1],['2P',l=>pc(l.t2m,l.t2a),(v,l)=>l.t2m+'/'+l.t2a,1],['3P',l=>pc(l.t3m,l.t3a),(v,l)=>l.t3m+'/'+l.t3a,1],['TL',l=>pc(l.ftm,l.fta),(v,l)=>l.ftm+'/'+l.fta,1],['Reb',l=>l.tr,v=>v,1],['Ast',l=>l.ast,v=>v,1],['Rob',l=>l.stl,v=>v,1],['Pér',l=>l.tov,v=>v,0],['Val',l=>l.val,v=>v,1]];
+ const pl=rows.filter(q=>q.l&&q.l.m>0);
+ const best=cols.map(c=>{if(!pl.length)return null;const vs=pl.map(q=>c[0]==='2P'?(q.l.t2a?c[1](q.l):-1):c[0]==='3P'?(q.l.t3a?c[1](q.l):-1):c[0]==='TL'?(q.l.fta?c[1](q.l):-1):c[1](q.l));return c[3]?Math.max(...vs):Math.min(...vs)});
+ const top=pl.slice().sort((a,b)=>b.l.val-a.l.val)[0];const w=g.L.pts>g.O.pts;
+ return `<h3 style="margin-top:22px">Sus 5 clave contra vosotros (J${g.j}, ${w?'ganasteis':'perdisteis'} ${g.L.pts}-${g.O.pts})</h3>
+ <div class="scroll"><table class="cmp"><thead><tr><th class="l">Jugador</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(q=>!q.l||!q.l.m?`<tr><td class="l">${q.x.nm}</td><td class="dnp" colspan="${cols.length}">No jugó ese partido</td></tr>`:`<tr><td class="l${q.l.s?' st':''}">${q.x.nm}</td>${cols.map((c,i)=>{const v=c[1](q.l);const has=!(c[0]==='2P'&&!q.l.t2a||c[0]==='3P'&&!q.l.t3a||c[0]==='TL'&&!q.l.fta);return `<td class="${has&&v===best[i]&&pl.length>1?'best':''}">${c[2](v,q.l)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ ${top?`<p class="note">En rojo, el mejor de los cinco en cada columna. El más valorado ante vosotros fue ${top.x.nm} (${top.l.pts} pts, ${top.l.tr} reb, val ${top.l.val}). ★ titular ese día.</p>`:''}`};
+const top5=(s,mode)=>{const r=roster(s).sort((a,b)=>mode==='m'?b.m-a.m||b.p-a.p:b.p-a.p||b.m-a.m).slice(0,5);if(!r.length)return '<p class="lead">Sin datos de jugadores.</p>';
+ const mx=Math.max(...r.map(x=>mode==='m'?x.m:x.p));
+ return r.map(x=>{const v=mode==='m'?x.m:x.p;return `<div class="hb"><span>${x.nm}<br><small class="lead">${x.g} partido${x.g>1?'s':''}</small></span><div class="t"><i style="width:${v/mx*100}%"></i></div><span class="n">${mode==='m'?f1(x.m)+' min':f1(x.p)+' pts'}</span></div>`}).join('')+`<p class="note">${mode==='m'?'Puntos por partido: '+r.map(x=>f1(x.p)).join(' · '):'Minutos por partido: '+r.map(x=>f1(x.m)).join(' · ')}</p>`+(s==='Labradores'?'':idaTable(s,r))};
+const t5block=(s,id)=>`<h3>Sus 5 jugadores clave</h3><div class="seg" role="group" aria-label="Ordenar"><button type="button" data-t5="${id}" data-s="${esc(s)}" data-m="p" aria-pressed="true">Por puntos</button><button type="button" data-t5="${id}" data-s="${esc(s)}" data-m="m" aria-pressed="false">Por minutos</button></div><div id="${id}">${top5(s,'p')}</div>${INCOMPLETE[s]?`<p class="note">${INCOMPLETE[s]}</p>`:''}`;
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-t5]');if(!b)return;const id=b.dataset.t5;document.getElementById(id).innerHTML=top5(b.dataset.s,b.dataset.m);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const common=s=>{const rows=[];TS.forEach(x=>{if(x.s===s||x.s==='Labradores')return;const a=LAB.g.filter(g=>g.o===x.s),b=TM[s].g.filter(g=>g.o===x.s);if(a.length&&b.length)rows.push({o:x.s,a:a[0],b:b[0]})});return rows};
+const gcell=g=>`<span class="res ${g.pf>g.pc?'W':'L'}">${g.pf>g.pc?'V':'D'}</span>${g.pf}-${g.pc} ${g.home?'(C)':'(F)'}`;
+const facts=(s,fx)=>{const t=TM[s],F=[];
+ const first=LAB.g.find(g=>g.o===s);
+ if(first)F.push(`<b>Ida:</b> ${first.pf>first.pc?'ganasteis':'perdisteis'} ${first.pf}-${first.pc} ${first.home?'en casa':'fuera'} en la jornada ${first.j}.`);
+ if(fx){const away=fx.a==='Labradores';F.push(away?`<b>En su pista</b> lleva ${t.hrec} esta temporada. Vosotros, fuera: ${LAB.arec}.`:`<b>Fuera de casa</b> lleva ${t.arec}. Vosotros, en casa: ${LAB.hrec}.`)}
+ F.push(`<b>Ataque:</b> ${f1(t.PF/t.J)} pts por partido (${ord(t.atk)} del grupo). <b>Defensa:</b> encaja ${f1(t.PC/t.J)} (${ord(t.def)}). Vosotros: ${f1(LAB.PF/LAB.J)} anotados (${ord(LAB.atk)}) y ${f1(LAB.PC/LAB.J)} encajados (${ord(LAB.def)}).`);
+ const r=roster(s).sort((a,b)=>b.p-a.p);if(r[0])F.push(`<b>Su referencia:</b> ${r[0].nm}, ${f1(r[0].p)} pts en ${f1(r[0].m)} min por partido${r[1]?`; le sigue ${r[1].nm} con ${f1(r[1].p)}`:''}.`);
+ const bw=[...t.g].sort((a,b)=>(b.pf-b.pc)-(a.pf-a.pc));const W1=bw[0],L1=bw[bw.length-1];
+ if(W1.pf>W1.pc)F.push(`<b>Mayor victoria:</b> ${W1.pf}-${W1.pc} ante ${esc(W1.o)} (J${W1.j}).`);
+ if(L1.pf<L1.pc)F.push(`<b>Peor derrota:</b> ${L1.pf}-${L1.pc} ante ${esc(L1.o)} (J${L1.j}).`);
+ const close=t.g.filter(x=>Math.abs(x.pf-x.pc)<=5);if(close.length)F.push(`<b>Partidos igualados</b> (5 puntos o menos): ${close.filter(x=>x.pf>x.pc).length}-${close.filter(x=>x.pf<x.pc).length}.`);
+ F.push(`<b>Racha:</b> ${t.streak}.`);
+ return F};
+const teamBody=(s,id,fx)=>{const t=TM[s],cm=s==='Labradores'?[]:common(s);
+ return `<div class="mini">${[['Posición',ord(t.pos)],['Balance',t.G+'-'+t.P],['Puntos clasif.',t.pts],['Anota',f1(t.PF/t.J)],['Encaja',f1(t.PC/t.J)],['Diferencia',sgn(t.PF-t.PC)],['En casa',t.hrec],['Fuera',t.arec]].map(m=>`<div><span>${m[0]}</span><b>${m[1]}</b></div>`).join('')}</div>
+ <div class="grid2 sec" style="margin-top:24px">
+  <div>${s==='Labradores'?'':`<h3>Datos interesantes</h3><ul class="vl">${facts(s,fx).map(x=>`<li>${x}</li>`).join('')}</ul>`}
+   <h3 style="margin-top:20px">Resultados</h3><div class="scroll"><table><thead><tr><th class="l">Jornada</th><th class="l">Rival</th><th>Resultado</th></tr></thead><tbody>${t.g.map(g=>`<tr><td class="l">J${g.j}</td><td class="l">${esc(g.o)}</td><td>${gcell(g)}</td></tr>`).join('')}</tbody></table></div></div>
+  <div>${t5block(s,id)}
+   ${cm.length?`<h3 style="margin-top:22px">Rivales comunes</h3><p class="lead">Cómo les fue a los dos contra los mismos equipos.</p><div class="scroll"><table><thead><tr><th class="l">Rival</th><th>Labradores</th><th>${esc(s)}</th></tr></thead><tbody>${cm.map(c=>`<tr><td class="l">${esc(c.o)}</td><td>${gcell(c.a)}</td><td>${gcell(c.b)}</td></tr>`).join('')}</tbody></table></div>`:''}</div>
+ </div>`};
+
+// Próximos
+let fxSel=LG.fx[0].j;
+const drawFx=()=>{
+ document.getElementById('fxl').innerHTML=LG.fx.map((f,i)=>{const rv=f.h==='Labradores'?f.a:f.h,t=TM[rv];
+  return `${i===0?'<div class="sep">Primera vuelta</div>':''}${f.j===12?'<div class="sep">Segunda vuelta</div>':''}<button type="button" data-fx="${f.j}" aria-pressed="${f.j===fxSel}"><span class="jn">J${f.j}</span><span class="rv">${f.h==='Labradores'?'vs ':'en '}${esc(rv)}</span><span class="ps"><b>${ord(t.pos)}</b>${t.G}-${t.P}</span><span class="dt">${dshort(f.d)} · ${f.h==='Labradores'?'en casa':'fuera'}</span></button>`}).join('');
+ const f=LG.fx.find(x=>x.j===fxSel),rv=f.h==='Labradores'?f.a:f.h,t=TM[rv],H=TM[f.h];
+ document.getElementById('fxd').innerHTML=`<div class="mh"><div class="lead">Jornada ${f.j} · ${f.h==='Labradores'?'En casa':'Fuera'}</div>
+  <div class="vs">${esc(f.h==='Labradores'?'Labradores':rv)} <i>vs</i> ${esc(f.h==='Labradores'?rv:'Labradores')}</div>
+  <div>${matchDay(f.d,f.h)} · ${esc(H.venue)} (${esc(H.city)})</div>
+  <div style="margin-top:8px">${esc(rv)}: ${ord(t.pos)} con ${t.G}-${t.P} ${form(t)} · Labradores: ${ord(LAB.pos)} con ${LAB.G}-${LAB.P} ${form(LAB)}</div>
+  <p class="note">Fecha de la jornada en el calendario: ${esc(f.d)}. Día y hora según el horario habitual del local; confírmalo en la FAB antes del partido. Equipación del local: ${esc(H.c1).toLowerCase()}.</p></div>
+  ${teamBody(rv,'t5fx',f)}`};
+document.getElementById('fxl').addEventListener('click',e=>{const b=e.target.closest('button[data-fx]');if(!b)return;fxSel=+b.dataset.fx;drawFx();if(innerWidth<860)document.getElementById('fxd').scrollIntoView({block:'start',behavior:'smooth'})});
+
+// Clasificación
+let tSel='Labradores';let roSc=null;
+const scatter=s=>{const Wd=s.clientWidth,H=s.clientHeight,m={l:40,r:16,t:14,b:36};
+ const xs=TS.map(t=>t.PF/t.J),ys=TS.map(t=>t.PC/t.J);const x0=Math.floor(Math.min(...xs)/5)*5,x1=Math.ceil(Math.max(...xs)/5)*5,y0=Math.floor(Math.min(...ys)/5)*5,y1=Math.ceil(Math.max(...ys)/5)*5;
+ const X=v=>m.l+(v-x0)/(x1-x0)*(Wd-m.l-m.r),Y=v=>m.t+(v-y0)/(y1-y0)*(H-m.t-m.b);
+ let o='';for(let v=x0;v<=x1;v+=5){if(Wd<520&&v%10)continue;o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${v}</text>`}
+ for(let v=y0;v<=y1;v+=5){o+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`}
+ const ax=sum(TS,t=>t.PF)/sum(TS,t=>t.J);o+=`<line x1="${X(ax)}" x2="${X(ax)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(ax)}" y2="${Y(ax)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+ TS.forEach(t=>{const me=t.s==='Labradores',sel=t.s===tSel,cx=X(t.PF/t.J),cy=Y(t.PC/t.J);
+  o+=`<circle cx="${cx}" cy="${cy}" r="${me||sel?8:6}" fill="${me?'var(--or)':'var(--lab)'}" stroke="var(--soft)" stroke-width="2" style="cursor:pointer" data-team="${esc(t.s)}"><title>${esc(t.s)}: ${f1(t.PF/t.J)} anotados, ${f1(t.PC/t.J)} encajados</title></circle>`;
+  if(Wd>=520||me||sel){const right=cx<Wd-60;o+=`<text x="${cx+(right?11:-11)}" y="${cy+4}" text-anchor="${right?'start':'end'}" style="${me?'fill:var(--orink);font-weight:600':sel?'fill:var(--ink);font-weight:600':''}">${Wd<520?AB[t.s]:esc(t.s)}</text>`}});
+ s.innerHTML=o};
+const drawStd=()=>{
+ const rows=ORD.map(n=>TM[n]);
+ document.getElementById('std').innerHTML=`<thead><tr><th class="l">#</th><th class="l">Equipo</th><th>J</th><th>G</th><th>P</th><th>PF</th><th>PC</th><th>Dif</th><th>Pts</th><th class="l">Últimos 5</th></tr></thead><tbody>${rows.map(t=>`<tr data-team="${esc(t.s)}" class="${t.s==='Labradores'?'me ':''}${t.s===tSel?'sel':''}"><td class="pos">${t.pos}</td><td class="tn"><button type="button" data-team="${esc(t.s)}">${esc(t.s)}</button></td><td>${t.J}</td><td>${t.G}</td><td>${t.P}</td><td>${t.PF}</td><td>${t.PC}</td><td>${sgn(t.PF-t.PC)}</td><td><b>${t.pts}</b></td><td class="l">${form(t)}</td></tr>`).join('')}</tbody>`;
+ const t=TM[tSel];const fxv=LG.fx.filter(f=>f.h===tSel||f.a===tSel);const nx=LG.j8.find(f=>f.h===tSel||f.a===tSel);
+ document.getElementById('tpanel').innerHTML=`<div class="mh"><div class="lead">${esc(FULLN[t.s])} · ${esc(t.city)}</div><div class="vs">${esc(t.s)}</div>
+  <div>${ord(t.pos)} con ${t.G}-${t.P} ${form(t)} · Juega en ${esc(t.venue)}, ${t.day==='S'?'sábados':'domingos'} a las ${esc(t.time)} · Equipación ${esc(t.c1).toLowerCase()} y ${esc(t.c2).toLowerCase()}</div>
+  ${nx?`<p class="note">Jornada 8 (29/11): ${esc(nx.h)} – ${esc(nx.a)}.</p>`:''}
+  ${tSel!=='Labradores'&&fxv.length?`<p class="note">Contra Labradores: ${fxv.map(f=>`J${f.j} el ${esc(f.d)} ${f.h==='Labradores'?'en casa':'fuera'}`).join(' y ')}.</p>`:''}</div>
+  ${teamBody(tSel,'t5tp',null)}`;
+ const s=document.getElementById('sc');if(roSc)roSc.disconnect();roSc=new ResizeObserver(()=>scatter(s));roSc.observe(s)};
+const pickTeam=n=>{if(!TM[n])return;tSel=n;drawStd();document.getElementById('tpanel').scrollIntoView({block:'start',behavior:'smooth'})};
+document.getElementById('std').addEventListener('click',e=>{const r=e.target.closest('[data-team]');if(r)pickTeam(r.dataset.team)});
+document.getElementById('sc').addEventListener('click',e=>{const c=e.target.closest('[data-team]');if(c)pickTeam(c.dataset.team)});
+const nextF=LG.fx[0],nextR=nextF.h==='Labradores'?nextF.a:nextF.h;
+const ties=TS.filter(t=>t.G===LAB.G&&t.s!=='Labradores').map(t=>t.s);
+
+// Guardado (observaciones y quintetos)
+const ST={notes:{},lineups:[]};
+try{const d=JSON.parse(localStorage.getItem('lab-coach')||'{}');if(d.notes)ST.notes=d.notes;if(Array.isArray(d.lineups))ST.lineups=d.lineups}catch(e){}
+const STORE={mode:(()=>{try{localStorage.setItem('lab-t','1');localStorage.removeItem('lab-t');return 'local'}catch(e){return 'none'}})(),ref:null,timer:null,busy:false,again:false,
+ label(){return this.mode==='db'?'Se guarda automáticamente en tu cuenta.':this.mode==='local'?'Se guarda automáticamente en este navegador.':'Este navegador no permite guardar: copia tus notas antes de cerrar.'},
+ save(cb){clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(cb),900)},
+ async flush(cb){if(this.busy){this.again=true;this.cb=cb;return}this.busy=true;const data=JSON.parse(JSON.stringify({notes:ST.notes,lineups:ST.lineups}));
+  try{if(this.mode==='db')await this.ref.set(data);else localStorage.setItem('lab-coach',JSON.stringify(data))}
+  catch(e){try{localStorage.setItem('lab-coach',JSON.stringify(data));this.mode='local'}catch(_){this.mode='none'}}
+  this.busy=false;if(this.again){this.again=false;return this.flush(this.cb||cb)}cb&&cb()}};
+(async()=>{if(!window.claude||!window.claude.use)return;const[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!user)return;
+ const id=await user.id();if(!id)return;const ref=db.doc('data/users/'+id+'/coach');
+ const snap=await Promise.race([ref.get(),new Promise(r=>setTimeout(()=>r(null),10000))]);if(!snap)return;
+ STORE.ref=ref;STORE.mode='db';
+ if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()||{}));ST.notes=Object.assign({},ST.notes,d.notes||{});if(Array.isArray(d.lineups)&&d.lineups.length)ST.lineups=d.lineups}
+ else if(Object.keys(ST.notes).length||ST.lineups.length)STORE.flush();
+ const h=location.hash.slice(1),ae=document.activeElement;
+ if(h==='jugadores'&&!(ae&&ae.id==='obs'))drawP();if(h==='quintetos'&&!(ae&&ae.id==='q-name'))drawQ()})().catch(()=>{});
+
+// Modelo de quintetos
+const QK=['pts','t2a','t3a','t3m','fta','tr','or','ast','stl','blk','tov','pf'];
+const totMin=sum(PS,e=>e.min),AVG={};QK.forEach(k=>AVG[k]=sum(PS,e=>e.S[k])/totMin);
+const T3=sum(PS,e=>e.S.t3m)/sum(PS,e=>e.S.t3a),PRIOR=60;
+const R={};
+PS.forEach(e=>{const r={};QK.forEach(k=>r[k]=(e.S[k]+PRIOR*AVG[k])/(e.min+PRIOR)*40);r.fga=r.t2a+r.t3a;r.sb=r.stl+r.blk;r.p3=(e.S.t3m+10*T3)/(e.S.t3a+10);
+ const pmMin=sum(e.gp.filter(l=>l.j!==2),l=>l.m);r.pm=e.S.pm/(pmMin+100)*40;r.small=e.min<30;
+ r.roles=[];if(r.ast>=3.5)r.roles.push('Generador');if(r.t3a>=4&&r.p3>=.26)r.roles.push('Tirador');if(r.tr>=10)r.roles.push(r.t3a<2.5?'Interior':'Reboteador');if(r.sb>=2.5)r.roles.push('Defensor');if(r.pts>=16)r.roles.push('Anotador');
+ R[e.n]=r});
+const DIMS=[['Anotación',.14,l=>sum(l,n=>R[n].pts)],['Eficiencia de tiro',.16,l=>{const p=sum(l,n=>R[n].pts),a=sum(l,n=>R[n].fga),f=sum(l,n=>R[n].fta);return p/(2*(a+.44*f))}],['Tiro exterior',.12,l=>sum(l,n=>R[n].t3m)],['Rebote',.14,l=>sum(l,n=>R[n].tr+.5*R[n].or)],['Creación',.12,l=>sum(l,n=>R[n].ast)],['Defensa',.10,l=>sum(l,n=>R[n].sb)],['Cuidado del balón',.12,l=>-sum(l,n=>R[n].tov)],['Disciplina (faltas)',.04,l=>-sum(l,n=>R[n].pf)],['Impacto en pista (+/-)',.06,l=>sum(l,n=>R[n].pm)]];
+const syn=l=>{const has=r=>l.filter(n=>R[n].roles.includes(r)).length,N=[];let s=60;
+ const g=has('Generador'),sh=has('Tirador'),rb=l.filter(n=>R[n].tr>=10).length,ins=has('Interior'),df=has('Defensor'),sc=has('Anotador');
+ const tv=l.filter(n=>R[n].tov>=5).length,fl=l.filter(n=>R[n].pf>=6).length;
+ if(!g){s-=15;N.push([0,'Nadie genera juego: falta un jugador que reparta (más de 3,5 asistencias por 40 min).'])}else{s+=10;N.push([1,`Tiene ${g>1?g+' generadores':'un generador'} de juego.`])}
+ if(!sh){s-=15;N.push([0,'Sin tiradores fiables: el rival puede cerrar la pintura.'])}else if(sh===1){N.push([1,'Un tirador para abrir la pista; un segundo ayudaría.'])}else{s+=10;N.push([1,`${sh} tiradores que abren espacios.`])}
+ if(!rb){s-=12;N.push([0,'Ningún reboteador fuerte (10 o más rebotes por 40 min).'])}else if(rb===1){s+=3;N.push([1,'Un reboteador fuerte.'])}else{s+=10;N.push([1,`${rb} reboteadores fuertes: el rebote, vuestra mayor fortaleza.`])}
+ if(ins>=3){s-=10;N.push([0,'Demasiados interiores sin tiro: pista cerrada en ataque.'])}
+ if(df>=2){s+=8;N.push([1,`${df} jugadores con muchas manos en defensa.`])}else if(df===1){s+=5;N.push([1,'Un defensor activo en líneas de pase.'])}
+ if(!sc){s-=10;N.push([0,'Ningún anotador claro (16 o más puntos por 40 min).'])}else if(sc>=2){s+=5;N.push([1,`${sc} anotadores: el rival no puede centrarse en uno.`])}
+ if(tv){s-=6*tv;N.push([0,`${tv===1?'Un jugador':tv+' jugadores'} con riesgo alto de pérdidas (5 o más por 40 min).`])}
+ if(fl){s-=4*fl;N.push([0,`${fl===1?'Un jugador':fl+' jugadores'} con tendencia a cargarse de faltas.`])}
+ return{s:Math.max(0,Math.min(100,s)),N}};
+const POOL=PS.filter(e=>e.min>=30).map(e=>e.n);
+const COMBOS=[];(function rec(st,a){if(a.length===5){COMBOS.push(a.slice());return}for(let i=st;i<POOL.length;i++){a.push(POOL[i]);rec(i+1,a);a.pop()}})(0,[]);
+const DV=DIMS.map(d=>COMBOS.map(c=>d[2](c)).sort((a,b)=>a-b));
+const pctl=(arr,v)=>{let lo=0,hi=arr.length;while(lo<hi){const m=(lo+hi)>>1;if(arr[m]<=v+1e-9)lo=m+1;else hi=m}return lo/arr.length*100};
+const evalQ=l=>{const P=DIMS.map((d,i)=>pctl(DV[i],d[2](l)));const perf=DIMS.reduce((a,d,i)=>a+d[1]*P[i],0);const S=syn(l);return{P,perf,S,fin:.65*perf+.35*S.s}};
+const FIN=COMBOS.map(c=>({c,f:evalQ(c).fin})).sort((a,b)=>a.f-b.f);const FINV=FIN.map(x=>x.f);const BEST=FIN[FIN.length-1].c;
+let SL=[null,null,null,null,null],selS=0,Q=[],qMsg='';
+const POSN=['Base','Escolta','Alero','Ala-pívot','Pívot'];
+const place=l=>{const o=l.filter(x=>R[x]).sort((a,b)=>guard(b)-guard(a));SL=[0,1,2,3,4].map(i=>o[i]||null);const k=SL.indexOf(null);selS=k<0?null:k};
+const guard=n=>R[n].ast+(R[n].roles.includes('Generador')?3:0)+.1*R[n].t3a-.5*R[n].tr;
+const SLOTS=[[50,16],[84,40],[16,40],[72,76],[28,76]];
+const courtSvg=`<svg viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="496" height="396" rx="6" fill="#f3f5fa" stroke="#0f1f45" stroke-width="3"/><path d="M190 0a60 60 0 0 0 120 0" fill="none" stroke="#0f1f45" stroke-width="3"/><rect x="185" y="230" width="130" height="168" fill="rgba(225,6,27,.10)" stroke="#0f1f45" stroke-width="3"/><circle cx="250" cy="230" r="60" fill="none" stroke="#0f1f45" stroke-width="3"/><path d="M45 398V320a205 205 0 0 1 410 0v78" fill="none" stroke="#0f1f45" stroke-width="3"/><line x1="222" y1="378" x2="278" y2="378" stroke="#0f1f45" stroke-width="4"/><circle cx="250" cy="364" r="10" fill="none" stroke="#e1061b" stroke-width="3"/></svg>`;
+const drawQ=()=>{
+ Q=SL.filter(Boolean);
+ document.getElementById('court').innerHTML=courtSvg+SLOTS.map((p,i)=>{const n=SL[i];const e=n&&PL[n];
+  return `<div class="slot${i===selS?' on':''}" style="left:${p[0]}%;top:${p[1]}%"><button type="button" class="${n?'':'empty'}" data-slot="${i}" aria-pressed="${i===selS}" aria-label="Posición ${i+1}, ${POSN[i]}">${n?`<b>#${esc(e.d)}</b>${nm(n).replace(' (C)','')}`:`<b>${i+1}</b>${i===selS?'Elige jugador':'Pulsa para elegir'}`}</button>${n?`<button type="button" class="x" data-rm="${i}" aria-label="Quitar a ${nm(n)}">×</button>`:''}<small>${i+1} · ${POSN[i]}${n&&R[n].roles.length?' · '+R[n].roles[0]:''}</small></div>`}).join('');
+ document.getElementById('qchips').innerHTML=`<p class="note" style="flex-basis:100%;margin:0">${qMsg||(selS!=null?`Elige el jugador para la posición ${selS+1} (${POSN[selS]}).`:'Pulsa una posición de la pista para cambiar a su jugador.')}</p>`+PSD.map(e=>{const on=SL.includes(e.n);const at=SL.indexOf(e.n);return `<button type="button" data-q="${esc(e.n)}" aria-pressed="${on}" title="${on?'En pista: '+POSN[at]:''}">#${esc(e.d)} ${nm(e.n)}<span class="rl">${R[e.n].roles.join(' · ')||'Apoyo'}${R[e.n].small?' · pocos minutos':''}</span></button>`}).join('');
+ const res=document.getElementById('qres');
+ if(Q.length<5){res.innerHTML=`<h2>Valoración del quinteto</h2><p class="lead">Faltan ${5-Q.length} jugador${5-Q.length>1?'es':''}. Cuando tengas cinco verás la valoración, la sinergia y en qué destaca cada quinteto.</p><div class="panel"><h3>Roles en la plantilla</h3><ul class="vl">${['Generador','Tirador','Interior','Reboteador','Defensor','Anotador'].map(r=>`<li><b>${r}:</b> ${PSD.filter(e=>R[e.n].roles.includes(r)).map(e=>nm(e.n)).join(', ')||'nadie'}</li>`).join('')}</ul></div>`}
+ else{const E=evalQ(Q);let adj=0;const ex=[];const b0=SL[0],c5=SL[4];
+  if(b0){if(R[b0].roles.includes('Generador')){adj+=4;ex.push([1,`El base (${nm(b0)}) es generador de juego.`])}else{adj-=5;ex.push([0,`El base (${nm(b0)}) no es un generador: el balón dependerá de otros.`])}}
+  if(c5){if(R[c5].tr>=10){adj+=3;ex.push([1,`El pívot (${nm(c5)}) rebotea fuerte.`])}else{adj-=4;ex.push([0,`El pívot (${nm(c5)}) rebotea poco para esa posición.`])}}
+  E.S={s:Math.max(0,Math.min(100,E.S.s+adj)),N:E.S.N.concat(ex)};E.fin=.65*E.perf+.35*E.S.s;
+  const nota=E.fin/10,better=pctl(FINV,E.fin);
+  const sumL=k=>sum(Q,n=>R[n][k]);const tsv=sumL('pts')/(2*(sumL('fga')+.44*sumL('fta')))*100;
+  const proj=[['Puntos',f1(sumL('pts')),f1(TL.pts/n)],['% tiro real',Math.round(tsv)+'%',Math.round(ts(TL))+'%'],['Triples metidos',f1(sumL('t3m')),f1(TL.t3m/n)],['Rebotes (ofensivos)',f1(sumL('tr'))+' ('+f1(sumL('or'))+')',f1(TL.tr/n)+' ('+f1(TL.or/n)+')'],['Asistencias',f1(sumL('ast')),f1(TL.ast/n)],['Robos + tapones',f1(sumL('sb')),f1((TL.stl+TL.blk)/n)],['Pérdidas',f1(sumL('tov')),f1(TL.tov/n)],['Faltas',f1(sumL('pf')),f1(TL.pf/n)]];
+  const smalls=Q.filter(n=>R[n].small);
+  res.innerHTML=`<h2>Valoración del quinteto</h2>
+  <div class="score"><div><span>Valoración</span><b class="${nota<5?'red':''}">${f1(nota)}<small style="font-size:.45em;color:var(--mute)">/10</small></b><span>Mejor que el ${Math.round(better)}% de los quintetos posibles</span></div><div><span>Sinergia</span><b class="${E.S.s<50?'red':''}">${Math.round(E.S.s)}<small style="font-size:.45em;color:var(--mute)">/100</small></b><span>Encaje de roles y riesgos</span></div></div>
+  <h3 style="margin-top:20px">Rendimiento por apartado</h3><p class="lead">Porcentaje de quintetos posibles que quedan por debajo.</p>
+  ${DIMS.map((d,i)=>`<div class="hb"><span>${d[0]}</span><div class="t"><i class="${E.P[i]<35?'neg':''}" style="width:${Math.max(E.P[i],2)}%"></i><s style="left:50%"></s></div><span class="n">${Math.round(E.P[i])}%</span></div>`).join('')}
+  <div class="grid2" style="margin-top:20px;gap:20px"><div><h3>Lo que suma</h3><ul class="vl">${E.S.N.filter(x=>x[0]).map(x=>`<li>${x[1]}</li>`).join('')||'<li>Sin puntos fuertes claros de encaje.</li>'}</ul></div><div><h3>Riesgos</h3><ul class="vl neg">${E.S.N.filter(x=>!x[0]).map(x=>`<li>${x[1]}</li>`).join('')||'<li>Sin riesgos destacados.</li>'}</ul></div></div>
+  <h3 style="margin-top:20px">Proyección en 40 minutos juntos</h3><div class="scroll"><table><thead><tr><th class="l">Estadística</th><th>Este quinteto</th><th>Media del equipo por partido</th></tr></thead><tbody>${proj.map(r=>`<tr><td class="l">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+  ${smalls.length?`<p class="note">Con pocos minutos esta temporada: ${smalls.map(n=>nm(n)).join(', ')}. Sus números se acercan a la media del equipo, así que la valoración es menos fiable.</p>`:''}`}
+ document.getElementById('q-saved').innerHTML=ST.lineups.length?ST.lineups.map((s,i)=>`<div><span>${esc(s.name)} · ${f1(evalQ(s.p.filter(x=>x&&R[x])).fin/10)}/10</span><button type="button" data-ql="${i}">Cargar</button><button type="button" data-qd="${i}">Borrar</button></div>`).join(''):'<p class="lead">Todavía no has guardado ninguno.</p>';
+ document.getElementById('q-store').textContent=STORE.label();
+ document.getElementById('q-save').disabled=Q.length<5};
+const qPick=n=>{if(!R[n])return;qMsg='';if(selS==null){const k=SL.indexOf(null);if(k<0){qMsg='El quinteto está completo: pulsa primero la posición que quieres cambiar.';drawQ();return}selS=k}
+ const cur=SL.indexOf(n);if(cur===selS){drawQ();return}if(cur>=0)SL[cur]=SL[selS];SL[selS]=n;const k=SL.indexOf(null);selS=k<0?null:k;drawQ()};
+document.getElementById('court').addEventListener('click',e=>{const r=e.target.closest('button[data-rm]');if(r){const i=+r.dataset.rm;SL[i]=null;selS=i;qMsg='';drawQ();return}
+ const b=e.target.closest('button[data-slot]');if(b){const i=+b.dataset.slot;selS=selS===i?null:i;qMsg='';drawQ()}});
+document.getElementById('qchips').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b)qPick(b.dataset.q)});
+document.getElementById('q-clear').addEventListener('click',()=>{SL=[null,null,null,null,null];selS=0;qMsg='';drawQ()});
+document.getElementById('q-best').addEventListener('click',()=>{place(BEST);qMsg='';drawQ()});
+document.getElementById('q-j7').addEventListener('click',()=>{place(D[D.length-1].P.filter(p=>p.s).map(p=>p.n));qMsg='';drawQ()});
+document.getElementById('q-save').addEventListener('click',()=>{if(Q.length<5)return;const inp=document.getElementById('q-name');const name=(inp.value.trim()||'Quinteto '+(ST.lineups.length+1)).slice(0,40);ST.lineups.unshift({name,p:SL.slice()});ST.lineups=ST.lineups.slice(0,20);inp.value='';drawQ();STORE.save(()=>{const el=document.getElementById('q-store');if(el)el.textContent=STORE.label()})});
+document.getElementById('q-saved').addEventListener('click',e=>{const l=e.target.closest('button[data-ql]'),d=e.target.closest('button[data-qd]');
+ if(l){const s=ST.lineups[+l.dataset.ql];if(s){if(s.p.length===5){SL=s.p.map(x=>x&&R[x]?x:null);const k=SL.indexOf(null);selS=k<0?null:k}else place(s.p);qMsg='';drawQ();document.getElementById('court').scrollIntoView({block:'start',behavior:'smooth'})}}
+ if(d){ST.lineups.splice(+d.dataset.qd,1);drawQ();STORE.save()}});
+
+// rutas
+const H1={resumen:'3-0 de arranque, 0-4 después: el rebote os sostiene y el tiro os frena',proximos:`Próximo partido: ${nextF.h==='Labradores'?'en casa ante':'en la pista de'} ${nextR}, ${ord(TM[nextR].pos)} con ${TM[nextR].G}-${TM[nextR].P}`,clasificacion:`${ord(LAB.pos)} con ${LAB.G}-${LAB.P}: empatados con ${ties.join(' y ')}, a ${TM[ORD[0]].G-LAB.G} victorias del líder`,quintetos:'Prueba quintetos: rendimiento y sinergia según las actas',partidos:'Siete partidos, siete actas: qué pasó en cada uno',jugadores:'La plantilla, jugador a jugador'};
+const VIEWS=['resumen','proximos','clasificacion','partidos','jugadores','quintetos'];
+const route=()=>{let h=location.hash.slice(1);if(!H1[h])h='resumen';
+ VIEWS.forEach(k=>{document.getElementById('v-'+k).hidden=k!==h;const a=document.getElementById('n-'+k);if(k===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.getElementById('h1').textContent=H1[h];
+ if(h==='proximos')drawFx();if(h==='clasificacion')drawStd();if(h==='partidos')drawG();if(h==='jugadores')drawP();if(h==='quintetos')drawQ()};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

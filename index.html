@@ -232,6 +232,21 @@ body.locked{overflow:hidden}
 #uin{display:flex;align-items:center;gap:10px}
 #uin[hidden],#login-btn[hidden]{display:none}
 #ubox .btn{min-height:38px;padding:6px 14px}
+.car-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.car-top h3{margin:0}
+.car-nav{display:flex;gap:6px;flex:none}
+.cbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--lab);font:700 22px/1 Inter,sans-serif;cursor:pointer}
+.cbtn:disabled{opacity:.35;cursor:default}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:10px;outline:none}
+.car::-webkit-scrollbar{display:none}
+.car:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.slide .fig{min-height:280px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots button[aria-current=true]{background:var(--lab);width:24px;border-radius:5px}
+.rv-c b.sm{font-size:clamp(15px,13cqi,18px);white-space:normal;line-height:1.2;margin:3px 0}
+.rvt td.wr{white-space:normal;min-width:16em;color:var(--ink)}
 footer{border-top:1px solid var(--line);margin-top:48px;color:var(--mute);font-size:13.5px}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.mrow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:13.5px}.mir{grid-template-columns:2.8em minmax(0,1fr) 5.6em minmax(0,1fr) 2.8em;font-size:13px}.hb{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}.board{grid-template-columns:minmax(0,1fr);text-align:center}.board .tm:last-child{text-align:center}.num{font-size:48px}}
 @media(prefers-reduced-motion:no-preference){.mbar,.hb .t i,.mir i{transition:width .5s ease}}
@@ -567,7 +582,8 @@ const drawG=()=>{
  <div class="sec"><h2>Aportación individual</h2><div class="legend"><span><i style="background:var(--lab)"></i>Puntos</span><span><i style="background:var(--ink);border-radius:0;width:3px"></i>Valoración</span></div>
  ${ps.map(p=>`<div class="hb"><span>${nm(p.n)}</span><div class="t"><i style="width:${p.pts/mxp*100}%"></i>${p.val>0?`<s style="left:${Math.min(p.val/mxp*100,99)}%"></s>`:''}</div><span class="n">${p.pts} · ${p.val}</span></div>`).join('')}
  <p class="note">Número de la derecha: puntos · valoración. Valoraciones negativas sin marca.</p></div>
- <div class="sec"><h2>Estadística completa</h2><div class="scroll">${box}</div><p class="note">★ titular.</p></div>`;
+ <div class="sec"><h2>Estadística completa</h2><div class="scroll">${box}</div><p class="note">★ titular.</p></div>
+ ${rivalBlock(g)}`;
 };
 gch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gSel=+b.dataset.j;drawG()});
 
@@ -605,7 +621,7 @@ const drawP=()=>{
  <p class="rol">${v.rol}</p>
  <div class="mini">${mini.map(m=>`<div><span>${m[0]}</span><b>${m[1]}</b></div>`).join('')}</div>
  <div class="grid2 sec">
-  <div class="panel"><h3>Puntos y valoración por jornada</h3><div class="fig"><svg id="pc" role="img" aria-label="Puntos y valoración por jornada"></svg></div></div>
+  ${carHTML(e)}
   <div><h3>Tiro</h3><div class="legend"><span><i style="background:var(--lab);border-radius:2px"></i>Acierto del jugador</span><span><i style="background:var(--ink);border-radius:0;width:3px"></i>Media del equipo</span></div>
    ${sh.map(r=>`<div class="hb"><span>${r[0]}<br><small class="lead">${r[1]}/${r[2]}</small></span><div class="t"><i class="${r[2]&&pc(r[1],r[2])<r[3]-5?'neg':''}" style="width:${pc(r[1],r[2])}%"></i><s style="left:${r[3]}%"></s></div><span class="n">${pcs(r[1],r[2])}</span></div>`).join('')}
    <h3 style="margin-top:22px">Por 36 minutos</h3><div class="legend"><span>Barra: jugador · Marca: media de la plantilla</span></div>
@@ -623,7 +639,7 @@ const drawP=()=>{
  ${D.map(gg=>{const l=e.lines.find(x=>x.j===gg.j);if(!l||!l.m)return `<tr><td class="l">J${gg.j} ${esc(gg.rv)}</td><td colspan="12" style="text-align:left;color:var(--mute)">${l?'Convocado, sin minutos':'No convocado'}</td></tr>`;
   return `<tr><td class="l${l.s?' st':''}">J${gg.j} ${esc(gg.rv)}</td><td>${mmss(l.m)}</td><td><b>${l.pts}</b></td><td>${l.t2m}/${l.t2a}</td><td>${l.t3m}/${l.t3a}</td><td>${l.ftm}/${l.fta}</td><td>${l.tr} (${l.or})</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.tov}</td><td>${l.pf}</td><td>${l.val}</td><td>${gg.j===2?'—':sgn(l.pm)}</td></tr>`}).join('')}
  </tbody></table></div><p class="note">★ titular. % tiro real = puntos / (2 × (tiros de campo + 0,44 × tiros libres)).</p></div>`;
- const s=document.getElementById('pc');if(ro)ro.disconnect();ro=new ResizeObserver(()=>chart(e,s));ro.observe(s);
+ carBind(e);
  const ta=document.getElementById('obs');ta.addEventListener('input',()=>{ST.notes[ta.dataset.n]=ta.value;document.getElementById('obs-st').textContent='Guardando…';STORE.save(()=>{const st=document.getElementById('obs-st');if(st){st.textContent=STORE.label();st.className=warnCls()}const b=pch.querySelector(`button[data-n="${CSS.escape(ta.dataset.n)}"]`);if(b)b.classList.toggle('has',!!ta.value.trim())})});
 };
 pch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;pSel=b.dataset.n;drawP();document.getElementById('player').scrollIntoView({block:'start',behavior:'smooth'})});
@@ -914,8 +930,62 @@ document.getElementById('a-list').addEventListener('click',e=>{const ed=e.target
  if(ed){const a=ST.annots.find(z=>z.id===ed.dataset.ae);if(!a)return;aEdit=a.id;aDel=null;document.getElementById('a-title').value=a.t;document.getElementById('a-text').value=a.x;drawA();document.getElementById('a-form').scrollIntoView({block:'start',behavior:'smooth'});document.getElementById('a-text').focus()}
  if(dl){const id=dl.dataset.ad;if(aDel===id){ST.annots=ST.annots.filter(z=>z.id!==id);aDel=null;if(aEdit===id)aEdit=null;drawA();STORE.save()}else{aDel=id;drawA()}}});
 
+// Gráficas de líneas por jornada (jugador)
+const lineChart=(e,s,mode)=>{const Wd=s.clientWidth,H=s.clientHeight;if(!Wd||!H)return;const mL=34,mR=Wd<520?14:96,mT=18,mB=34;
+ const SER=mode==='rec'?[['Recuperaciones',l=>l.stl,'var(--lab)','var(--lab)'],['Pérdidas',l=>l.tov,'var(--or)','var(--orink)']]:mode==='reb'?[['Defensivos',l=>l.tr-l.or,'var(--lab)','var(--lab)'],['Ofensivos',l=>l.or,'var(--or)','var(--orink)']]:[['Más/menos',l=>l.pm,'var(--lab)','var(--lab)']];
+ const pts=D.map(g=>{const l=e.lines.find(x=>x.j===g.j&&x.m>0);if(!l)return{j:g.j};if(mode==='pm'&&g.j===2)return{j:g.j,na:1};return{j:g.j,v:SER.map(sr=>sr[1](l))}});
+ const all=pts.filter(p=>p.v).flatMap(p=>p.v);let ymax=Math.max(mode==='pm'?2:4,...all),ymin=Math.min(0,...all);
+ const st=ymax-ymin>24?5:ymax-ymin>10?2:1;ymax=Math.ceil(ymax/st)*st;ymin=Math.floor(ymin/st)*st;
+ const x=j=>mL+(j-1)*(Wd-mL-mR)/6,y=v=>mT+(ymax-v)*(H-mT-mB)/((ymax-ymin)||1);
+ let o='';for(let t=ymin;t<=ymax;t+=st){if(Wd<520&&(t-ymin)%(st*2))continue;o+=`<line x1="${mL}" x2="${Wd-mR}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${t===0?'stroke-width="2"':''}/><text x="${mL-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`}
+ pts.forEach(p=>{o+=`<text x="${x(p.j)}" y="${H-10}" text-anchor="middle">J${p.j}</text>`;if(!p.v)o+=`<text x="${x(p.j)}" y="${y((ymax+ymin)/2)}" text-anchor="middle" font-size="12">${p.na?'sin dato':'no jugó'}</text>`});
+ const ends=[];
+ SER.forEach((sr,k)=>{let seg=[],d='';const fl=()=>{if(seg.length>1)d+=`<polyline points="${seg.join(' ')}" fill="none" stroke="${sr[2]}" stroke-width="3" stroke-linejoin="round"/>`;seg=[]};
+  pts.forEach(p=>{if(p.v)seg.push(`${x(p.j)},${y(p.v[k])}`);else fl()});fl();
+  pts.forEach(p=>{if(p.v){const v=p.v[k];const c=mode==='pm'?(v>=0?'var(--lab)':'var(--or)'):sr[2];d+=`<circle cx="${x(p.j)}" cy="${y(v)}" r="5" fill="${c}" stroke="var(--soft)" stroke-width="2"><title>J${p.j} · ${sr[0]}: ${mode==='pm'?sgn(v):v}</title></circle>`}});
+  o+=d;const last=[...pts].reverse().find(p=>p.v);if(last)ends.push({yy:y(last.v[k]),x:x(last.j),t:sr[0],c:sr[3]})});
+ if(Wd>=520&&ends.length){if(ends.length===2&&Math.abs(ends[0].yy-ends[1].yy)<16){const up=ends[0].yy<=ends[1].yy?0:1;ends[up].yy-=8;ends[1-up].yy+=8}ends.forEach(n=>{o+=`<text x="${n.x+10}" y="${n.yy+4}" style="fill:${n.c};font-weight:600">${n.t}</text>`})}
+ s.innerHTML=o};
+let ros=[];
+const carHTML=e=>{const S=e.S,pmMin=e.gp.filter(l=>l.j!==2).length;
+ const sl=[['Puntos y valoración por jornada','pc','<span><i style="background:var(--lab)"></i>Puntos</span><span><i style="background:var(--or)"></i>Valoración</span>',`${S.pts} puntos en total · valoración media ${f1(S.val/e.gp.length)}`],
+  ['Recuperaciones y pérdidas por jornada','pc-rec','<span><i style="background:var(--lab)"></i>Recuperaciones (robos)</span><span><i style="background:var(--or)"></i>Pérdidas</span>',`${S.stl} recuperaciones y ${S.tov} pérdidas: ${S.stl>=S.tov?'recupera más de lo que pierde':'pierde '+(S.tov-S.stl)+' balones más de los que recupera'}`],
+  ['Rebotes ofensivos y defensivos por jornada','pc-reb','<span><i style="background:var(--lab)"></i>Defensivos</span><span><i style="background:var(--or)"></i>Ofensivos</span>',`${S.tr} rebotes: ${S.tr-S.or} defensivos y ${S.or} ofensivos (${pcs(S.or,S.tr)} ofensivos)`],
+  ['Más/menos por jornada','pc-pm','<span><i style="background:var(--lab)"></i>Punto azul: positivo</span><span><i style="background:var(--or)"></i>Punto rojo: negativo</span>',pmMin?`Total ${sgn(S.pm)} con él en pista (sin contar la J2, que no tiene dato en el acta)`:'Sin datos de +/-']];
+ return `<div class="panel car-w"><div class="car-top"><h3 id="car-t">${sl[0][0]}</h3><div class="car-nav"><button type="button" class="cbtn" id="car-p" aria-label="Gráfica anterior">‹</button><button type="button" class="cbtn" id="car-n" aria-label="Gráfica siguiente">›</button></div></div>
+ <div class="car" id="car" tabindex="0" aria-label="Gráficas del jugador: desliza para cambiar">${sl.map((x,i)=>`<div class="slide" data-t="${x[0]}"><div class="legend">${x[2]}</div><div class="fig"><svg id="${x[1]}" role="img" aria-label="${x[0]}"></svg></div><p class="note">${x[3]}</p></div>`).join('')}</div>
+ <div class="dots" id="car-d">${sl.map((x,i)=>`<button type="button" aria-label="${x[0]}" data-i="${i}" aria-current="${i===0}"></button>`).join('')}</div></div>`};
+const carBind=e=>{ros.forEach(r=>r.disconnect());ros=[];
+ [['pc',s=>chart(e,s)],['pc-rec',s=>lineChart(e,s,'rec')],['pc-reb',s=>lineChart(e,s,'reb')],['pc-pm',s=>lineChart(e,s,'pm')]].forEach(([id,f])=>{const s=document.getElementById(id);if(!s)return;const r=new ResizeObserver(()=>f(s));r.observe(s);ros.push(r)});
+ const car=document.getElementById('car');if(!car)return;const sl=[...car.querySelectorAll('.slide')];
+ const cur=()=>Math.round(car.scrollLeft/(car.clientWidth||1));
+ const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));car.scrollTo({left:i*car.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ const upd=()=>{const i=cur();document.getElementById('car-t').textContent=sl[i]?sl[i].dataset.t:'';document.querySelectorAll('#car-d button').forEach((b,k)=>b.setAttribute('aria-current',k===i));document.getElementById('car-p').disabled=i===0;document.getElementById('car-n').disabled=i===sl.length-1};
+ let tm=null;car.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(upd,60)});
+ document.getElementById('car-p').addEventListener('click',()=>go(cur()-1));document.getElementById('car-n').addEventListener('click',()=>go(cur()+1));
+ document.getElementById('car-d').addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
+ car.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'){ev.preventDefault();go(cur()+1)}if(ev.key==='ArrowLeft'){ev.preventDefault();go(cur()-1)}});upd()};
+// Valoración del rival en cada partido
+const rivalBlock=g=>{const ps=g.OP.filter(p=>p.m>0);if(!ps.length)return '';const tc2=n=>esc(String(n).split(',').reverse().join(' ').trim().toLowerCase().replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase()));
+ const best=(f,lo)=>ps.slice().sort((a,b)=>lo?f(a)-f(b):f(b)-f(a))[0];
+ const cards=[['Máximo anotador',best(p=>p.pts),p=>`${p.pts} pts · ${p.t2m+p.t3m}/${p.t2a+p.t3a} en tiros de campo`],['Mejor reboteador',best(p=>p.tr*10+p.or),p=>`${p.tr} rebotes (${p.or} ofensivos)`],['Más recuperaciones',best(p=>p.stl*10+p.val/100),p=>`${p.stl} robos`],['Más pérdidas',best(p=>p.tov*10-p.val/100),p=>`${p.tov} pérdidas`],['Mejor valorado',best(p=>p.val),p=>`valoración ${p.val} en ${mmss(p.m)} min`]];
+ const note=p=>{const c=[],fga=p.t2a+p.t3a,fgm=p.t2m+p.t3m;
+  if(p.pts>=15)c.push(`anotó ${p.pts} puntos ${fga&&fgm/fga>=.5?'con mucha eficiencia':fga&&fgm/fga<.35?'pero con poco acierto':''}`.trim());else if(p.pts>=8)c.push(`aportó ${p.pts} puntos`);
+  if(p.t3m>=3)c.push(`peligro exterior (${p.t3m}/${p.t3a} en triples)`);
+  if(p.tr>=8)c.push(`dominó el rebote (${p.tr}, ${p.or} ofensivos)`);else if(p.or>=4)c.push(`castigó en el rebote ofensivo (${p.or})`);
+  if(p.fta>=6)c.push(`vivió en la línea (${p.ftm}/${p.fta} TL)`);
+  if(p.ast>=4)c.push(`repartió juego (${p.ast} asistencias)`);
+  if(p.stl>=3)c.push(`muchas manos (${p.stl} robos)`);
+  if(p.tov>=4)c.push(`perdió ${p.tov} balones`);
+  if(!c.length&&p.m>=15&&p.val<=0)c.push('partido gris');
+  if(!c.length)c.push(p.m<8?'pocos minutos':'aportación discreta');
+  const t=c.slice(0,3).join(', ');return t.charAt(0).toUpperCase()+t.slice(1)+'.'};
+ return `<div class="sec"><h2>Así jugó ${esc(g.rv)}</h2><p class="lead">Breve valoración de sus jugadores en anotación, rebote, recuperaciones y pérdidas.</p>
+ <div class="mini rv-c">${cards.map(c=>`<div><span>${c[0]}</span><b class="sm">${tc2(c[1].n)}</b><span>${c[2](c[1])}</span></div>`).join('')}</div>
+ <div class="scroll" style="margin-top:16px"><table class="rvt"><thead><tr><th class="l">Jugador</th><th>Min</th><th>Pts</th><th>Reb (O)</th><th>Ast</th><th>Rob</th><th>Pér</th><th>Val</th><th class="l">Valoración del scout</th></tr></thead><tbody>${ps.sort((a,b)=>b.val-a.val).map(p=>`<tr><td class="l${p.s?' st':''}">${tc2(p.n)}</td><td>${mmss(p.m)}</td><td><b>${p.pts}</b></td><td>${p.tr} (${p.or})</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.tov}</td><td>${p.val}</td><td class="l wr">${note(p)}</td></tr>`).join('')}</tbody></table></div><p class="note">Ordenados por valoración. ★ titular.</p></div>`};
+
 // rutas
-const H1={resumen:'<span class="nw">3-0 de arranque,</span> <span class="nw">0-4 después:</span> el rebote os sostiene y el tiro os frena',proximos:`Próximo partido: ${nextF.h==='Labradores'?'en casa ante':'en la pista de'} ${nextR}, ${ord(TM[nextR].pos)} con ${TM[nextR].G}-${TM[nextR].P}`,clasificacion:`<span class="hl">${ord(LAB.pos)} con ${LAB.G}-${LAB.P}</span><span class="hl">Empatados con ${ties.map(esc).join(' y ')}</span><span class="hl">A ${TM[ORD[0]].G-LAB.G} victorias del líder</span>`,quintetos:'Prueba quintetos: rendimiento y sinergia según las actas',anotaciones:'Tus anotaciones: ideas, planes y decisiones',partidos:'Siete partidos, siete actas: qué pasó en cada uno',jugadores:'La plantilla, jugador a jugador'};
+const H1={resumen:'<span class="nw">3-0 de arranque,</span> <span class="nw">0-4 después:</span> el rebote os sostiene y el tiro os frena',proximos:`Próximo partido: ${nextF.h==='Labradores'?'en casa ante':'en la pista de'} ${nextR}, ${ord(TM[nextR].pos)} con ${TM[nextR].G}-${TM[nextR].P}`,clasificacion:`<span class="hl">– ${ord(LAB.pos)} con ${LAB.G}-${LAB.P}</span><span class="hl">– Empatados con ${ties.map(esc).join(' y ')}</span><span class="hl">– A ${TM[ORD[0]].G-LAB.G} victorias del líder</span>`,quintetos:'Prueba quintetos: rendimiento y sinergia según las actas',anotaciones:'Tus anotaciones: ideas, planes y decisiones',partidos:'Siete partidos, siete actas: qué pasó en cada uno',jugadores:'La plantilla, jugador a jugador'};
 const VIEWS=['resumen','proximos','clasificacion','partidos','jugadores','quintetos','anotaciones'];
 const route=()=>{let h=location.hash.slice(1);if(!H1[h])h='resumen';
  VIEWS.forEach(k=>{document.getElementById('v-'+k).hidden=k!==h;const a=document.getElementById('n-'+k);if(k===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});

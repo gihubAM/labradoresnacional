@@ -31,6 +31,7 @@ p{margin:0 0 10px;max-width:70ch}
 .brand img{width:170px;height:auto;display:block}
 .brand .sub{font-weight:600;font-size:14.5px;color:var(--mute);border-left:2px solid var(--or);padding-left:14px}
 .nw{white-space:nowrap}
+.hl{display:block}
 @media(max-width:600px){.brand{grid-template-columns:auto minmax(0,1fr)}.brand img{width:130px}.brand .sub{grid-column:1/-1;grid-row:2;font-size:13.5px}#ubox{grid-column:2;grid-row:1;justify-self:end}}
 .club{font-weight:600;font-size:15px;margin-bottom:14px;opacity:.9}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:22px}
@@ -796,7 +797,7 @@ if(FBMODE){
   const openProf=()=>{const u=auth.currentUser;if(!u)return;const pw=u.providerData.some(p=>p.providerId==='password'),gg=u.providerData.some(p=>p.providerId==='google.com');
    $('p-name').value=u.displayName||'';$('p-rol').value=(ST.profile&&ST.profile.rol)||'';$('p-mail').textContent=u.email||'—';
    $('p-method').textContent=[gg?'Cuenta de Google':'',pw?'Correo y contraseña':''].filter(Boolean).join(' y ')||'—';
-   $('p-pass').textContent=pw?'•••••••• (por seguridad no se puede mostrar)':'La de tu cuenta de Google';
+   $('p-pass').textContent=pw?'•••••••• (por seguridad no se puede mostrar)':'(Cuenta de Google)';
    $('p-acts').innerHTML=pw?'<button type="button" class="link" id="p-chg">Cambiar contraseña</button><button type="button" class="link" id="p-fgt">¿Olvidaste tu contraseña?</button>':'<a class="link" href="https://myaccount.google.com/security" target="_blank" rel="noopener">Gestionar mi cuenta de Google</a>';
    pmsg('');prof.hidden=false;document.body.classList.add('locked')};
   $('u-btn').addEventListener('click',openProf);$('p-close').addEventListener('click',closeProf);
@@ -914,7 +915,7 @@ document.getElementById('a-list').addEventListener('click',e=>{const ed=e.target
  if(dl){const id=dl.dataset.ad;if(aDel===id){ST.annots=ST.annots.filter(z=>z.id!==id);aDel=null;if(aEdit===id)aEdit=null;drawA();STORE.save()}else{aDel=id;drawA()}}});
 
 // rutas
-const H1={resumen:'<span class="nw">3-0 de arranque,</span> <span class="nw">0-4 después:</span> el rebote os sostiene y el tiro os frena',proximos:`Próximo partido: ${nextF.h==='Labradores'?'en casa ante':'en la pista de'} ${nextR}, ${ord(TM[nextR].pos)} con ${TM[nextR].G}-${TM[nextR].P}`,clasificacion:`${ord(LAB.pos)} con ${LAB.G}-${LAB.P}: empatados con ${ties.join(' y ')}, a ${TM[ORD[0]].G-LAB.G} victorias del líder`,quintetos:'Prueba quintetos: rendimiento y sinergia según las actas',anotaciones:'Tus anotaciones: ideas, planes y decisiones',partidos:'Siete partidos, siete actas: qué pasó en cada uno',jugadores:'La plantilla, jugador a jugador'};
+const H1={resumen:'<span class="nw">3-0 de arranque,</span> <span class="nw">0-4 después:</span> el rebote os sostiene y el tiro os frena',proximos:`Próximo partido: ${nextF.h==='Labradores'?'en casa ante':'en la pista de'} ${nextR}, ${ord(TM[nextR].pos)} con ${TM[nextR].G}-${TM[nextR].P}`,clasificacion:`<span class="hl">${ord(LAB.pos)} con ${LAB.G}-${LAB.P}</span><span class="hl">Empatados con ${ties.map(esc).join(' y ')}</span><span class="hl">A ${TM[ORD[0]].G-LAB.G} victorias del líder</span>`,quintetos:'Prueba quintetos: rendimiento y sinergia según las actas',anotaciones:'Tus anotaciones: ideas, planes y decisiones',partidos:'Siete partidos, siete actas: qué pasó en cada uno',jugadores:'La plantilla, jugador a jugador'};
 const VIEWS=['resumen','proximos','clasificacion','partidos','jugadores','quintetos','anotaciones'];
 const route=()=>{let h=location.hash.slice(1);if(!H1[h])h='resumen';
  VIEWS.forEach(k=>{document.getElementById('v-'+k).hidden=k!==h;const a=document.getElementById('n-'+k);if(k===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});

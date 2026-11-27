@@ -190,6 +190,10 @@ textarea:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-o
 .saved div span{flex:1}
 .saved button{font:600 13px Inter,sans-serif;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 input[type=text]{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff;flex:1;min-width:10em}
+#a-title,#a-search{width:100%;display:block}
+.ann{border:1px solid var(--line);border-left:4px solid var(--lab);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.ann h3{margin-bottom:4px}
+.ax{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-width:none}
 footer{border-top:1px solid var(--line);margin-top:48px;color:var(--mute);font-size:13.5px}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.mrow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:13.5px}.mir{grid-template-columns:2.8em minmax(0,1fr) 5.6em minmax(0,1fr) 2.8em;font-size:13px}.hb{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}.board{grid-template-columns:minmax(0,1fr);text-align:center}.board .tm:last-child{text-align:center}.num{font-size:48px}}
 @media(prefers-reduced-motion:no-preference){.mbar,.hb .t i,.mir i{transition:width .5s ease}}
@@ -208,6 +212,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;color:var(--mute);font-s
   <a href="#partidos" id="n-partidos">Partidos jugados</a>
   <a href="#jugadores" id="n-jugadores">Jugadores</a>
   <a href="#quintetos" id="n-quintetos">Quintetos</a>
+  <a href="#anotaciones" id="n-anotaciones">Anotaciones</a>
 </div></nav>
 
 <main class="band"><div class="wrap">
@@ -281,6 +286,25 @@ footer{border-top:1px solid var(--line);margin-top:48px;color:var(--mute);font-s
   </div>
 </section>
 
+<section class="view" id="v-anotaciones" hidden>
+  <div class="grid2">
+    <form id="a-form" class="panel" autocomplete="off">
+      <h2 id="a-ftitle">Nueva anotación</h2>
+      <label for="a-title" class="lead">Título</label>
+      <input type="text" id="a-title" maxlength="80" placeholder="Ej.: Ideas para el partido contra el Náutico">
+      <label for="a-text" class="lead" style="display:block;margin-top:12px">Texto</label>
+      <textarea id="a-text" placeholder="Escribe aquí tus ideas, planes de entrenamiento, decisiones…"></textarea>
+      <div class="btns"><button type="submit" class="btn pri" id="a-save">Guardar anotación</button><button type="button" class="btn" id="a-cancel" hidden>Cancelar edición</button></div>
+      <p class="note" id="a-store"></p>
+    </form>
+    <div>
+      <h2>Tus anotaciones <small class="lead" id="a-count"></small></h2>
+      <input type="text" id="a-search" placeholder="Buscar en tus anotaciones" aria-label="Buscar en tus anotaciones">
+      <div id="a-list" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-jugadores" hidden>
   <h2>Elige el jugador</h2>
   <p class="lead">Ordenados por dorsal. El punto rojo indica que ya tiene observaciones tuyas. Los jugadores con muy pocos minutos tienen un veredicto provisional.</p>
@@ -290,7 +314,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;color:var(--mute);font-s
 </div></main>
 
 <footer class="band"><div class="wrap">
-  Fuente: actas estadísticas de la Federación Andaluza de Baloncesto (7 partidos), clasificación, calendario y estadísticas de jugadores de la FAB a 27/11/2026. El +/- de la jornada 2 ante Gibraleón no se registró en el acta y se excluye de los cálculos de +/-. La jornada 6 en Aljaraque tuvo prórroga. Valoración = VAL del acta.
+  Datos extraídos de la aplicación Afición FAB (Federación Andaluza de Baloncesto).
 </div></footer>
 
 <script>
@@ -643,12 +667,12 @@ const nextF=LG.fx[0],nextR=nextF.h==='Labradores'?nextF.a:nextF.h;
 const ties=TS.filter(t=>t.G===LAB.G&&t.s!=='Labradores').map(t=>t.s);
 
 // Guardado (observaciones y quintetos)
-const ST={notes:{},lineups:[]};
-try{const d=JSON.parse(localStorage.getItem('lab-coach')||'{}');if(d.notes)ST.notes=d.notes;if(Array.isArray(d.lineups))ST.lineups=d.lineups}catch(e){}
+const ST={notes:{},lineups:[],annots:[]};
+try{const d=JSON.parse(localStorage.getItem('lab-coach')||'{}');if(d.notes)ST.notes=d.notes;if(Array.isArray(d.lineups))ST.lineups=d.lineups;if(Array.isArray(d.annots))ST.annots=d.annots}catch(e){}
 const STORE={mode:(()=>{try{localStorage.setItem('lab-t','1');localStorage.removeItem('lab-t');return 'local'}catch(e){return 'none'}})(),ref:null,timer:null,busy:false,again:false,
  label(){return this.mode==='db'?'Se guarda automáticamente en tu cuenta.':this.mode==='local'?'Se guarda automáticamente en este navegador.':'Este navegador no permite guardar: copia tus notas antes de cerrar.'},
  save(cb){clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(cb),900)},
- async flush(cb){if(this.busy){this.again=true;this.cb=cb;return}this.busy=true;const data=JSON.parse(JSON.stringify({notes:ST.notes,lineups:ST.lineups}));
+ async flush(cb){if(this.busy){this.again=true;this.cb=cb;return}this.busy=true;const data=JSON.parse(JSON.stringify({notes:ST.notes,lineups:ST.lineups,annots:ST.annots}));
   try{if(this.mode==='db')await this.ref.set(data);else localStorage.setItem('lab-coach',JSON.stringify(data))}
   catch(e){try{localStorage.setItem('lab-coach',JSON.stringify(data));this.mode='local'}catch(_){this.mode='none'}}
   this.busy=false;if(this.again){this.again=false;return this.flush(this.cb||cb)}cb&&cb()}};
@@ -656,10 +680,10 @@ const STORE={mode:(()=>{try{localStorage.setItem('lab-t','1');localStorage.remov
  const id=await user.id();if(!id)return;const ref=db.doc('data/users/'+id+'/coach');
  const snap=await Promise.race([ref.get(),new Promise(r=>setTimeout(()=>r(null),10000))]);if(!snap)return;
  STORE.ref=ref;STORE.mode='db';
- if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()||{}));ST.notes=Object.assign({},ST.notes,d.notes||{});if(Array.isArray(d.lineups)&&d.lineups.length)ST.lineups=d.lineups}
- else if(Object.keys(ST.notes).length||ST.lineups.length)STORE.flush();
+ if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()||{}));ST.notes=Object.assign({},ST.notes,d.notes||{});if(Array.isArray(d.lineups)&&d.lineups.length)ST.lineups=d.lineups;if(Array.isArray(d.annots)){const ids=new Set(d.annots.map(a=>a.id));ST.annots=d.annots.concat(ST.annots.filter(a=>!ids.has(a.id)))}}
+ else if(Object.keys(ST.notes).length||ST.lineups.length||ST.annots.length)STORE.flush();
  const h=location.hash.slice(1),ae=document.activeElement;
- if(h==='jugadores'&&!(ae&&ae.id==='obs'))drawP();if(h==='quintetos'&&!(ae&&ae.id==='q-name'))drawQ()})().catch(()=>{});
+ if(h==='jugadores'&&!(ae&&ae.id==='obs'))drawP();if(h==='quintetos'&&!(ae&&ae.id==='q-name'))drawQ();if(h==='anotaciones'&&!(ae&&(ae.id==='a-text'||ae.id==='a-title')))drawA()})().catch(()=>{});
 
 // Modelo de quintetos
 const QK=['pts','t2a','t3a','t3m','fta','tr','or','ast','stl','blk','tov','pf'];
@@ -733,13 +757,35 @@ document.getElementById('q-saved').addEventListener('click',e=>{const l=e.target
  if(l){const s=ST.lineups[+l.dataset.ql];if(s){if(s.p.length===5){SL=s.p.map(x=>x&&R[x]?x:null);const k=SL.indexOf(null);selS=k<0?null:k}else place(s.p);qMsg='';drawQ();document.getElementById('court').scrollIntoView({block:'start',behavior:'smooth'})}}
  if(d){ST.lineups.splice(+d.dataset.qd,1);drawQ();STORE.save()}});
 
+// Anotaciones
+let aEdit=null,aDel=null;
+const fdt=ts=>{const d=new Date(ts);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const drawA=()=>{const qs=(document.getElementById('a-search').value||'').trim().toLowerCase();
+ const list=[...ST.annots].sort((a,b)=>b.u-a.u).filter(a=>!qs||(a.t+' '+a.x).toLowerCase().includes(qs));
+ document.getElementById('a-list').innerHTML=list.length?list.map(a=>`<article class="ann"><h3>${esc(a.t||'Sin título')}</h3><div class="note" style="margin:0 0 8px">${fdt(a.u)}${a.u!==a.c?' · editada':''}</div><p class="ax">${esc(a.x)}</p><div class="btns" style="margin:8px 0 0"><button type="button" class="btn" data-ae="${esc(a.id)}">Editar</button><button type="button" class="btn${aDel===a.id?' pri':''}" data-ad="${esc(a.id)}">${aDel===a.id?'Pulsa otra vez para borrar':'Borrar'}</button></div></article>`).join(''):`<p class="lead">${ST.annots.length?'Ninguna anotación coincide con la búsqueda.':'Todavía no tienes anotaciones. Escribe la primera a la izquierda.'}</p>`;
+ document.getElementById('a-count').textContent=ST.annots.length?ST.annots.length+' anotaci'+(ST.annots.length>1?'ones':'ón'):'';
+ document.getElementById('a-store').textContent=STORE.label();
+ document.getElementById('a-save').textContent=aEdit?'Guardar cambios':'Guardar anotación';
+ document.getElementById('a-cancel').hidden=!aEdit;
+ document.getElementById('a-ftitle').textContent=aEdit?'Editar anotación':'Nueva anotación'};
+document.getElementById('a-form').addEventListener('submit',e=>{e.preventDefault();const t=document.getElementById('a-title'),x=document.getElementById('a-text');
+ if(!x.value.trim()&&!t.value.trim()){x.focus();return}const now=Date.now();
+ if(aEdit){const a=ST.annots.find(z=>z.id===aEdit);if(a){a.t=t.value.trim().slice(0,80);a.x=x.value;a.u=now}}
+ else ST.annots.push({id:now.toString(36)+Math.random().toString(36).slice(2,6),t:t.value.trim().slice(0,80),x:x.value,c:now,u:now});
+ aEdit=null;t.value='';x.value='';drawA();STORE.save(()=>{const s=document.getElementById('a-store');if(s)s.textContent=STORE.label()})});
+document.getElementById('a-cancel').addEventListener('click',()=>{aEdit=null;document.getElementById('a-title').value='';document.getElementById('a-text').value='';drawA()});
+document.getElementById('a-search').addEventListener('input',drawA);
+document.getElementById('a-list').addEventListener('click',e=>{const ed=e.target.closest('button[data-ae]'),dl=e.target.closest('button[data-ad]');
+ if(ed){const a=ST.annots.find(z=>z.id===ed.dataset.ae);if(!a)return;aEdit=a.id;aDel=null;document.getElementById('a-title').value=a.t;document.getElementById('a-text').value=a.x;drawA();document.getElementById('a-form').scrollIntoView({block:'start',behavior:'smooth'});document.getElementById('a-text').focus()}
+ if(dl){const id=dl.dataset.ad;if(aDel===id){ST.annots=ST.annots.filter(z=>z.id!==id);aDel=null;if(aEdit===id)aEdit=null;drawA();STORE.save()}else{aDel=id;drawA()}}});
+
 // rutas
-const H1={resumen:'3-0 de arranque, 0-4 después: el rebote os sostiene y el tiro os frena',proximos:`Próximo partido: ${nextF.h==='Labradores'?'en casa ante':'en la pista de'} ${nextR}, ${ord(TM[nextR].pos)} con ${TM[nextR].G}-${TM[nextR].P}`,clasificacion:`${ord(LAB.pos)} con ${LAB.G}-${LAB.P}: empatados con ${ties.join(' y ')}, a ${TM[ORD[0]].G-LAB.G} victorias del líder`,quintetos:'Prueba quintetos: rendimiento y sinergia según las actas',partidos:'Siete partidos, siete actas: qué pasó en cada uno',jugadores:'La plantilla, jugador a jugador'};
-const VIEWS=['resumen','proximos','clasificacion','partidos','jugadores','quintetos'];
+const H1={resumen:'3-0 de arranque, 0-4 después: el rebote os sostiene y el tiro os frena',proximos:`Próximo partido: ${nextF.h==='Labradores'?'en casa ante':'en la pista de'} ${nextR}, ${ord(TM[nextR].pos)} con ${TM[nextR].G}-${TM[nextR].P}`,clasificacion:`${ord(LAB.pos)} con ${LAB.G}-${LAB.P}: empatados con ${ties.join(' y ')}, a ${TM[ORD[0]].G-LAB.G} victorias del líder`,quintetos:'Prueba quintetos: rendimiento y sinergia según las actas',anotaciones:'Tus anotaciones: ideas, planes y decisiones',partidos:'Siete partidos, siete actas: qué pasó en cada uno',jugadores:'La plantilla, jugador a jugador'};
+const VIEWS=['resumen','proximos','clasificacion','partidos','jugadores','quintetos','anotaciones'];
 const route=()=>{let h=location.hash.slice(1);if(!H1[h])h='resumen';
  VIEWS.forEach(k=>{document.getElementById('v-'+k).hidden=k!==h;const a=document.getElementById('n-'+k);if(k===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.getElementById('h1').textContent=H1[h];
- if(h==='proximos')drawFx();if(h==='clasificacion')drawStd();if(h==='partidos')drawG();if(h==='jugadores')drawP();if(h==='quintetos')drawQ()};
+ if(h==='proximos')drawFx();if(h==='clasificacion')drawStd();if(h==='partidos')drawG();if(h==='jugadores')drawP();if(h==='quintetos')drawQ();if(h==='anotaciones')drawA()};
 window.addEventListener('hashchange',route);route();
 }
 </script>

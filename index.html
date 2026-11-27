@@ -56,7 +56,8 @@ nav a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-off
 .mrow:last-child{border-bottom:0}
 .mtrack{position:relative;height:24px}
 .mtrack::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--mute)}
-.mbar{position:absolute;top:3px;height:18px;border-radius:3px}
+.mbar{position:absolute;top:3px;height:18px;border-radius:0 4px 4px 0}
+.mbar.neg{border-radius:4px 0 0 4px}
 .mval{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .res{display:inline-block;width:1.6em;text-align:center;font-weight:700;border-radius:4px;font-size:12.5px;margin-right:6px}
 .res.W{background:var(--lab);color:var(--bg)}.res.L{background:var(--or);color:#fff}
@@ -410,7 +411,7 @@ document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi${k[3]?' hot
 const mx=Math.max(...D.map(g=>Math.abs(g.L.pts-g.O.pts)));
 document.getElementById('margin').innerHTML=D.map(g=>{const m=g.L.pts-g.O.pts,w=Math.abs(m)/mx*48;
  return `<div class="mrow"><div><span class="res ${m>0?'W':'L'}">${m>0?'V':'D'}</span>J${g.j} · ${esc(g.rv)} ${g.h?'(C)':'(F)'}${g.ot?' · prór.':''}</div>
- <div class="mtrack"><div class="mbar" style="${m>0?'left:50%':'right:50%'};width:${w}%;background:${m>0?'var(--lab)':'var(--or)'}"></div></div>
+ <div class="mtrack"><div class="mbar${m>0?'':' neg'}" style="${m>0?'left:50%':'right:50%'};width:${w}%;background:${m>0?'var(--lab)':'var(--or)'}"></div></div>
  <div class="mval">${g.L.pts}-${g.O.pts}</div></div>`}).join('');
 
 // victorias vs derrotas

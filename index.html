@@ -282,6 +282,22 @@ body.locked{overflow:hidden}
 .qtp div{background:var(--soft);border-radius:10px;padding:10px 12px}
 .qtp span{display:block;font-size:13px;color:var(--mute)}
 .qtp b{font:700 22px Outfit,sans-serif}
+.ts{border-top:4px solid var(--lab);margin-bottom:8px}
+.tsg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 32px;align-items:start}
+@media(max-width:760px){.tsg{grid-template-columns:minmax(0,1fr)}}
+.tsi{display:grid;gap:10px}
+.tsi label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.tsi input{width:5.5em;font:16px Inter,sans-serif;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;text-align:right}
+.tsi .orb{display:flex;align-items:center;gap:6px;font-weight:600}
+.tsi .orb input{width:4.2em}
+.tstep{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tstep h4{margin:0 0 6px;font:600 16px Outfit,sans-serif}
+.tstep p{margin:0 0 6px}
+.tconc{font:700 clamp(22px,3vw,30px)/1.15 Outfit,sans-serif;margin:12px 0 4px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.gchips button{font:600 13px Inter,sans-serif;min-height:34px;padding:4px 10px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.gchips button:hover{border-color:var(--lab)}
+.gchips button[aria-pressed=true]{background:var(--lab);color:#fff;border-color:var(--lab)}
 footer{border-top:1px solid var(--line);margin-top:48px;color:var(--mute);font-size:13.5px}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.mrow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:13.5px}.mir{grid-template-columns:2.8em minmax(0,1fr) 5.6em minmax(0,1fr) 2.8em;font-size:13px}.hb{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}.board{grid-template-columns:minmax(0,1fr);text-align:center}.board .tm:last-child{text-align:center}.num{font-size:48px}}
 @media(prefers-reduced-motion:no-preference){.mbar,.hb .t i,.mir i{transition:width .5s ease}}
@@ -337,6 +353,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;color:var(--mute);font-s
 <section class="view" id="v-ultimo" hidden><div id="ultimo"></div></section>
 
 <section class="view" id="v-tiro" hidden>
+  <div class="panel ts" id="t-simple"></div>
+  <h2 class="sec" style="margin-bottom:10px">Calculadora completa</h2>
   <div class="grid2">
     <div class="panel"><h2>Tus datos</h2><p class="lead">Vienen cargados con los números de la temporada. Cámbialos con tus propias estadísticas, por ejemplo el acierto real tras rebote ofensivo que llevas a mano.</p><div id="t-in"></div><p class="note" id="t-data"></p></div>
     <div><h2>Resultado</h2><div id="t-out"></div><div class="panel" style="margin-top:16px"><h3>Puntos esperados por tiro según el % en triples</h3><div class="fig"><svg id="t-fig" role="img" aria-label="Puntos esperados del triple frente al tiro de 2"></svg></div></div></div>
@@ -1187,9 +1205,10 @@ const tiroChart=s=>{const C=tiroCalc(),Wd=s.clientWidth,H=s.clientHeight;if(!Wd|
  s.innerHTML=o};
 const TIN=[['p2','% de acierto en tiros de 2',20,70,1,'%'],['r2','% de rebote ofensivo tras fallar un 2',0,60,1,'%'],['r3','% de rebote ofensivo tras fallar un triple',0,60,1,'%'],['q','Puntos por cada segunda oportunidad',.5,1.6,.01,''],['p3','Vuestro % de acierto en triples',10,50,1,'%']];
 const drawTiro=()=>{const box=document.getElementById('t-in');if(!box.dataset.ok){box.dataset.ok=1;
- box.innerHTML=TIN.map(t=>`<div class="tin"><label for="t-${t[0]}">${t[1]}</label><div class="tr"><input type="range" id="t-${t[0]}" min="${t[2]}" max="${t[3]}" step="${t[4]}" value="${TQ[t[0]]}"><input type="number" id="t-${t[0]}n" min="${t[2]}" max="${t[3]}" step="${t[4]}" value="${TQ[t[0]]}" aria-label="${t[1]}"><span>${t[5]}</span></div></div>`).join('')+`<button type="button" class="btn" id="t-reset">Volver a los datos de la temporada</button>`;
+ box.innerHTML=TIN.map(t=>`<div class="tin"><label for="t-${t[0]}">${t[1]}</label><div class="tr"><input type="range" id="t-${t[0]}" min="${t[2]}" max="${t[3]}" step="${t[4]}" value="${TQ[t[0]]}"><input type="number" id="t-${t[0]}n" min="${t[2]}" max="${t[3]}" step="${t[4]}" value="${TQ[t[0]]}" aria-label="${t[1]}"><span>${t[5]}</span></div></div>`).join('')+`<div class="lead" style="font-size:14px">Cargar los datos de un partido:</div><div class="gchips" id="t-games">${D.map(g=>`<button type="button" data-g="${g.j}" title="${esc(g.rv)} ${g.L.pts}-${g.O.pts}">J${g.j} ${esc(AB[g.rv]||g.rv)}</button>`).join('')}</div><button type="button" class="btn" id="t-reset">Volver a los datos de la temporada</button>`;
  TIN.forEach(t=>{const r=document.getElementById('t-'+t[0]),nb=document.getElementById('t-'+t[0]+'n');const set=v=>{v=Math.max(t[2],Math.min(t[3],+v||0));TQ[t[0]]=v;r.value=v;nb.value=v;drawTiroOut()};r.addEventListener('input',()=>set(r.value));nb.addEventListener('change',()=>set(nb.value))});
- document.getElementById('t-reset').addEventListener('click',()=>{TQ.p2=Math.round(TT.p2*100);TQ.r2=TQ.r3=Math.round(TT.orb*100);TQ.q=Math.round(TT.ppp*100)/100;TQ.p3=Math.round(TT.p3*100);TIN.forEach(t=>{document.getElementById('t-'+t[0]).value=TQ[t[0]];document.getElementById('t-'+t[0]+'n').value=TQ[t[0]]});drawTiroOut()});
+ document.getElementById('t-games').addEventListener('click',ev=>{const b=ev.target.closest('button[data-g]');if(b)loadSet(setOf(+b.dataset.g))});
+ document.getElementById('t-reset').addEventListener('click',()=>{loadSet(setOf(0));return;TQ.p2=Math.round(TT.p2*100);TQ.r2=TQ.r3=Math.round(TT.orb*100);TQ.q=Math.round(TT.ppp*100)/100;TQ.p3=Math.round(TT.p3*100);TIN.forEach(t=>{document.getElementById('t-'+t[0]).value=TQ[t[0]];document.getElementById('t-'+t[0]+'n').value=TQ[t[0]]});drawTiroOut()});
  document.getElementById('t-data').innerHTML=`Temporada (${D.length} partidos): ${TL.t2m}/${TL.t2a} de 2 (${pcs(TL.t2m,TL.t2a)}), ${TL.t3m}/${TL.t3a} de 3 (${pcs(TL.t3m,TL.t3a)}). Rebotes ofensivos: ${TL.or} de ${TL.or+TO.dr} posibles (${pcs(TL.or,TL.or+TO.dr)}: vuestros rebotes ofensivos entre la suma de esos y los defensivos del rival). Puntos por intento de tiro: ${TT.ppp.toFixed(2).replace('.',',')}.`}
  drawTiroOut()};
 
@@ -1226,6 +1245,39 @@ document.getElementById('qres').addEventListener('click',e=>{if(!e.target.closes
  for(let k=0;k<=Tt;k++){const t=qtEval(B,Tt-k,k).T;if(t>best.T)best={k,T:t}}QT.n2=Tt-best.k;QT.n3=best.k;
  ['2','3'].forEach(s=>{const r=document.getElementById('qt'+s),v=s==='2'?QT.n2:QT.n3;r.value=v;document.getElementById('qt'+s+'v').textContent=v});document.getElementById('qtout').innerHTML=qtOut(l)});
 
+// ===== Triple o dos: versión sencilla (formato del entrenador) =====
+const setOf=j=>{const gs=j?D.filter(g=>g.j===j):D;const L=k=>sum(gs,g=>g.L[k]),O=k=>sum(gs,g=>g.O[k]);
+ return{j,lab:j?`J${j} · ${gs[0].rv} (${gs[0].L.pts}-${gs[0].O.pts})`:`Temporada (${D.length} partidos)`,p2:Math.round(100*L('t2m')/L('t2a')),p3:Math.round(100*L('t3m')/(L('t3a')||1)),
+  orx:L('or'),ory:L('or')+O('dr'),v:Math.round(100*L('pts')/(L('t2a')+L('t3a')+.44*L('fta')))/100}};
+let SQ={j:-1,lab:'Ejemplo del entrenador',p2:50,p3:30,orx:2,ory:6,v:1};
+const loadSet=s=>{SQ=Object.assign({},s);TQ.p2=s.p2;TQ.p3=s.p3;TQ.r2=TQ.r3=Math.round(100*s.orx/s.ory);TQ.q=s.v;
+ TIN.forEach(t=>{const r=document.getElementById('t-'+t[0]);if(r){r.value=TQ[t[0]];document.getElementById('t-'+t[0]+'n').value=TQ[t[0]]}});
+ document.querySelectorAll('#t-games button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===s.j));
+ drawSimple(true);if(document.getElementById('t-out'))drawTiroOut()};
+const c2=v=>v.toFixed(2).replace('.',','),c1=v=>(Math.round(v*10)/10).toString().replace('.',',');
+const simpleOut=()=>{const p2=SQ.p2/100,p3=SQ.p3/100,r=SQ.ory>0?Math.min(1,SQ.orx/SQ.ory):0,v=SQ.v;
+ const d2=2*p2,d3=3*p3,s2=(1-p2)*r*v,s3=(1-p3)*r*v,t2=d2+s2,t3=d3+s3,be=(t2-r*v)/(3-r*v),beOnly=(d2-r*v)/(3-r*v),beNo=d2/3,ok=p3>=be;
+ return `<div class="tstep"><h4>📊 Datos</h4><p>Tiro de 2: <b>${SQ.p2}%</b> de acierto = <b>${c2(d2)}</b> puntos por lanzamiento.</p><p>Triple: <b>${SQ.p3}%</b> de acierto = <b>${c2(d3)}</b> puntos por lanzamiento.</p><p>Rebote ofensivo: cogemos <b>${SQ.orx} de cada ${SQ.ory}</b> (${c1(r*100)}%). Cada rebote genera una posesión que vale <b>${c2(v)}</b> puntos.</p></div>
+ <div class="tstep" style="margin-top:10px"><h4>🔁 Teniendo en cuenta los rebotes ofensivos</h4><p>Rentabilidad del triple: ${c2(d3)} + ${c2(s3)} = <b>${c2(t3)} puntos</b>.</p><p>Rentabilidad del tiro de 2: ${c2(d2)} + ${c2(s2)} = <b>${c2(t2)} puntos</b>.</p><p class="note" style="margin:0">Los rebotes se cuentan en los dos tiros: ${Math.round((1-p3)*100)}% de triples fallados y ${Math.round((1-p2)*100)}% de tiros de 2 fallados, por el ${c1(r*100)}% de rebote y por ${c2(v)} puntos.</p></div>
+ <div class="tstep" style="margin-top:10px"><h4>🎯 Conclusión</h4><div class="tconc">Compensa tirar de 3 a partir del ${c1(be*100)}%</div>
+ <p>Con un <b>${SQ.p3}%</b> en triples, ${ok?'<b class="pos">el triple es más rentable</b> que el tiro de 2':'<b class="neg">compensa más el tiro de 2</b>'} (${c2(t3)} frente a ${c2(t2)} puntos por tiro).</p>
+ <p class="note" style="margin:0">Si los rebotes se contaran solo en el triple, el umbral bajaría al ${c1(beOnly*100)}%, pero la comparación no sería justa. Sin contar ningún rebote sería el ${c1(beNo*100)}%.</p></div>`};
+const drawSimple=refill=>{const box=document.getElementById('t-simple');
+ if(!box.dataset.ok){box.dataset.ok=1;box.innerHTML=`<h2 style="margin-bottom:4px">🏀 ¿A partir de qué % de triples compensa tirar de 3?</h2><p class="lead">Versión rápida: cambia los cuatro datos y la conclusión se actualiza al momento.</p>
+  <div class="tsg"><div><div class="tsi">
+   <label for="s-p2">% de acierto en tiros de 2<input type="number" id="s-p2" min="0" max="100" step="1"></label>
+   <label for="s-p3">% de acierto en triples<input type="number" id="s-p3" min="0" max="100" step="1"></label>
+   <label>Rebote ofensivo<span class="orb">cogemos <input type="number" id="s-orx" min="0" step="1" aria-label="Rebotes ofensivos cogidos"> de cada <input type="number" id="s-ory" min="1" step="1" aria-label="Rebotes posibles"></span></label>
+   <label for="s-v">Puntos que vale cada posesión nueva<input type="number" id="s-v" min="0" max="3" step="0.05"></label></div>
+   <div class="lead" style="font-size:14px;margin-top:14px">Cargar datos:</div>
+   <div class="gchips" id="s-sets"><button type="button" data-s="ej">Ejemplo del entrenador</button>${D.map(g=>`<button type="button" data-s="${g.j}" title="${esc(g.rv)} ${g.L.pts}-${g.O.pts}">J${g.j} ${esc(AB[g.rv]||g.rv)}</button>`).join('')}<button type="button" data-s="0">Temporada</button></div>
+   <p class="note" id="s-lab"></p></div>
+  <div id="s-out"></div></div>`;
+  ['p2','p3','orx','ory','v'].forEach(k=>document.getElementById('s-'+k).addEventListener('input',e=>{const n=parseFloat(e.target.value);if(isNaN(n))return;SQ[k]=Math.max(0,n);SQ.j=-2;SQ.lab='Datos propios';document.querySelectorAll('#s-sets button').forEach(b=>b.setAttribute('aria-pressed','false'));document.getElementById('s-lab').textContent='Datos: propios';document.getElementById('s-out').innerHTML=simpleOut()}));
+  document.getElementById('s-sets').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;if(b.dataset.s==='ej'){SQ={j:-1,lab:'Ejemplo del entrenador',p2:50,p3:30,orx:2,ory:6,v:1};drawSimple(true)}else loadSet(setOf(+b.dataset.s))});refill=true}
+ if(refill){['p2','p3','orx','ory','v'].forEach(k=>document.getElementById('s-'+k).value=SQ[k]);document.querySelectorAll('#s-sets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='ej'?SQ.j===-1:+b.dataset.s===SQ.j&&SQ.j>=0));document.getElementById('s-lab').textContent='Datos: '+SQ.lab}
+ document.getElementById('s-out').innerHTML=simpleOut()};
+
 pmTeam();
 // rutas
 const H1={ultimo:`Último partido: ${win(lastG)?'victoria':'derrota'} ${lastG.L.pts}-${lastG.O.pts} ${lastG.h?'ante':'en la pista de'} ${esc(lastG.rv)}`,tiro:'¿Cuándo compensa el triple? Contando las segundas oportunidades',resumen:'<span class="nw">3-0, luego 0-4</span> <span class="nw">y +22 en el Náutico:</span> el rebote os sostiene y el tiro aún frena',proximos:`Próximo partido: ${nextF.h==='Labradores'?'en casa ante':'en la pista de'} ${nextR}, ${ord(TM[nextR].pos)} con ${TM[nextR].G}-${TM[nextR].P}`,clasificacion:`<span class="hl">– ${ord(LAB.pos)} con ${LAB.G}-${LAB.P}</span><span class="hl">– ${ties.length?'Empatados a puntos con '+ties.map(esc).join(' y '):'Sin empates a puntos'}</span><span class="hl">– A ${TM[ORD[0]].G-LAB.G} victorias del líder</span>`,quintetos:'Prueba quintetos: rendimiento y sinergia según las actas',anotaciones:'Tus anotaciones: ideas, planes y decisiones',partidos:`${D.length} partidos, ${D.length} actas: qué pasó en cada uno`,jugadores:'La plantilla, jugador a jugador'};
@@ -1233,7 +1285,7 @@ const VIEWS=['ultimo','tiro','resumen','proximos','clasificacion','partidos','ju
 const route=()=>{let h=location.hash.slice(1);if(!H1[h])h='ultimo';
  VIEWS.forEach(k=>{document.getElementById('v-'+k).hidden=k!==h;const a=document.getElementById('n-'+k);if(k===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.getElementById('h1').innerHTML=H1[h];
- if(h==='ultimo')drawU();if(h==='tiro')drawTiro();if(h==='proximos')drawFx();if(h==='clasificacion')drawStd();if(h==='partidos')drawG();if(h==='jugadores')drawP();if(h==='quintetos')drawQ();if(h==='anotaciones')drawA()};
+ if(h==='ultimo')drawU();if(h==='tiro'){drawSimple();drawTiro()}if(h==='proximos')drawFx();if(h==='clasificacion')drawStd();if(h==='partidos')drawG();if(h==='jugadores')drawP();if(h==='quintetos')drawQ();if(h==='anotaciones')drawA()};
 window.addEventListener('hashchange',route);route();
 }
 </script>

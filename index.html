@@ -274,6 +274,14 @@ body.locked{overflow:hidden}
 .tr input[type=range]{flex:1;accent-color:var(--lab);min-height:32px}
 .tr input[type=number]{width:5.5em;font:16px Inter,sans-serif;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;text-align:right}
 @media(max-width:600px){.pmr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.8em}}
+.score b.sm2{font-size:clamp(22px,13cqi,32px)}
+.score b small{font-size:.5em;color:var(--mute);font-weight:600}
+.score b .v3{font-style:normal;font-size:inherit;font-weight:inherit;color:inherit}
+.score b .v3.red{color:var(--orink)}
+.qtp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.qtp div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.qtp span{display:block;font-size:13px;color:var(--mute)}
+.qtp b{font:700 22px Outfit,sans-serif}
 footer{border-top:1px solid var(--line);margin-top:48px;color:var(--mute);font-size:13.5px}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.mrow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:13.5px}.mir{grid-template-columns:2.8em minmax(0,1fr) 5.6em minmax(0,1fr) 2.8em;font-size:13px}.hb{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}.board{grid-template-columns:minmax(0,1fr);text-align:center}.board .tm:last-child{text-align:center}.num{font-size:48px}}
 @media(prefers-reduced-motion:no-preference){.mbar,.hb .t i,.mir i{transition:width .5s ease}}
@@ -940,7 +948,7 @@ const drawQ=()=>{
   return `<div class="slot${i===selS?' on':''}" style="left:${p[0]}%;top:${p[1]}%"><button type="button" class="${n?'':'empty'}" data-slot="${i}" aria-pressed="${i===selS}" aria-label="Posición ${i+1}, ${POSN[i]}">${n?`<b>#${esc(e.d)}</b>${nm(n).replace(' (C)','')}`:`<b>${i+1}</b>${i===selS?'Elige jugador':'Pulsa para elegir'}`}</button>${n?`<button type="button" class="x" data-rm="${i}" aria-label="Quitar a ${nm(n)}">×</button>`:''}<small>${i+1} · ${POSN[i]}${n&&R[n].roles.length?' · '+R[n].roles[0]:''}</small></div>`}).join('');
  document.getElementById('qchips').innerHTML=`<p class="note" style="flex-basis:100%;margin:0">${qMsg||(selS!=null?`Elige el jugador para la posición ${selS+1} (${POSN[selS]}).`:'Pulsa una posición de la pista para cambiar a su jugador.')}</p>`+PSD.map(e=>{const on=SL.includes(e.n);const at=SL.indexOf(e.n);return `<button type="button" data-q="${esc(e.n)}" aria-pressed="${on}" title="${on?'En pista: '+POSN[at]:''}">#${esc(e.d)} ${nm(e.n)}<span class="rl">${R[e.n].roles.join(' · ')||'Apoyo'}${R[e.n].small?' · pocos minutos':''}</span></button>`}).join('');
  const res=document.getElementById('qres');
- if(Q.length<5){res.innerHTML=`<h2>Valoración del quinteto</h2><p class="lead">Faltan ${5-Q.length} jugador${5-Q.length>1?'es':''}. Cuando tengas cinco verás la valoración, la sinergia y en qué destaca cada quinteto.</p><div class="panel"><h3>Roles en la plantilla</h3><ul class="vl">${['Generador','Tirador','Interior','Reboteador','Defensor','Anotador'].map(r=>`<li><b>${r}:</b> ${PSD.filter(e=>R[e.n].roles.includes(r)).map(e=>nm(e.n)).join(', ')||'nadie'}</li>`).join('')}</ul></div>`}
+ if(Q.length<5){res.innerHTML=`<h2>Valoración del quinteto</h2><p class="lead">Faltan ${5-Q.length} jugador${5-Q.length>1?'es':''}. Cuando tengas cinco verás la valoración, la sinergia y en qué destaca cada quinteto.</p><div class="panel"><h3>Roles en la plantilla</h3><ul class="vl">${['Generador','Tirador','Interior','Reboteador','Defensor','Anotador'].map(r=>`<li><b>${r}:</b> ${PSD.filter(e=>R[e.n].roles.includes(r)).map(e=>nm(e.n)).join(', ')||'nadie'}</li>`).join('')}</ul></div>`+qTiro(Q)}
  else{const E=evalQ(Q);let adj=0;const ex=[];const b0=SL[0],c5=SL[4];
   if(b0){if(R[b0].roles.includes('Generador')){adj+=4;ex.push([1,`El base (${nm(b0)}) es generador de juego.`])}else{adj-=5;ex.push([0,`El base (${nm(b0)}) no es un generador: el balón dependerá de otros.`])}}
   if(c5){if(R[c5].tr>=10){adj+=3;ex.push([1,`El pívot (${nm(c5)}) rebotea fuerte.`])}else{adj-=4;ex.push([0,`El pívot (${nm(c5)}) rebotea poco para esa posición.`])}}
@@ -955,7 +963,7 @@ const drawQ=()=>{
   ${DIMS.map((d,i)=>`<div class="hb"><span>${d[0]}</span><div class="t"><i class="${E.P[i]<35?'neg':''}" style="width:${Math.max(E.P[i],2)}%"></i><s style="left:50%"></s></div><span class="n">${Math.round(E.P[i])}%</span></div>`).join('')}
   <div class="grid2" style="margin-top:20px;gap:20px"><div><h3>Lo que suma</h3><ul class="vl">${E.S.N.filter(x=>x[0]).map(x=>`<li>${x[1]}</li>`).join('')||'<li>Sin puntos fuertes claros de encaje.</li>'}</ul></div><div><h3>Riesgos</h3><ul class="vl neg">${E.S.N.filter(x=>!x[0]).map(x=>`<li>${x[1]}</li>`).join('')||'<li>Sin riesgos destacados.</li>'}</ul></div></div>
   <h3 style="margin-top:20px">Proyección en 40 minutos juntos</h3><div class="scroll"><table><thead><tr><th class="l">Estadística</th><th>Este quinteto</th><th>Media del equipo por partido</th></tr></thead><tbody>${proj.map(r=>`<tr><td class="l">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
-  ${smalls.length?`<p class="note">Con pocos minutos esta temporada: ${smalls.map(n=>nm(n)).join(', ')}. Sus números se acercan a la media del equipo, así que la valoración es menos fiable.</p>`:''}`}
+  ${smalls.length?`<p class="note">Con pocos minutos esta temporada: ${smalls.map(n=>nm(n)).join(', ')}. Sus números se acercan a la media del equipo, así que la valoración es menos fiable.</p>`:''}`+qTiro(Q)}
  document.getElementById('q-saved').innerHTML=ST.lineups.length?ST.lineups.map((s,i)=>`<div><span>${esc(s.name)} · ${f1(evalQ(s.p.filter(x=>x&&R[x])).fin/10)}/10</span><button type="button" data-ql="${i}">Cargar</button><button type="button" data-qd="${i}">Borrar</button></div>`).join(''):'<p class="lead">Todavía no has guardado ninguno.</p>';
  const qs=document.getElementById('q-store');qs.textContent=STORE.label();qs.className=warnCls();
  document.getElementById('q-save').disabled=Q.length<5};
@@ -1184,6 +1192,39 @@ const drawTiro=()=>{const box=document.getElementById('t-in');if(!box.dataset.ok
  document.getElementById('t-reset').addEventListener('click',()=>{TQ.p2=Math.round(TT.p2*100);TQ.r2=TQ.r3=Math.round(TT.orb*100);TQ.q=Math.round(TT.ppp*100)/100;TQ.p3=Math.round(TT.p3*100);TIN.forEach(t=>{document.getElementById('t-'+t[0]).value=TQ[t[0]];document.getElementById('t-'+t[0]+'n').value=TQ[t[0]]});drawTiroOut()});
  document.getElementById('t-data').innerHTML=`Temporada (${D.length} partidos): ${TL.t2m}/${TL.t2a} de 2 (${pcs(TL.t2m,TL.t2a)}), ${TL.t3m}/${TL.t3a} de 3 (${pcs(TL.t3m,TL.t3a)}). Rebotes ofensivos: ${TL.or} de ${TL.or+TO.dr} posibles (${pcs(TL.or,TL.or+TO.dr)}: vuestros rebotes ofensivos entre la suma de esos y los defensivos del rival). Puntos por intento de tiro: ${TT.ppp.toFixed(2).replace('.',',')}.`}
  drawTiroOut()};
+
+// ===== Triple o dos del quinteto: reparto de tiros con barras =====
+let QT={key:'',n2:0,n3:0};
+const qtBase=l=>{const C=tiroCalc(),P2T=TL.t2m/TL.t2a;
+ const ps=l.map(n=>{const S=PL[n].S;return{n,p2:(S.t2m+10*P2T)/(S.t2a+10),p3:R[n].p3,a2:R[n].t2a,a3:R[n].t3a,or:R[n].or}});
+ const A2=sum(ps,p=>p.a2),A3=sum(ps,p=>p.a3),rel=sum(ps,p=>p.or)/(AVG.or*40*l.length);
+ return{ps,p2:sum(ps,p=>p.p2*p.a2)/A2,p3:sum(ps,p=>p.p3*p.a3)/A3,N2:A2,N3:A3,r2:Math.min(.6,C.r2*rel),r3:Math.min(.6,C.r3*rel),q:C.q,rel}};
+const acc=(p,N,Nn)=>p*Math.max(.5,Math.min(1.15,1-.25*(N-Nn)/Math.max(Nn,1)));
+const qtEval=(B,n2,n3)=>{const a2=acc(B.p2,n2,B.N2),a3=acc(B.p3,n3,B.N3),e2=2*a2+(1-a2)*B.r2*B.q,e3=3*a3+(1-a3)*B.r3*B.q;return{a2,a3,e2,e3,P2:n2*e2,P3:n3*e3,T:n2*e2+n3*e3}};
+const fx2=v=>v.toFixed(2).replace('.',',');
+const qtOut=l=>{const B=qtBase(l),n2=QT.n2,n3=QT.n3,E=qtEval(B,n2,n3);
+ const m3=qtEval(B,n2,n3+1).T-E.T,m2=qtEval(B,n2+1,n3).T-E.T,be=(E.e2-B.r3*B.q)/(3-B.r3*B.q);
+ const Tt=n2+n3;let best={k:0,T:-1};for(let k=0;k<=Tt;k++){const t=qtEval(B,Tt-k,k).T;if(t>best.T)best={k,T:t}}
+ const gain=best.T-E.T;
+ return `<div class="score"><div><span>Acierto esperado</span><b class="sm2">${Math.round(E.a2*100)}% <small>de 2</small> · <em class="v3${E.a3>=be?'':' red'}">${Math.round(E.a3*100)}%</em> <small>de 3</small></b><span>Baja si se fuerzan más tiros de lo habitual</span></div><div><span>Umbral del triple con este reparto</span><b class="${E.a3>=be?'':'red'}">${f1(be*100)}%</b><span>${E.a3>=be?'El triple compensa':'Compensa más el 2'}</span></div></div>
+ <div class="qtp"><div><span>Puntos de los tiros de 2</span><b>${f1(E.P2)}</b></div><div><span>Puntos de los triples</span><b>${f1(E.P3)}</b></div><div><span>Total esperado</span><b>${f1(E.T)}</b></div></div>
+ <p style="margin:12px 0 6px">${m3>m2?`Con este reparto <b>interesa más tirar de 3</b>: el siguiente triple vale ${fx2(m3)} puntos y el siguiente tiro de 2, ${fx2(m2)}.`:`Con este reparto <b>interesa más tirar de 2</b>: el siguiente tiro de 2 vale ${fx2(m2)} puntos y el siguiente triple, ${fx2(m3)}.`}</p>
+ <p class="note" style="margin-top:0">Reparto ideal con ${Tt} tiros: <b>${Tt-best.k} de 2 y ${best.k} triples</b> (${f1(best.T)} puntos${gain>.3?', '+f1(gain)+' más que ahora':', prácticamente lo mismo que ahora'}). ${gain>.3?'<button type="button" class="link" id="qt-ideal">Aplicar reparto ideal</button>':''}</p>`};
+const qTiro=l=>{if(!l.length)return '';const B=qtBase(l),key=l.slice().sort().join('|');
+ if(QT.key!==key){QT={key,n2:Math.round(B.N2),n3:Math.round(B.N3)}}
+ const mx2=Math.max(50,Math.round(B.N2*2)),mx3=Math.max(40,Math.round(B.N3*2));
+ return `<div class="panel qt" style="margin-top:18px"><h3>Triple o dos con este quinteto</h3>
+ <p class="lead">${l.length<5?`Con ${l.length} jugador${l.length>1?'es':''} por ahora. `:''}Mueve las barras para elegir cuántos tiros de 2 y cuántos triples toma este quinteto en 40 minutos. Empiezan en su volumen habitual (${Math.round(B.N2)} de 2 y ${Math.round(B.N3)} triples).</p>
+ <div class="tin"><label for="qt2">Tiros de 2: <b id="qt2v">${QT.n2}</b></label><div class="tr"><input type="range" id="qt2" min="0" max="${mx2}" step="1" value="${QT.n2}"></div></div>
+ <div class="tin"><label for="qt3">Triples: <b id="qt3v">${QT.n3}</b></label><div class="tr"><input type="range" id="qt3" min="0" max="${mx3}" step="1" value="${QT.n3}"></div></div>
+ <div id="qtout">${qtOut(l)}</div>
+ </div>`};
+document.getElementById('qres').addEventListener('input',e=>{const t=e.target;if(t.id!=='qt2'&&t.id!=='qt3')return;const l=SL.filter(Boolean);if(!l.length)return;
+ if(t.id==='qt2'){QT.n2=+t.value;document.getElementById('qt2v').textContent=t.value}else{QT.n3=+t.value;document.getElementById('qt3v').textContent=t.value}
+ document.getElementById('qtout').innerHTML=qtOut(l)});
+document.getElementById('qres').addEventListener('click',e=>{if(!e.target.closest('#qt-ideal'))return;const l=SL.filter(Boolean),B=qtBase(l),Tt=QT.n2+QT.n3;let best={k:0,T:-1};
+ for(let k=0;k<=Tt;k++){const t=qtEval(B,Tt-k,k).T;if(t>best.T)best={k,T:t}}QT.n2=Tt-best.k;QT.n3=best.k;
+ ['2','3'].forEach(s=>{const r=document.getElementById('qt'+s),v=s==='2'?QT.n2:QT.n3;r.value=v;document.getElementById('qt'+s+'v').textContent=v});document.getElementById('qtout').innerHTML=qtOut(l)});
 
 pmTeam();
 // rutas
